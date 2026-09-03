@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Attribute;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -24,4 +25,10 @@ class Category extends Model
     {
         return $this->hasMany(Product::class);
     }
+    protected function name(): Attribute
+{
+    return Attribute::make(
+        get: fn () => app()->getLocale() == 'ar' ? $this->name_ar : $this->name_en
+    );
+}
 }

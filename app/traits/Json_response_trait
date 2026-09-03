@@ -1,5 +1,5 @@
 <?php
-namespace app\traits;
+namespace App\Traits;
 
 trait ApiJsonTrait{
 

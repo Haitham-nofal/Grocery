@@ -9,3 +9,4 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::get('/products/{product}', [ProductController::class, 'show']);
+Route::get('/products/{product}/bought-together', [ProductController::class, 'boughtTogether']);

@@ -12,10 +12,10 @@ class CategoryController extends Controller
     public function index(){
         $categories=Category::all();
         if($categories->isEmpty()){
-          return $this->failedApi("failed to index categories","categories",404);
+          return $this->errorApiTrait("failed to index categories",404);
 
         }
-          return $this->successApi("all categories indexed successfully","categories",$categories,200) ;
+          return $this->successApiTrait("all categories indexed successfully",$categories,200) ;
     }
 
 }

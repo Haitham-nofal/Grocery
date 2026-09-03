@@ -16,9 +16,9 @@ class ProductsController extends Controller
         };
         $products = $query->paginate(10)->withQueryString();
         if($products->isEmpty()){
-            return $this->failedApi("failed to indexing products","products",404);
+            return $this->errorApiTrait("failed to indexing products",404);
         }
-        return $this->successApi("products returned successfully","products",$products);
+        return $this->successApiTrait("products returned successfully",$products);
 
     }
 }

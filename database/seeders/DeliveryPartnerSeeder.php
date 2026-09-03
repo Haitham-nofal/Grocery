@@ -10,14 +10,14 @@ class DeliveryPartnerSeeder extends Seeder
     public function run(): void
     {
         $vehicleTypes = ['motorbike', 'car', 'bicycle', 'van'];
-        $statuses     = ['available', 'busy', 'offline'];
+        $statuses = ['available', 'busy', 'offline'];
 
         for ($i = 0; $i < 10; $i++) {
             DB::table('delivery_partners')->insert([
-                'name'         => fake()->name(),
-                'phone'        => '011' . fake()->unique()->numerify('########'),
+                'name' => fake()->name(),
+                'phone' => '011'.fake()->unique()->numerify('########'),
                 'vehicle_type' => fake()->randomElement($vehicleTypes),
-                'status'       => fake()->randomElement($statuses),
+                'status' => fake()->randomElement($statuses),
             ]);
         }
     }

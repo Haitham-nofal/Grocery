@@ -9,6 +9,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable(['name'])]
 class Role extends Model
 {
+    /**
+     * @var list<string>
+     */
+    protected $fillable = [
+        'name',
+    ];
+
     public function users(): HasMany
     {
         return $this->hasMany(User::class);

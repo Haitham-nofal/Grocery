@@ -1,0 +1,31 @@
+<?php
+namespace app\traits;
+
+trait ApiJsonTrait{
+
+function successApi($message,$response_name,$response,$status=200){
+    return response()->json(["message"=>$message,$response_name=>$response],$status);
+}
+function failedApi($message,$response_name,$status){
+    return response()->json(["message"=>$message,$response_name=>null],$status);
+}
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+?>

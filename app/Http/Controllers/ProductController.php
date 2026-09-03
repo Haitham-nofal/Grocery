@@ -2,16 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\ProductResource;
 use App\Models\Product;
-use Illuminate\Http\Request;
+use App\Traits\ApiResponse;
 
 class ProductController extends Controller
 {
+  use ApiResponse;
+
   public function show(Product $product) {
-    $product->load('ratings');
-    
-    return response()->json([
-      'data' => $product
-    ]);
+    $product->load('ratings.user');
+
+    return $this->success(new ProductResource($product));
   }
 }

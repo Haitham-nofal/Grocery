@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
-use app\traits\ApiJsonTrait;
+use App\Traits\ApiJsonTrait;
 use App\Http\Resources\categoryResource;
 class CategoryController extends Controller
 {

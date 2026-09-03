@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
-use app\traits\ApiJsonTrait;
+use App\Traits\ApiJsonTrait;
 use Illuminate\Http\Request;
 use App\Http\Resources\productResource;
 class ProductsController extends Controller

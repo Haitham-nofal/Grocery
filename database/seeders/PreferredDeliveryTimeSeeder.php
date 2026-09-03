@@ -14,12 +14,12 @@ class PreferredDeliveryTimeSeeder extends Seeder
 
         foreach ($userIds as $userId) {
             // not every user has set a preference
-            if (!fake()->boolean(70)) {
+            if (! fake()->boolean(70)) {
                 continue;
             }
 
             DB::table('preferred_delivery_time')->insert([
-                'user_id'        => $userId,
+                'user_id' => $userId,
                 'preferred_time' => fake()->randomElement($times),
             ]);
         }

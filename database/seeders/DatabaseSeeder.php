@@ -2,24 +2,55 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
      * Seed the application's database.
+     *
+     * Order matters: parent tables (roles, users, categories, ...) must be
+     * seeded before any table that references them via a foreign key.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call([
+            // Independent / lookup tables
+            RoleSeeder::class,
+            SliderSeeder::class,
+            IntroSeeder::class,
+            FaqSeeder::class,
+            // DeliveryPartnerSeeder::class,
+            CouponSeeder::class,
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            // Core entities
+            UserSeeder::class,
+            CategorySeeder::class,
+            ProductSeeder::class,
+            ProductAttributeSeeder::class,
+
+            // Depend on users
+            AddressSeeder::class,
+            PaymentMethodSeeder::class,
+            NotificationPreferenceSeeder::class,
+            PreferredDeliveryTimeSeeder::class,
+            UserSessionSeeder::class,
+            NotificationSeeder::class,
+            ProductViewSeeder::class,
+            RatingSeeder::class,
+
+            // Cart / smart lists (depend on users + products)
+            CartSeeder::class,
+            SmartListSeeder::class,
+
+            // Orders and everything that depends on an order
+            OrderSeeder::class,
+            PaymentSeeder::class,
+            DeliverySeeder::class,
+            SupportTicketSeeder::class,
+
+            // Support chat
+            ChatSeeder::class,
         ]);
     }
 }

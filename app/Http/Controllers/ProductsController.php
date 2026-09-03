@@ -5,10 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use app\traits\ApiJsonTrait;
 use Illuminate\Http\Request;
-
+use App\Http\Resources\productResource;
 class ProductsController extends Controller
 {
     use ApiJsonTrait;
+    
     public function index(Request $request){
         $query = Product::query();
         if($request->filled("search")){
@@ -18,7 +19,7 @@ class ProductsController extends Controller
         if($products->isEmpty()){
             return $this->errorApiTrait("failed to indexing products",404);
         }
-        return $this->successApiTrait("products returned successfully",$products);
+        return $this->successApiTrait("products returned successfully",productResource::collection($products));
 
     }
 }

@@ -14,6 +14,15 @@ class productResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return ['category_id', 'name', 'descreption', 'how_to_use', 'image', 'quantity', 'price', 'discount_price'];
+        return [
+            'category_id' =>$this->category_id
+            , 'name' =>$this->name
+            , 'descreption' =>$this->descreption
+            , 'how_to_use'=>$this->how_to_use
+            , 'image'=>$this->image
+            , 'quantity'=>$this->quantity
+            , 'price'=>$this->price
+            , 'discount_price'=>$this->discount_price
+        ];
     }
 }

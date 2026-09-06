@@ -1,5 +1,6 @@
 <?php
 
+
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\Api\Auth\ForgotPasswordController;
@@ -62,6 +63,7 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+Route::get('/products/{product}', [ProductController::class, 'show']);
 
 Route::get('/categories',[CategoryController::class,"index"]);
 

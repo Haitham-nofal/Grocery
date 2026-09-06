@@ -40,5 +40,6 @@ trait ApiResponse
         }
 
         return response()->json($response, $status);
+
     }
 }

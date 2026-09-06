@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -50,4 +51,9 @@ class Product extends Model
     {
         return $this->belongsToMany(SmartList::class, 'smart_list_items')->withPivot('quantity')->withTimestamps();
     }
+      
+    public function averageRating(): Attribute {
+     return Attribute::get(fn () => round($this->ratings->avg('stars'), 1));
+    }
+
 }

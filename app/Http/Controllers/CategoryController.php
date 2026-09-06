@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
-use app\traits\ApiJsonTrait;
-use Illuminate\Http\Request;
+
+use App\Http\Resources\categoryResource;
+use App\Traits\ApiJsonTrait;
 
 class CategoryController extends Controller
 {
@@ -15,7 +16,7 @@ class CategoryController extends Controller
           return $this->errorApiTrait("failed to index categories",404);
 
         }
-          return $this->successApiTrait("all categories indexed successfully",$categories,200) ;
+          return $this->successApiTrait("all categories indexed successfully",categoryResource::collection($categories),200) ;
     }
 
 }

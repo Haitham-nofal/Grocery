@@ -9,9 +9,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['category_id', 'name', 'descreption', 'how_to_use', 'image', 'quantity', 'price', 'discount_price'])]
 class Product extends Model
 {
+    protected $fillable = ['category_id', 'name', 'descreption', 'how_to_use', 'image', 'quantity', 'price', 'discount_price'];
     protected function casts(): array
     {
         return ['quantity' => 'integer', 'price' => 'decimal:2', 'discount_price' => 'decimal:2'];
@@ -57,8 +57,9 @@ class Product extends Model
         return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
     }
 
-    public function averageRating(): Attribute
-    {
-        return Attribute::get(fn () => round($this->ratings->avg('stars'), 1));
+      
+    public function averageRating(): Attribute {
+     return Attribute::get(fn () => round($this->ratings->avg('stars'), 1));
     }
+
 }

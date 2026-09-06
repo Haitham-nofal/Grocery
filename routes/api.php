@@ -1,16 +1,101 @@
 <?php
 
 use App\Http\Controllers\FavoriteController;
-use App\Http\Controllers\ProductController;
+
+use App\Http\Controllers\SupportController;
+
+use App\Http\Controllers\OrderHistoryController;
+use App\Http\Controllers\PaymentMethodController;
+
+
+use App\Http\Controllers\UserController;
+
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductsController;
+use App\Http\Controllers\Api\Auth\ForgotPasswordController;
+use App\Http\Controllers\Api\Auth\LoginController;
+use App\Http\Controllers\Api\Auth\RegisterController;
+use App\Http\Controllers\Api\Auth\ResendMfaOtpController;
+use App\Http\Controllers\Api\Auth\ResendPasswordResetOtpController;
+use App\Http\Controllers\Api\Auth\ResetPasswordController;
+use App\Http\Controllers\Api\Auth\SocialLoginController;
+use App\Http\Controllers\Api\Auth\VerifyMfaOtpController;
+use App\Http\Controllers\Api\Auth\VerifyPasswordResetOtpController;
+
 use Illuminate\Http\Request;
+use App\Models\Category;
 use Illuminate\Support\Facades\Route;
+
+Route::prefix('auth')->name('auth.')->group(function (): void {
+    Route::post('/register', RegisterController::class)
+        ->middleware('throttle:register')
+        ->name('register');
+
+    Route::post('/login', LoginController::class)
+        ->middleware('throttle:login')
+        ->name('login');
+
+    Route::post('/google', SocialLoginController::class)
+        ->middleware('throttle:login')
+        ->name('google');
+
+    Route::post('/social/{provider}', SocialLoginController::class)
+        ->middleware('throttle:login')
+        ->name('social');
+
+    Route::post('/mfa/verify', VerifyMfaOtpController::class)
+        ->middleware('throttle:mfa-otp')
+        ->name('mfa.verify');
+
+    Route::post('/mfa/fallback', ResendMfaOtpController::class)
+        ->middleware('throttle:mfa-fallback')
+        ->name('mfa.fallback');
+
+    Route::prefix('password')->name('password.')->group(function (): void {
+        Route::post('/forgot', ForgotPasswordController::class)
+            ->middleware('throttle:password-forgot')
+            ->name('forgot');
+
+        Route::post('/resend-otp', ResendPasswordResetOtpController::class)
+            ->middleware('throttle:password-resend')
+            ->name('resend-otp');
+
+        Route::post('/verify-otp', VerifyPasswordResetOtpController::class)
+            ->middleware('throttle:password-verify')
+            ->name('verify-otp');
+
+        Route::post('/reset', ResetPasswordController::class)
+            ->middleware('throttle:password-reset')
+            ->name('reset');
+    });
+});
 
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
+
+
+Route::get("subCategories/{category}",[CategoryController::class,"getSubCategories"]);
+Route::get('search', [CategoryController::class, 'search']);
+Route::get('productCategories/{category}', [CategoryController::class, 'getProducts']);
+
 
 Route::get('/products/{product}', [ProductController::class, 'show']);
 Route::get('/products/{product}/bought-together', [ProductController::class, 'boughtTogether']);
 
 Route::post('/products/{product}/favorite', [FavoriteController::class, 'store']);
 Route::delete('/products/{product}/favorite', [FavoriteController::class, 'destroy']);
+Route::get('/categories',[CategoryController::class,"index"]);
+
+Route::get('/products',[ProductsController::class,"index"]);
+
+
+Route::get('/user/orders', [OrderHistoryController::class, 'show']);
+
+
+
+Route::get('/user/payment-methods', [PaymentMethodController::class, 'show']);
+
+
+Route::get('/support', [SupportController::class, 'index']);
+

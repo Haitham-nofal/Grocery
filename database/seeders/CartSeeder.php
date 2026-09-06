@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
 
 class CartSeeder extends Seeder
 {
@@ -17,8 +17,8 @@ class CartSeeder extends Seeder
 
         foreach ($userIds as $userId) {
             $cartId = DB::table('cart')->insertGetId([
-               'created_at' => Carbon::now()->subDays(fake()->numberBetween(0, 15)),
-                'user_id'   => $userId,
+                'created_at' => Carbon::now()->subDays(fake()->numberBetween(0, 15)),
+                'user_id' => $userId,
             ]);
 
             $itemCount = fake()->numberBetween(1, 5);
@@ -27,8 +27,8 @@ class CartSeeder extends Seeder
             foreach ((is_iterable($randomProducts) ? $randomProducts : [$randomProducts]) as $productId) {
                 DB::table('cart_items')->insert([
                     'product_id' => $productId,
-                    'quantity'   => fake()->numberBetween(1, 5),
-                    'cart_id'    => $cartId,
+                    'quantity' => fake()->numberBetween(1, 5),
+                    'cart_id' => $cartId,
                 ]);
             }
         }

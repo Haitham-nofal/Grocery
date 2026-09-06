@@ -20,13 +20,13 @@ class ProductSeeder extends Seeder
                 $hasDiscount = fake()->boolean(30);
 
                 DB::table('products')->insert([
-                    'category_id'    => $categoryId,
-                    'name'           => ucfirst(fake()->words(fake()->numberBetween(2, 3), true)),
-                    'descreption'            => fake()->paragraph(3),
-                    'how_to_use'     => fake()->boolean(50) ? fake()->sentence(10) : null,
-                    'image'          => 'https://picsum.photos/seed/' . fake()->uuid() . '/400/400',
-                    'quantity'       => fake()->numberBetween(0, 300),
-                    'price'          => $price,
+                    'category_id' => $categoryId,
+                    'name' => ucfirst(fake()->words(fake()->numberBetween(2, 3), true)),
+                    'descreption' => fake()->paragraph(3),
+                    'how_to_use' => fake()->boolean(50) ? fake()->sentence(10) : null,
+                    'image' => 'https://picsum.photos/seed/'.fake()->uuid().'/400/400',
+                    'quantity' => fake()->numberBetween(0, 300),
+                    'price' => $price,
                     'discount_price' => $hasDiscount ? round($price * fake()->randomFloat(2, 0.5, 0.9), 2) : null,
                 ]);
             }

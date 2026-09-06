@@ -18,7 +18,7 @@ class SmartListSeeder extends Seeder
         foreach ($userIds as $userId) {
             $listId = DB::table('smart_lists')->insertGetId([
                 'user_id' => $userId,
-                'name'    => fake()->randomElement($listNames),
+                'name' => fake()->randomElement($listNames),
             ]);
 
             $itemCount = fake()->numberBetween(2, 6);
@@ -26,8 +26,8 @@ class SmartListSeeder extends Seeder
 
             foreach ((is_iterable($randomProducts) ? $randomProducts : [$randomProducts]) as $productId) {
                 DB::table('smart_list_items')->insert([
-                    'product_id'    => $productId,
-                    'quantity'      => fake()->numberBetween(1, 4),
+                    'product_id' => $productId,
+                    'quantity' => fake()->numberBetween(1, 4),
                     'smart_list_id' => $listId,
                 ]);
             }

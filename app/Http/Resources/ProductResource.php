@@ -15,6 +15,9 @@ class ProductResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+
+        // return parent::toArray($request);
+
         return [
             'id'             => $this->id,
             'category_id'    => $this->category_id,
@@ -27,6 +30,7 @@ class ProductResource extends JsonResource
             'discount_price' => $this->discount_price,
             'average_rating' => $this->average_rating,
             'ratings'        => RatingResource::collection($this->ratings),
+
         ];
     }
 }

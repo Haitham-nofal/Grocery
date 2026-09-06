@@ -18,9 +18,9 @@ class IntroSeeder extends Seeder
 
         foreach ($intros as $intro) {
             DB::table('intros')->insert([
-                'image'     => 'https://picsum.photos/seed/' . fake()->uuid() . '/800/800',
-                'title'     => $intro['title'],
-                'body'      => $intro['body'],
+                'image' => 'https://picsum.photos/seed/'.fake()->uuid().'/800/800',
+                'title' => $intro['title'],
+                'body' => $intro['body'],
                 'is_active' => true,
             ]);
         }

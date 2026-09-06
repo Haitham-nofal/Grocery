@@ -1,23 +1,47 @@
 <?php
+
+
 namespace App\Traits;
+
 use Illuminate\Http\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
+
 trait ApiResponse
 {
-    public function successResponse($data=null,string $message="success", $status = 200) :JsonResponse
-    {
+    /**
+     * Return a standardized success JSON response.
+     */
+    public function success(
+        mixed $data = null,
+        string $message = 'Operation successful.',
+        int $status = Response::HTTP_OK
+    ): JsonResponse {
         return response()->json([
-            'status' => true ,
+            'success' => true,
             'message' => $message,
-            'data' => $data
+            'data' => $data,
         ], $status);
     }
-    public function errorResponse($error=null,string $message="Error", $status = 400) :JsonResponse
-    {
-        return response()->json([
-            'status' => false ,
+
+    /**
+     * Return a standardized error JSON response.
+     */
+    public function error(
+        string $message = 'An error occurred.',
+        int $status = Response::HTTP_BAD_REQUEST,
+        mixed $errors = null
+    ): JsonResponse {
+        $response = [
+            'success' => false,
             'message' => $message,
-            'data' => $error
-        ], $status);
+        ];
+
+        if ($errors !== null) {
+            $response['errors'] = $errors;
+        }
+
+        return response()->json($response, $status);
+
     }
 
 }

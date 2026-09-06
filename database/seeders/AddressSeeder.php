@@ -19,13 +19,13 @@ class AddressSeeder extends Seeder
 
             for ($i = 0; $i < $addressCount; $i++) {
                 DB::table('addresses')->insert([
-                    'user_id'      => $userId,
-                    'label'        => $labels[$i] ?? fake()->randomElement($labels),
-                    'address'      => fake()->streetAddress(),
-                    'city'         => fake()->randomElement($cities),
-                    'provenance'   => fake()->randomElement($cities),
-                    'postal_code'  => fake()->postcode(),
-                    'is_default'   => $i === 0,
+                    'user_id' => $userId,
+                    'label' => $labels[$i] ?? fake()->randomElement($labels),
+                    'address' => fake()->streetAddress(),
+                    'city' => fake()->randomElement($cities),
+                    'provenance' => fake()->randomElement($cities),
+                    'postal_code' => fake()->postcode(),
+                    'is_default' => $i === 0,
                 ]);
             }
         }

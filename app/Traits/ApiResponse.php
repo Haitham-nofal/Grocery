@@ -3,16 +3,43 @@
 namespace App\Traits;
 
 use Illuminate\Http\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 trait ApiResponse
 {
-    protected function success(mixed $data, int $status = 200): JsonResponse
-    {
-        return response()->json(['data' => $data], $status);
+    /**
+     * Return a standardized success JSON response.
+     */
+    public function success(
+        mixed $data = null,
+        string $message = 'Operation successful.',
+        int $status = Response::HTTP_OK
+    ): JsonResponse {
+        return response()->json([
+            'success' => true,
+            'message' => $message,
+            'data' => $data,
+        ], $status);
     }
 
-    protected function error(string $message, int $status = 400): JsonResponse
-    {
-        return response()->json(['message' => $message], $status);
+    /**
+     * Return a standardized error JSON response.
+     */
+    public function error(
+        string $message = 'An error occurred.',
+        int $status = Response::HTTP_BAD_REQUEST,
+        mixed $errors = null
+    ): JsonResponse {
+        $response = [
+            'success' => false,
+            'message' => $message,
+        ];
+
+        if ($errors !== null) {
+            $response['errors'] = $errors;
+        }
+
+        return response()->json($response, $status);
+
     }
 }

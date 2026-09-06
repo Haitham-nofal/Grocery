@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('product_id')->constrained();
             $table->foreignId('user_id')->constrained();
             $table->text('comment');
-            $table->enum("stars",[1,2,3,4,5]);
+            $table->enum('stars', [1, 2, 3, 4, 5]);
             $table->timestamps();
 
         });

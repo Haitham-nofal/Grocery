@@ -12,8 +12,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained();
             $table->boolean('handed_to_human');
-              $table->timestamp('started_at')->useCurrent();
-    $table->timestamp('ended_at')->nullable();
+            $table->timestamp('started_at')->useCurrent();
+            $table->timestamp('ended_at')->nullable();
         });
     }
 

@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
 
 class ChatSeeder extends Seeder
 {
@@ -32,10 +32,10 @@ class ChatSeeder extends Seeder
             $handedToHuman = fake()->boolean(30);
 
             $chatId = DB::table('chats')->insertGetId([
-                'user_id'         => $userId,
+                'user_id' => $userId,
                 'handed_to_human' => $handedToHuman,
-      'started_at' => $startedAt,
-'ended_at'   => fake()->boolean(80) ? $startedAt->copy()->addMinutes(fake()->numberBetween(2, 30)) : null,
+                'started_at' => $startedAt,
+                'ended_at' => fake()->boolean(80) ? $startedAt->copy()->addMinutes(fake()->numberBetween(2, 30)) : null,
             ]);
 
             $messageCount = fake()->numberBetween(2, 8);
@@ -46,10 +46,10 @@ class ChatSeeder extends Seeder
                 $senderType = $isUserTurn ? 'user' : ($handedToHuman && $i > 3 ? 'agent' : 'bot');
 
                 DB::table('chat_messages')->insert([
-                    'chat_id'   => $chatId,
+                    'chat_id' => $chatId,
                     'sender_type' => $senderType,
-                    'message'   => $isUserTurn ? fake()->randomElement($userMessages) : fake()->randomElement($botReplies),
-                   'created_at' => $createdAt->copy()->addMinutes($i * 2),
+                    'message' => $isUserTurn ? fake()->randomElement($userMessages) : fake()->randomElement($botReplies),
+                    'created_at' => $createdAt->copy()->addMinutes($i * 2),
                 ]);
             }
         }

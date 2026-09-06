@@ -10,9 +10,9 @@ class ProductAttributeSeeder extends Seeder
     public function run(): void
     {
         $attributePool = [
-            'Weight'  => ['250g', '500g', '1kg', '2kg', '5kg'],
-            'Brand'   => ['Fresh Farm', 'Green Valley', 'Nile Dairy', 'Local Market', 'Organic Co.'],
-            'Origin'  => ['Egypt', 'Imported', 'Local Farm'],
+            'Weight' => ['250g', '500g', '1kg', '2kg', '5kg'],
+            'Brand' => ['Fresh Farm', 'Green Valley', 'Nile Dairy', 'Local Market', 'Organic Co.'],
+            'Origin' => ['Egypt', 'Imported', 'Local Farm'],
             'Storage' => ['Keep refrigerated', 'Store in a cool dry place', 'Freeze after opening'],
         ];
 
@@ -26,8 +26,8 @@ class ProductAttributeSeeder extends Seeder
             foreach ($chosenAttributes as $attrName => $values) {
                 DB::table('product_attributes')->insert([
                     'product_id' => $productId,
-                    'name'       => $attrName,
-                    'value'      => fake()->randomElement($values),
+                    'name' => $attrName,
+                    'value' => fake()->randomElement($values),
                     'sort_order' => $sortOrder++,
                 ]);
             }

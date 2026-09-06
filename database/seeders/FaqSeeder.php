@@ -21,7 +21,7 @@ class FaqSeeder extends Seeder
         foreach ($faqs as $faq) {
             DB::table('frequently_asked_questions')->insert([
                 'question' => $faq['question'],
-                'answer'   => $faq['answer'],
+                'answer' => $faq['answer'],
             ]);
         }
     }

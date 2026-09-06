@@ -18,10 +18,10 @@ class SliderSeeder extends Seeder
 
         foreach ($sliders as $slider) {
             DB::table('sliders')->insert([
-                'image'     => 'https://picsum.photos/seed/' . fake()->uuid() . '/1200/400',
-                'title'     => $slider['title'],
-                'body'      => $slider['body'],
-                'link'      => $slider['link'],
+                'image' => 'https://picsum.photos/seed/'.fake()->uuid().'/1200/400',
+                'title' => $slider['title'],
+                'body' => $slider['body'],
+                'link' => $slider['link'],
                 'is_active' => true,
             ]);
         }

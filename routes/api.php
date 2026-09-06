@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\FavoriteController;
 
 use App\Http\Controllers\SupportController;
 
@@ -82,6 +83,8 @@ Route::get('productCategories/{category}', [CategoryController::class, 'getProdu
 Route::get('/products/{product}', [ProductController::class, 'show']);
 Route::get('/products/{product}/bought-together', [ProductController::class, 'boughtTogether']);
 
+Route::post('/products/{product}/favorite', [FavoriteController::class, 'store']);
+Route::delete('/products/{product}/favorite', [FavoriteController::class, 'destroy']);
 Route::get('/categories',[CategoryController::class,"index"]);
 
 Route::get('/products',[ProductsController::class,"index"]);

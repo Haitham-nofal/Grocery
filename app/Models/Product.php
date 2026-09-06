@@ -51,6 +51,12 @@ class Product extends Model
     {
         return $this->belongsToMany(SmartList::class, 'smart_list_items')->withPivot('quantity')->withTimestamps();
     }
+
+    public function favoritedBy(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
+    }
+
       
     public function averageRating(): Attribute {
      return Attribute::get(fn () => round($this->ratings->avg('stars'), 1));

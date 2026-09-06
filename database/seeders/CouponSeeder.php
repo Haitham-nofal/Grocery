@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
 
 class CouponSeeder extends Seeder
 {
@@ -20,10 +20,10 @@ class CouponSeeder extends Seeder
 
         foreach ($coupons as $coupon) {
             DB::table('coupons')->insert([
-                'code'           => $coupon['code'],
-                'discount_type'  => $coupon['discount_type'],
+                'code' => $coupon['code'],
+                'discount_type' => $coupon['discount_type'],
                 'discount_value' => $coupon['discount_value'],
-                'expires_at'     => Carbon::now()->addDays(fake()->numberBetween(10, 90)),
+                'expires_at' => Carbon::now()->addDays(fake()->numberBetween(10, 90)),
             ]);
         }
     }

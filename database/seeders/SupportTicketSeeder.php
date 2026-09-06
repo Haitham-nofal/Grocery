@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
 
 class SupportTicketSeeder extends Seeder
 {
@@ -26,17 +26,17 @@ class SupportTicketSeeder extends Seeder
 
         foreach ($orders as $order) {
             // not every order has a support ticket
-            if (!fake()->boolean(40)) {
+            if (! fake()->boolean(40)) {
                 continue;
             }
 
             DB::table('support_tickets')->insert([
-                'user_id'   => $order->user_id,
-                'order_id'  => $order->id,
-                'channel'   => fake()->randomElement($channels),
-                'status'    => fake()->randomElement($statuses),
-                'subject'   => fake()->randomElement($subjects),
-              'created_at' => Carbon::now()->subDays(fake()->numberBetween(0, 45)),
+                'user_id' => $order->user_id,
+                'order_id' => $order->id,
+                'channel' => fake()->randomElement($channels),
+                'status' => fake()->randomElement($statuses),
+                'subject' => fake()->randomElement($subjects),
+                'created_at' => Carbon::now()->subDays(fake()->numberBetween(0, 45)),
             ]);
         }
     }

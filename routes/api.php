@@ -1,17 +1,5 @@
 <?php
 
-use App\Http\Controllers\FavoriteController;
-
-use App\Http\Controllers\SupportController;
-
-use App\Http\Controllers\OrderHistoryController;
-use App\Http\Controllers\PaymentMethodController;
-
-
-use App\Http\Controllers\UserController;
-
-use App\Http\Controllers\CategoryController;
-use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\Api\Auth\ForgotPasswordController;
 use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\Auth\RegisterController;
@@ -21,9 +9,14 @@ use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\Http\Controllers\Api\Auth\SocialLoginController;
 use App\Http\Controllers\Api\Auth\VerifyMfaOtpController;
 use App\Http\Controllers\Api\Auth\VerifyPasswordResetOtpController;
-
-use Illuminate\Http\Request;
-use App\Models\Category;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\OrderHistoryController;
+use App\Http\Controllers\PaymentMethodController;
+use App\Http\Controllers\ProductsController;
+use App\Http\Controllers\SupportController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\UserDashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->name('auth.')->group(function (): void {
@@ -70,32 +63,24 @@ Route::prefix('auth')->name('auth.')->group(function (): void {
     });
 });
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+Route::get('/user', [UserController::class, 'show'])->middleware('auth:sanctum');
+Route::get('/user/dashboard', [UserDashboardController::class, 'show'])->middleware('auth:sanctum');
 
-
-Route::get("subCategories/{category}",[CategoryController::class,"getSubCategories"]);
+Route::get('subCategories/{category}', [CategoryController::class, 'getSubCategories']);
 Route::get('search', [CategoryController::class, 'search']);
 Route::get('productCategories/{category}', [CategoryController::class, 'getProducts']);
-
 
 Route::get('/products/{product}', [ProductController::class, 'show']);
 Route::get('/products/{product}/bought-together', [ProductController::class, 'boughtTogether']);
 
 Route::post('/products/{product}/favorite', [FavoriteController::class, 'store']);
 Route::delete('/products/{product}/favorite', [FavoriteController::class, 'destroy']);
-Route::get('/categories',[CategoryController::class,"index"]);
+Route::get('/categories', [CategoryController::class, 'index']);
 
-Route::get('/products',[ProductsController::class,"index"]);
+Route::get('/products', [ProductsController::class, 'index']);
 
+Route::get('/user/orders', [OrderHistoryController::class, 'show'])->middleware('auth:sanctum');
 
-Route::get('/user/orders', [OrderHistoryController::class, 'show']);
-
-
-
-Route::get('/user/payment-methods', [PaymentMethodController::class, 'show']);
-
+Route::get('/user/payment-methods', [PaymentMethodController::class, 'show'])->middleware('auth:sanctum');
 
 Route::get('/support', [SupportController::class, 'index']);
-

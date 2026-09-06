@@ -3,14 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\UserResource;
-use App\Models\User;
+use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
-    public function show(): UserResource
+    public function show(Request $request): UserResource
     {
-        $user = User::findOrFail(1);
-
-        return new UserResource($user);
+        return new UserResource($request->user()->loadMissing('role'));
     }
 }

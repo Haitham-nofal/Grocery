@@ -3,15 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\PaymentMethodCollection;
-use App\Models\User;
+use Illuminate\Http\Request;
 
 class PaymentMethodController extends Controller
 {
-    public function show(): PaymentMethodCollection
+    public function show(Request $request): PaymentMethodCollection
     {
-        $user = User::query()
-            ->with('paymentMethods')
-            ->findOrFail(1);
+        $user = $request->user()->loadMissing('paymentMethods');
 
         return PaymentMethodCollection::make($user->paymentMethods)
             ->additional(['user_id' => $user->id]);

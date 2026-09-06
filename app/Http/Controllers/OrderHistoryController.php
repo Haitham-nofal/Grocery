@@ -3,15 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\OrderHistoryCollection;
-use App\Models\User;
+use Illuminate\Http\Request;
 
 class OrderHistoryController extends Controller
 {
-    public function show(): OrderHistoryCollection
+    public function show(Request $request): OrderHistoryCollection
     {
-        $user = User::query()
-            ->with(['orders.products:id,name'])
-            ->findOrFail(1);
+        $user = $request->user()->loadMissing(['orders.products:id,name']);
 
         return OrderHistoryCollection::make($user->orders)
             ->additional(['user_id' => $user->id]);

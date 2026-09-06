@@ -1,6 +1,7 @@
 <?php
 
 
+
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\Api\Auth\ForgotPasswordController;
@@ -12,7 +13,9 @@ use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\Http\Controllers\Api\Auth\SocialLoginController;
 use App\Http\Controllers\Api\Auth\VerifyMfaOtpController;
 use App\Http\Controllers\Api\Auth\VerifyPasswordResetOtpController;
+
 use Illuminate\Http\Request;
+use App\Models\Category;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->name('auth.')->group(function (): void {
@@ -63,8 +66,15 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+
+Route::get("subCategories/{category}",[CategoryController::class,"getSubCategories"]);
+Route::get('search', [CategoryController::class, 'search']);
+Route::get('productCategories/{category}', [CategoryController::class, 'getProducts']);
+
+
 Route::get('/products/{product}', [ProductController::class, 'show']);
 
 Route::get('/categories',[CategoryController::class,"index"]);
 
 Route::get('/products',[ProductsController::class,"index"]);
+

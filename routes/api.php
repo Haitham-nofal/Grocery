@@ -13,7 +13,8 @@ use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\Http\Controllers\Api\Auth\SocialLoginController;
 use App\Http\Controllers\Api\Auth\VerifyMfaOtpController;
 use App\Http\Controllers\Api\Auth\VerifyPasswordResetOtpController;
-
+use App\Http\Controllers\Api\CartController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use Illuminate\Support\Facades\Route;
@@ -60,6 +61,14 @@ Route::prefix('auth')->name('auth.')->group(function (): void {
             ->middleware('throttle:password-reset')
             ->name('reset');
     });
+});
+
+Route::middleware('auth:sanctum')->prefix('cart')->group(function(){
+Route::get("/",[CartController::class,'show']);
+Route::post('/items',[CartController::class,'store']);
+Route::put('/items/{item}',[CartController::class,'update']);
+Route::delete('/items/{item}',[CartController::class,'destroy']);
+Route::delete('/',[CartController::class,'clear']);
 });
 
 Route::get('/user', function (Request $request) {

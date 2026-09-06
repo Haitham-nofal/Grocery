@@ -19,11 +19,11 @@ class PaymentMethodSeeder extends Seeder
                 $type = fake()->randomElement($types);
 
                 DB::table('payment_methods')->insert([
-                    'user_id'      => $userId,
-                    'type'         => $type,
-                    'stripe_token' => 'tok_' . fake()->regexify('[A-Za-z0-9]{24}'),
-                    'last_four'    => fake()->numerify('####'),
-                    'is_default'   => $i === 0,
+                    'user_id' => $userId,
+                    'type' => $type,
+                    'stripe_token' => 'tok_'.fake()->regexify('[A-Za-z0-9]{24}'),
+                    'last_four' => fake()->numerify('####'),
+                    'is_default' => $i === 0,
                 ]);
             }
         }

@@ -44,15 +44,15 @@ class CategorySeeder extends Seeder
         foreach ($mainCategories as $main) {
             $parentId = DB::table('categories')->insertGetId([
                 'parent_id' => null,
-                'name_en'   => $main['name_en'],
-                'name_ar'   => $main['name_ar'],
+                'name_en' => $main['name_en'],
+                'name_ar' => $main['name_ar'],
             ]);
 
             foreach ($main['children'] as $child) {
                 DB::table('categories')->insert([
                     'parent_id' => $parentId,
-                    'name_en'   => $child['name_en'],
-                    'name_ar'   => $child['name_ar'],
+                    'name_en' => $child['name_en'],
+                    'name_ar' => $child['name_ar'],
                 ]);
             }
         }

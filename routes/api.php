@@ -80,6 +80,7 @@ Route::get('productCategories/{category}', [CategoryController::class, 'getProdu
 
 
 Route::get('/products/{product}', [ProductController::class, 'show']);
+Route::get('/products/{product}/bought-together', [ProductController::class, 'boughtTogether']);
 
 Route::get('/categories',[CategoryController::class,"index"]);
 

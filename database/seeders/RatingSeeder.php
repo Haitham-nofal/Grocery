@@ -19,15 +19,15 @@ class RatingSeeder extends Seeder
         ];
 
         $productIds = DB::table('products')->pluck('id');
-        $userIds    = DB::table('users')->pluck('id');
+        $userIds = DB::table('users')->pluck('id');
 
         // seed roughly 150 ratings spread across random products/users
         for ($i = 0; $i < 150; $i++) {
             DB::table('ratings')->insert([
-              'comment'    => fake()->randomElement($comments),
-                'stars'      => fake()->numberBetween(1, 5),
+                'comment' => fake()->randomElement($comments),
+                'stars' => fake()->numberBetween(1, 5),
                 'product_id' => fake()->randomElement($productIds->all()),
-                'user_id'    => fake()->randomElement($userIds->all()),
+                'user_id' => fake()->randomElement($userIds->all()),
             ]);
         }
     }

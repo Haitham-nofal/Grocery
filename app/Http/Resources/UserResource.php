@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Http\Resources;
-
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -27,6 +26,7 @@ class UserResource extends JsonResource
             'phone' => $this->phone,
             'role' => $this->role?->name ?? 'customer',
             'created_at' => $this->created_at?->toIso8601String(),
+
         ];
     }
 }

@@ -9,6 +9,12 @@ use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\Http\Controllers\Api\Auth\SocialLoginController;
 use App\Http\Controllers\Api\Auth\VerifyMfaOtpController;
 use App\Http\Controllers\Api\Auth\VerifyPasswordResetOtpController;
+
+use App\Http\Controllers\Api\CartController;
+use App\Http\Controllers\ProductController;
+use Illuminate\Http\Request;
+use App\Models\Category;
+
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\OrderHistoryController;
@@ -17,6 +23,7 @@ use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\SupportController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserDashboardController;
+
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->name('auth.')->group(function (): void {
@@ -63,8 +70,23 @@ Route::prefix('auth')->name('auth.')->group(function (): void {
     });
 });
 
+
+Route::middleware('auth:sanctum')->prefix('cart')->group(function(){
+Route::get("/",[CartController::class,'show']);
+Route::post('/items',[CartController::class,'store']);
+Route::put('/items/{item}',[CartController::class,'update']);
+Route::delete('/items/{item}',[CartController::class,'destroy']);
+Route::delete('/',[CartController::class,'clear']);
+});
+
+Route::get('/user', function (Request $request) {
+    return $request->user();
+})->middleware('auth:sanctum');
+
+=======
 Route::get('/user', [UserController::class, 'show'])->middleware('auth:sanctum');
 Route::get('/user/dashboard', [UserDashboardController::class, 'show'])->middleware('auth:sanctum');
+
 
 Route::get('subCategories/{category}', [CategoryController::class, 'getSubCategories']);
 Route::get('search', [CategoryController::class, 'search']);

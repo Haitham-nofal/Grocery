@@ -33,20 +33,6 @@ class UserController extends Controller
         return view('admin.users.customers', compact('users'));
     }
 
-    public function deliveryPartners(): View
-    {
-        $users = $this->userService->getUsers('delivery_partner');
-
-        return view('admin.users.delivery-partners', compact('users'));
-    }
-
-    public function supportAgents(): View
-    {
-        $users = $this->userService->getUsers('support_agent');
-
-        return view('admin.users.support-agents', compact('users'));
-    }
-
     public function admins(): View
     {
         $users = $this->userService->getUsers('admin');

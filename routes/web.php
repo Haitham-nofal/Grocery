@@ -4,11 +4,14 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DeliveryController;
+use App\Http\Controllers\Admin\DeliveryPartnerController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\PromotionBannerController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SupportAgentController;
 use App\Http\Controllers\Admin\SupportController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
@@ -76,18 +79,35 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [CouponController::class, 'index'])->name('index');
         Route::get('create', [CouponController::class, 'create'])->name('create');
         Route::post('/', [CouponController::class, 'store'])->name('store');
-        Route::get('promotions', [CouponController::class, 'promotions'])->name('promotions');
+        Route::get('promotions', [PromotionBannerController::class, 'index'])->name('promotions');
         Route::get('{id}', [CouponController::class, 'show'])->name('show');
         Route::delete('{id}', [CouponController::class, 'destroy'])->name('destroy');
+    });
+
+    // 6.1 Promotional Banners CRUD
+    Route::prefix('promotions')->name('promotions.')->group(function () {
+        Route::get('/', [PromotionBannerController::class, 'index'])->name('index');
+        Route::get('create', [PromotionBannerController::class, 'create'])->name('create');
+        Route::post('/', [PromotionBannerController::class, 'store'])->name('store');
+        Route::get('{id}/edit', [PromotionBannerController::class, 'edit'])->name('edit');
+        Route::put('{id}', [PromotionBannerController::class, 'update'])->name('update');
+        Route::delete('{id}', [PromotionBannerController::class, 'destroy'])->name('destroy');
     });
 
     // 7. Users
     Route::prefix('users')->name('users.')->group(function () {
         Route::get('/', [UserController::class, 'index'])->name('index');
         Route::get('customers', [UserController::class, 'customers'])->name('customers');
-        Route::get('delivery-partners', [UserController::class, 'deliveryPartners'])->name('delivery-partners');
-        Route::get('support-agents', [UserController::class, 'supportAgents'])->name('support-agents');
         Route::get('admins', [UserController::class, 'admins'])->name('admins');
+
+        // Delivery Partners (Fleet Couriers)
+        Route::get('delivery-partners', [DeliveryPartnerController::class, 'index'])->name('delivery-partners');
+        Route::post('delivery-partners', [DeliveryPartnerController::class, 'store'])->name('delivery-partners.store');
+
+        // Customer Support Agents
+        Route::get('support-agents', [SupportAgentController::class, 'index'])->name('support-agents');
+        Route::post('support-agents', [SupportAgentController::class, 'store'])->name('support-agents.store');
+
         Route::get('{id}', [UserController::class, 'show'])->name('show');
         Route::post('/', [UserController::class, 'store'])->name('store');
         Route::put('{id}', [UserController::class, 'update'])->name('update');

@@ -22,6 +22,7 @@ class UpdateUserRequest extends FormRequest
             'email' => ['sometimes', 'required', 'email', 'max:255'],
             'phone' => ['sometimes', 'required', 'string', 'max:20'],
             'role_id' => ['sometimes', 'required', 'integer'],
+            'password' => ['sometimes', 'nullable', 'string', 'min:6'],
         ];
     }
 }

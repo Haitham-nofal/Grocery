@@ -25,6 +25,8 @@ class DatabaseSeeder extends Seeder
 
             // Core entities
             UserSeeder::class,
+            DeliveryPartnerProfileSeeder::class,
+            SupportAgentProfileSeeder::class,
             CategorySeeder::class,
             ProductSeeder::class,
             ProductAttributeSeeder::class,

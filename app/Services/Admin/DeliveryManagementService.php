@@ -34,7 +34,7 @@ class DeliveryManagementService
             if (DB::connection()->getPdo()) {
                 $roleId = DB::table('roles')->where('name', 'delivery_partner')->value('id');
                 if ($roleId) {
-                    $drivers = User::query()->where('role_id', $roleId)->with('deliveries')->get();
+                    $drivers = User::query()->where('role_id', $roleId)->with(['deliveries', 'deliveryProfile'])->get();
                     if ($drivers->isNotEmpty()) {
                         return $drivers;
                     }

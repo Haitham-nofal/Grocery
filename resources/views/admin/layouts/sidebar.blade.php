@@ -108,15 +108,15 @@
     </li>
 
     <!-- 6. Coupons & Promotions -->
-    <li class="nav-item menu-items {{ request()->routeIs('admin.coupons.*') ? 'active' : '' }}">
-      <a class="nav-link" data-bs-toggle="collapse" href="#coupons-menu" aria-expanded="{{ request()->routeIs('admin.coupons.*') ? 'true' : 'false' }}">
+    <li class="nav-item menu-items {{ request()->routeIs('admin.coupons.*', 'admin.promotions.*') ? 'active' : '' }}">
+      <a class="nav-link" data-bs-toggle="collapse" href="#coupons-menu" aria-expanded="{{ request()->routeIs('admin.coupons.*', 'admin.promotions.*') ? 'true' : 'false' }}">
         <span class="menu-icon">
           <i class="mdi mdi-ticket-percent text-success"></i>
         </span>
         <span class="menu-title">Coupons & Deals</span>
         <i class="menu-arrow"></i>
       </a>
-      <div class="collapse {{ request()->routeIs('admin.coupons.*') ? 'show' : '' }}" id="coupons-menu">
+      <div class="collapse {{ request()->routeIs('admin.coupons.*', 'admin.promotions.*') ? 'show' : '' }}" id="coupons-menu">
         <ul class="nav flex-column sub-menu">
           <li class="nav-item"> <a class="nav-link" href="{{ route('admin.coupons.index') }}">Coupons List</a></li>
           <li class="nav-item"> <a class="nav-link" href="{{ route('admin.coupons.create') }}">Add Coupon</a></li>

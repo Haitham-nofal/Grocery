@@ -48,6 +48,13 @@
                 <a href="{{ route('admin.categories.edit', $sub->id) }}" class="btn btn-sm btn-outline-warning">
                   <i class="mdi mdi-pencil"></i> Edit
                 </a>
+                <form action="{{ route('admin.categories.destroy', $sub->id) }}" method="POST" class="d-inline-block" onsubmit="return confirm('Delete this category?');">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" class="btn btn-sm btn-outline-danger">
+                    <i class="mdi mdi-trash-can-outline"></i> Delete
+                  </button>
+                </form>
               </td>
             </tr>
           @empty

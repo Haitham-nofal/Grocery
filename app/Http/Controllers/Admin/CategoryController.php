@@ -5,63 +5,66 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreCategoryRequest;
 use App\Http\Requests\Admin\UpdateCategoryRequest;
-use App\Services\Admin\CategoryService;
+use App\Models\Category;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 
 class CategoryController extends Controller
 {
-    public function __construct(
-        protected CategoryService $categoryService
-    ) {}
 
-    public function index(): View
-    {
-        $categories = $this->categoryService->getCategoriesTree();
+  public function index(): View
+  {
+    $categories = Category::parents()
+      ->with(['children' => fn($q) => $q->withCount('products')])
+      ->withCount('products')
+      ->get();
 
-        return view('admin.categories.index', compact('categories'));
+    return view('admin.categories.index', compact('categories'));
+  }
+
+  public function create(): View
+  {
+    $parents = Category::parents()->get();
+
+    return view('admin.categories.create', compact('parents'));
+  }
+
+  public function store(StoreCategoryRequest $request): RedirectResponse
+  {
+    Category::create($request->validated());
+
+    return redirect()->route('admin.categories.index')->with('success', 'Category created successfully.');
+  }
+
+  public function edit(Category $category): View
+  {
+    $parents = Category::parents()->get();
+
+    return view('admin.categories.edit', compact('category', 'parents'));
+  }
+
+  public function update(UpdateCategoryRequest $request, Category $category): RedirectResponse
+  {
+    $category->update($request->validated());
+
+    return redirect()->route('admin.categories.index')->with('success', 'Category updated successfully.');
+  }
+
+  public function destroy(Category $category): RedirectResponse
+  {
+    if ($category->name_en === 'Uncategorized') {
+        return redirect()->route('admin.categories.index')->with('error', 'You cannot delete the default Uncategorized category.');
     }
 
-    public function create(): View
-    {
-        $parents = $this->categoryService->getAllCategories();
+    $category->delete();
 
-        return view('admin.categories.create', compact('parents'));
-    }
+    return redirect()->route('admin.categories.index')->with('success', 'Category removed successfully.');
+  }
 
-    public function store(StoreCategoryRequest $request): RedirectResponse
-    {
-        $this->categoryService->storeCategory($request->validated());
+  public function subcategories(): View
+  {
+    $subcategories = Category::subcategories()->with('parent')->withCount('products')->get();
 
-        return redirect()->route('admin.categories.index')->with('success', 'Category created successfully.');
-    }
-
-    public function edit(int $id): View
-    {
-        $category = $this->categoryService->getAllCategories()->firstWhere('id', $id) ?? (object) ['id' => $id, 'name_en' => 'Produce', 'name_ar' => 'منتجات طازجة', 'parent_id' => null];
-        $parents = $this->categoryService->getAllCategories();
-
-        return view('admin.categories.edit', compact('category', 'parents'));
-    }
-
-    public function update(UpdateCategoryRequest $request, int $id): RedirectResponse
-    {
-        $this->categoryService->updateCategory($id, $request->validated());
-
-        return redirect()->route('admin.categories.index')->with('success', 'Category updated successfully.');
-    }
-
-    public function destroy(int $id): RedirectResponse
-    {
-        $this->categoryService->deleteCategory($id);
-
-        return redirect()->route('admin.categories.index')->with('success', 'Category removed successfully.');
-    }
-
-    public function subcategories(): View
-    {
-        $subcategories = $this->categoryService->getSubcategories();
-
-        return view('admin.categories.subcategories', compact('subcategories'));
-    }
+    return view('admin.categories.subcategories', compact('subcategories'));
+  }
 }

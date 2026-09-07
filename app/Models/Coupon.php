@@ -6,9 +6,10 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['code', 'discount_type', 'discount_value', 'expires_at'])]
+
 class Coupon extends Model
 {
+    protected $fillable = ['code', 'discount_type', 'discount_value', 'expires_at'];
     public $timestamps = false;
 
     protected function casts(): array

@@ -14,6 +14,8 @@ use App\Http\Controllers\Api\Auth\SocialLoginController;
 use App\Http\Controllers\Api\Auth\VerifyMfaOtpController;
 use App\Http\Controllers\Api\Auth\VerifyPasswordResetOtpController;
 use App\Http\Controllers\Api\CartController;
+use App\Http\Controllers\Api\CheckoutController;
+use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Http\Request;
 use App\Models\Category;
@@ -70,6 +72,18 @@ Route::put('/items/{item}',[CartController::class,'update']);
 Route::delete('/items/{item}',[CartController::class,'destroy']);
 Route::delete('/',[CartController::class,'clear']);
 });
+
+
+Route::middleware("auth:sanctum")->post('/checkout',[CheckoutController::class,'store']);
+
+Route::middleware('auth:sanctum')->prefix('orders')->group(function(){
+    Route::get('/',[OrderController::class,'index']);
+    Route::get('/{order}',[OrderController::class,'show']);
+
+});
+
+
+
 
 Route::get('/user', function (Request $request) {
     return $request->user();

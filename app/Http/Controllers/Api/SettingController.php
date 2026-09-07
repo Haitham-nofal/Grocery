@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SettingRequest;
 use App\Http\Resources\SettingResource;
+use App\Traits\ApiJsonTrait;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
 
 class SettingController extends Controller
 {
+    use ApiJsonTrait;
     /**
      * Get authenticated user's settings.
      */
@@ -19,16 +21,13 @@ class SettingController extends Controller
 
         $setting = $user->setting;
 
-        if (!$setting) {
-            return response()->json([
-                'message' => 'Settings not found.',
-            ], 404);
-        }
+                    if($setting->isEmpty()){
+          return $this->errorApiTrait("failed to Show Setting",404);
 
-        return response()->json([
-            'message' => 'Settings retrieved successfully.',
-            'data' => new SettingResource($setting),
-        ]);
+        }
+          return $this->successApiTrait(" Smart List Show successfully",SettingResource::collection($setting),200) ;
+
+   
     }
 
     /**
@@ -48,10 +47,12 @@ class SettingController extends Controller
             $request->validated()
         );
 
-        return response()->json([
-            'message' => 'Settings created successfully.',
-            'data' => new SettingResource($setting),
-        ], 201);
+                        if($setting->isEmpty()){
+          return $this->errorApiTrait("failed to Create Setting",404);
+
+        }
+          return $this->successApiTrait(" Smart List Create successfully",SettingResource::collection($setting),200) ;
+
     }
 
     /**
@@ -63,20 +64,18 @@ class SettingController extends Controller
 
         $setting = $user->setting;
 
-        if (!$setting) {
-            return response()->json([
-                'message' => 'Settings not found.',
-            ], 404);
-        }
+   
 
         $setting->update(
             $request->validated()
         );
 
-        return response()->json([
-            'message' => 'Settings updated successfully.',
-            'data' => new SettingResource($setting->fresh()),
-        ]);
+                        if($setting->isEmpty()){
+          return $this->errorApiTrait("failed to Update Setting",404);
+
+        }
+          return $this->successApiTrait(" Smart List Updated successfully",SettingResource::collection($setting),200) ;
+
     }
 
     /**
@@ -88,16 +87,15 @@ class SettingController extends Controller
 
         $setting = $user->setting;
 
-        if (!$setting) {
-            return response()->json([
-                'message' => 'Settings not found.',
-            ], 404);
-        }
+    
 
         $setting->delete();
 
-        return response()->json([
-            'message' => 'Settings deleted successfully.',
-        ]);
+                          if($setting->isEmpty()){
+          return $this->errorApiTrait("failed to Delete Setting",404);
+
+        }
+          return $this->successApiTrait(" Smart List Deleted successfully",SettingResource::collection($setting),200) ;
+
     }
 }

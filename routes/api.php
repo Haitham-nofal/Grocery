@@ -107,7 +107,7 @@ Route::prefix('user')->middleware('auth:sanctum')->group(function (): void {
     Route::resource('smart-lists', SmartListController::class);
     Route::post(
         'smart-lists/{smartList}/items',
-        [SmartItemController::class, 'store']
+        [SmartItemController::class, 'toggleSmartItemList']
 
     );
 });

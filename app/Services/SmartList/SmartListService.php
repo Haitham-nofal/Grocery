@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 
 class SmartListService
 {
-    public function getUserLists(User $user)
+    public function getUserLists(User $user,int $perPage=5)
     {
         return $user->smartLists()
             ->with([
@@ -18,7 +18,7 @@ class SmartListService
             ])
             ->withCount('items')
             ->latest()
-            ->get();
+            ->paginate($perPage);
     }
 
     public function create(User $user, array $data): SmartList

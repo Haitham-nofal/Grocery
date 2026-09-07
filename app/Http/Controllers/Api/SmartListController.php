@@ -12,26 +12,31 @@ use App\Http\Resources\SmartListItemResource;
 use App\Models\SmartList;
 use App\Models\SmartListItem;
 use App\Services\SmartList\SmartListService;
+use App\Traits\ApiJsonTrait;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class SmartListController extends Controller
 {
+    use ApiJsonTrait;
     public function __construct(
         private readonly SmartListService $service
     ) {}
 
     public function index(Request $request): JsonResponse
     {
+        $perPage = $request['perPage'];
+
         $lists = $this->service->getUserLists(
-            $request->user()
+            $request->user(),
+            (int) $perPage
         );
 
-        return response()->json([
-            'status' => true,
-            'message' => 'Smart lists retrieved successfully.',
-            'data' => SmartListResource::collection($lists),
-        ]);
+
+        if ($lists->isEmpty()) {
+            return $this->errorApiTrait("failed to index Smart List", 404);
+        }
+        return $this->successApiTrait(" Smart List retrieved successfully", SmartListResource::collection($lists), 200);
     }
 
     public function store(
@@ -42,11 +47,11 @@ class SmartListController extends Controller
             $request->validated()
         );
 
-        return response()->json([
-            'status' => true,
-            'message' => 'Smart list created successfully.',
-            'data' => new SmartListResource($smartList),
-        ], 201);
+
+        if ($smartList->isEmpty()) {
+            return $this->errorApiTrait("failed to create Smart List", 404);
+        }
+        return $this->successApiTrait("Smart list created successfully", SmartListResource::collection($smartList), 200);
     }
 
     public function show(
@@ -59,14 +64,14 @@ class SmartListController extends Controller
             'items.product',
         ]);
 
-        return response()->json([
-            'status' => true,
-            'message' => 'Smart list retrieved successfully.',
-            'data' => new SmartListResource($smartList),
-        ]);
+        if ($smartList->isEmpty()) {
+            return $this->errorApiTrait("failed to show Smart List", 404);
+        }
+        return $this->successApiTrait(" Smart List retrieved successfully", SmartListResource::collection($smartList), 200);
     }
 
-    public function update(  UpdateSmartListRequest $request,   SmartList $smartList): JsonResponse {
+    public function update(UpdateSmartListRequest $request,   SmartList $smartList): JsonResponse
+    {
         $this->ensureOwnership($request, $smartList);
 
         $smartList = $this->service->update(
@@ -74,11 +79,10 @@ class SmartListController extends Controller
             $request->validated()
         );
 
-        return response()->json([
-            'status' => true,
-            'message' => 'Smart list updated successfully.',
-            'data' => new SmartListResource($smartList),
-        ]);
+        if ($smartList->isEmpty()) {
+            return $this->errorApiTrait("failed to update Smart List", 404);
+        }
+        return $this->successApiTrait(" Smart List Updated successfully", SmartListResource::collection($smartList), 200);
     }
 
     public function destroy(
@@ -89,10 +93,10 @@ class SmartListController extends Controller
 
         $this->service->delete($smartList);
 
-        return response()->json([
-            'status' => true,
-            'message' => 'Smart list deleted successfully.',
-        ]);
+        if ($smartList->isEmpty()) {
+            return $this->errorApiTrait("failed to destroy Smart List", 404);
+        }
+        return $this->successApiTrait(" Smart List Deleted successfully", SmartListResource::collection($smartList), 200);
     }
 
 
@@ -105,17 +109,7 @@ class SmartListController extends Controller
     {
         abort_unless(
             $smartList->user_id === $request->user()->id,
-            404
-        );
-    }
-
-    private function ensureItemBelongsToList(
-        SmartList $smartList,
-        SmartListItem $item
-    ): void {
-        abort_unless(
-            $item->smart_list_id === $smartList->id,
-            404
+            403
         );
     }
 }

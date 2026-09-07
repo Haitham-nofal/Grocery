@@ -7,12 +7,14 @@ use App\Http\Requests\Address\StoreAddressRequest;
 use App\Http\Requests\Address\UpdateAddressRequest;
 use App\Http\Resources\Address\AddressResource;
 use App\Models\Address;
+use App\Traits\ApiJsonTrait;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AddressController extends Controller
 {
+    use ApiJsonTrait;
     /**
      * Display a listing of the user's addresses.
      */
@@ -23,11 +25,12 @@ class AddressController extends Controller
             ->latest()
             ->get();
 
-        return response()->json([
-            'status' => true,
-            'message' => 'User addresses retrieved successfully',
-            'data' => AddressResource::collection($addresses),
-        ]);
+              if($addresses->isEmpty()){
+          return $this->errorApiTrait("failed to index Addresses",404);
+
+        }
+          return $this->successApiTrait("all Addresses indexed successfully",AddressResource::collection($addresses),200) ;
+
     }
 
     /**
@@ -47,11 +50,12 @@ class AddressController extends Controller
             $request->validated()
         );
 
-        return response()->json([
-            'status' => true,
-            'message' => 'Address created successfully',
-            'data' => new AddressResource($address),
-        ], 201);
+                   if($address->isEmpty()){
+          return $this->errorApiTrait("failed to Create Addresses",404);
+
+        }
+          return $this->successApiTrait(" Address Create successfully",AddressResource::collection($address),200) ;
+
     }
 
     /**
@@ -61,11 +65,12 @@ class AddressController extends Controller
     {
         $this->authorizeAddress($request, $address);
 
-        return response()->json([
-            'status' => true,
-            'message' => 'Address retrieved successfully',
-            'data' => new AddressResource($address),
-        ]);
+                      if($address->isEmpty()){
+          return $this->errorApiTrait("failed to Show Address",404);
+
+        }
+          return $this->successApiTrait("Address retrieved successfully",AddressResource::collection($address),200) ;
+
     }
 
     /**
@@ -89,12 +94,13 @@ class AddressController extends Controller
         $address->update(
             $request->validated()
         );
+ 
+                       if($address->isEmpty()){
+          return $this->errorApiTrait("failed to Update Addresse",404);
 
-        return response()->json([
-            'status' => true,
-            'message' => 'Address updated successfully',
-            'data' => new AddressResource($address->refresh()),
-        ]);
+        }
+          return $this->successApiTrait("Address Updated successfully",AddressResource::collection($address),200) ;
+
     }
 
     /**
@@ -106,10 +112,12 @@ public function destroy(Request $request, Address $address): JsonResponse
 
     $address->delete();
 
-    return response()->json([
-        'status' => true,
-        'message' => 'Address deleted successfully',
-    ]);
+                   if($address->isEmpty()){
+          return $this->errorApiTrait("failed to Delete Address",404);
+
+        }
+          return $this->successApiTrait("Address Deleted successfully",200) ;
+
 }
 
     /**
@@ -121,7 +129,7 @@ public function destroy(Request $request, Address $address): JsonResponse
     ): void {
         abort_unless(
             $address->user_id === $request->user()->id,
-            404
+            403
         );
     }
 }

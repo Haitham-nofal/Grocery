@@ -56,8 +56,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     // 4. Orders
     Route::prefix('orders')->name('orders.')->group(function () {
         Route::get('/', [OrderController::class, 'index'])->name('index');
-        Route::get('{id}', [OrderController::class, 'show'])->name('show');
-        Route::patch('{id}/status', [OrderController::class, 'updateStatus'])->name('status.update');
+        Route::get('{order}', [OrderController::class, 'show'])->name('show');
+        Route::patch('{order}/status', [OrderController::class, 'updateStatus'])->name('status.update');
     });
 
     // 5. Deliveries & Fleet ?

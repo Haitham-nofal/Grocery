@@ -15,7 +15,9 @@ return new class extends Migration
                 ->nullable()
                 ->constrained('addresses')
                 ->nullOnDelete(); // Set address_id to null if the associated address is deleted
-            $table->foreignId('coupon_id')->constrained()->nullable();
+            $table->foreignId('coupon_id')->nullable()
+                ->constrained('coupons')
+                ->nullOnDelete();
             $table->decimal('subtotal', 10, 2);
             $table->decimal('tax', 10, 2)->nullable();
             $table->decimal('delivery_fee', 10, 2);

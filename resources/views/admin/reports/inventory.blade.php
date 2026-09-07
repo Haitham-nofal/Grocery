@@ -9,7 +9,7 @@
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb mb-0 ps-0">
         <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}" class="text-muted">Dashboard</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('admin.inventory.index') }}" class="text-muted">Inventory</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('admin.catalog.inventory.index') }}" class="text-muted">Inventory</a></li>
         <li class="breadcrumb-item active text-success" aria-current="page">Reports</li>
       </ol>
     </nav>

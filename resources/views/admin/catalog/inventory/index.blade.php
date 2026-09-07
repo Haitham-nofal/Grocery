@@ -14,7 +14,7 @@
       </ol>
     </nav>
   </div>
-  <a href="{{ route('admin.inventory.low-stock') }}" class="btn btn-outline-danger btn-icon-text">
+  <a href="{{ route('admin.catalog.inventory.low-stock') }}" class="btn btn-outline-danger btn-icon-text">
     <i class="mdi mdi-alert-circle btn-icon-prepend"></i> View Low Stock Alerts
   </a>
 </div>
@@ -63,7 +63,7 @@
                 @endif
               </td>
               <td>
-                <form action="{{ route('admin.inventory.stock.update') }}" method="POST" class="d-flex align-items-center gap-1">
+                <form action="{{ route('admin.catalog.inventory.stock.update') }}" method="POST" class="d-flex align-items-center gap-1">
                   @csrf
                   <input type="hidden" name="product_id" value="{{ $item->id }}">
                   <select name="operation" class="form-select form-select-sm bg-dark text-white border-secondary" style="width: 100px;">

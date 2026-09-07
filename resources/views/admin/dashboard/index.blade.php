@@ -247,7 +247,7 @@
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="card-title mb-0">Low Stock SKUs</h4>
-          <a href="{{ route('admin.inventory.low-stock') }}" class="btn btn-sm btn-outline-danger">Inventory</a>
+          <a href="{{ route('admin.catalog.inventory.low-stock') }}" class="btn btn-sm btn-outline-danger">Inventory</a>
         </div>
         <p class="text-muted small">Items below minimum reorder threshold</p>
         <div class="list-wrapper">

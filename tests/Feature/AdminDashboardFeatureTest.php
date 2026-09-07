@@ -1,5 +1,9 @@
 <?php
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
+
 test('admin overview dashboard responds with status 200', function () {
     $response = $this->get(route('admin.dashboard'));
     $response->assertOk();

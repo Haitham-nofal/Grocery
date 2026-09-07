@@ -40,11 +40,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('pricing', [ProductController::class, 'updatePricing'])->name('pricing.update');
     });
 
-    // Inventory top-level route aliases
-    Route::get('inventory', [ProductController::class, 'inventory'])->name('inventory.index');
-    Route::get('inventory/low-stock', [ProductController::class, 'lowStock'])->name('inventory.low-stock');
-    Route::post('inventory/stock', [ProductController::class, 'updateStock'])->name('inventory.stock.update');
-
     // 3. Categories
     Route::prefix('categories')->name('categories.')->group(function () {
         Route::get('/', [CategoryController::class, 'index'])->name('index');
@@ -55,7 +50,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('{id}', [CategoryController::class, 'update'])->name('update');
         Route::delete('{id}', [CategoryController::class, 'destroy'])->name('destroy');
     });
-
     // 4. Orders
     Route::prefix('orders')->name('orders.')->group(function () {
         Route::get('/', [OrderController::class, 'index'])->name('index');
@@ -63,7 +57,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::patch('{id}/status', [OrderController::class, 'updateStatus'])->name('status.update');
     });
 
-    // 5. Deliveries & Fleet
+    // 5. Deliveries & Fleet ?
     Route::prefix('deliveries')->name('deliveries.')->group(function () {
         Route::get('/', [DeliveryController::class, 'overview'])->name('overview');
         Route::get('overview', [DeliveryController::class, 'overview']);
@@ -99,6 +93,16 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('{id}', [UserController::class, 'update'])->name('update');
     });
 
+    // 10. Roles & Permissions
+    Route::prefix('roles')->name('roles.')->group(function () {
+        Route::get('/', [RoleController::class, 'roles'])->name('index');
+        Route::get('permissions', [RoleController::class, 'permissions'])->name('permissions');
+        Route::get('admin-users', [RoleController::class, 'adminUsers'])->name('admin-users');
+        Route::get('admins', [RoleController::class, 'adminUsers'])->name('admins');
+        Route::get('{id}', [RoleController::class, 'roleDetails'])->name('show');
+        Route::post('/', [RoleController::class, 'storeRole'])->name('store');
+    });
+
     // 8. Support & AI
     Route::prefix('support')->name('support.')->group(function () {
         Route::get('/', [SupportController::class, 'overview'])->name('overview');
@@ -121,16 +125,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('inventory', [ReportController::class, 'inventory'])->name('inventory');
         Route::get('delivery-sla', [ReportController::class, 'deliverySla'])->name('delivery-sla');
         Route::get('customers', [ReportController::class, 'customers'])->name('customers');
-    });
-
-    // 10. Roles & Permissions
-    Route::prefix('roles')->name('roles.')->group(function () {
-        Route::get('/', [RoleController::class, 'roles'])->name('index');
-        Route::get('permissions', [RoleController::class, 'permissions'])->name('permissions');
-        Route::get('admin-users', [RoleController::class, 'adminUsers'])->name('admin-users');
-        Route::get('admins', [RoleController::class, 'adminUsers'])->name('admins');
-        Route::get('{id}', [RoleController::class, 'roleDetails'])->name('show');
-        Route::post('/', [RoleController::class, 'storeRole'])->name('store');
     });
 
     // 11. Settings

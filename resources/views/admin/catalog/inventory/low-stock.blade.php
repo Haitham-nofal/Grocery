@@ -9,12 +9,12 @@
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb mb-0 ps-0">
         <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}" class="text-muted">Dashboard</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('admin.inventory.index') }}" class="text-muted">Inventory</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('admin.catalog.inventory.index') }}" class="text-muted">Inventory</a></li>
         <li class="breadcrumb-item active text-danger" aria-current="page">Low Stock Alerts</li>
       </ol>
     </nav>
   </div>
-  <a href="{{ route('admin.inventory.index') }}" class="btn btn-outline-secondary">
+  <a href="{{ route('admin.catalog.inventory.index') }}" class="btn btn-outline-secondary">
     <i class="mdi mdi-arrow-left me-1"></i> Full Inventory
   </a>
 </div>
@@ -66,7 +66,7 @@
                 </span>
               </td>
               <td>
-                <form action="{{ route('admin.inventory.stock.update') }}" method="POST" class="d-flex align-items-center gap-2">
+                <form action="{{ route('admin.catalog.inventory.stock.update') }}" method="POST" class="d-flex align-items-center gap-2">
                   @csrf
                   <input type="hidden" name="product_id" value="{{ $prod->id }}">
                   <input type="hidden" name="operation" value="add">

@@ -91,7 +91,7 @@
         </div>
 
         <h5 class="text-white mt-4 mb-3">Quick Stock Adjust</h5>
-        <form action="{{ route('admin.inventory.stock.update') }}" method="POST" class="row g-2 align-items-center">
+        <form action="{{ route('admin.catalog.inventory.stock.update') }}" method="POST" class="row g-2 align-items-center">
           @csrf
           <input type="hidden" name="product_id" value="{{ $product->id }}">
           <div class="col-auto">

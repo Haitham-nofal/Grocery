@@ -3,138 +3,130 @@
 namespace App\Services\Admin;
 
 use App\Models\Coupon;
+use App\Models\Promotion;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class PromotionService
 {
     /**
-     * Get list of coupons.
+     * Get all coupons with their order counts, newest first.
+     *
+     * @throws \RuntimeException
      */
     public function getCoupons(): Collection
     {
         try {
-            if (DB::connection()->getPdo()) {
-                $coupons = Coupon::query()->withCount('orders')->latest('id')->get();
-                if ($coupons->isNotEmpty()) {
-                    return $coupons;
-                }
-            }
-        } catch (Throwable) {
-            // Handled
+            return Coupon::query()
+                ->withCount('orders')
+                ->latest('id')
+                ->get();
+        } catch (Throwable $e) {
+            Log::error('PromotionService::getCoupons failed', [
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            throw new \RuntimeException('Unable to retrieve coupons.', previous: $e);
         }
-
-        return collect([
-            (object) [
-                'id' => 1,
-                'code' => 'GROCERY10',
-                'discount_type' => 'percentage',
-                'discount_value' => 10.00,
-                'expires_at' => now()->addDays(20),
-                'orders_count' => 142,
-                'status' => 'active',
-            ],
-            (object) [
-                'id' => 2,
-                'code' => 'WELCOME50',
-                'discount_type' => 'fixed',
-                'discount_value' => 50.00,
-                'expires_at' => now()->addDays(45),
-                'orders_count' => 88,
-                'status' => 'active',
-            ],
-            (object) [
-                'id' => 3,
-                'code' => 'FREEDELIVERY',
-                'discount_type' => 'fixed',
-                'discount_value' => 15.00,
-                'expires_at' => now()->addDays(5),
-                'orders_count' => 310,
-                'status' => 'active',
-            ],
-            (object) [
-                'id' => 4,
-                'code' => 'SUMMER2025',
-                'discount_type' => 'percentage',
-                'discount_value' => 20.00,
-                'expires_at' => now()->subDays(10),
-                'orders_count' => 95,
-                'status' => 'expired',
-            ],
-        ]);
     }
 
     /**
-     * Get details of a single coupon.
+     * Get a single coupon with its orders count.
+     *
+     * @throws ModelNotFoundException
+     * @throws \RuntimeException
      */
-    public function getCouponDetails(int $id): object
-    {
-        return (object) [
-            'id' => $id,
-            'code' => 'GROCERY10',
-            'discount_type' => 'percentage',
-            'discount_value' => 10.00,
-            'expires_at' => now()->addDays(20),
-            'orders_count' => 142,
-            'total_discounted_amount' => 4260.00,
-            'status' => 'active',
-            'recent_orders' => collect([
-                (object) ['order_id' => 1042, 'customer' => 'Sarah Johnson', 'saved_amount' => 8.45, 'date' => 'Today'],
-                (object) ['order_id' => 1039, 'customer' => 'Omar Sherif', 'saved_amount' => 21.00, 'date' => 'Today'],
-            ]),
-        ];
-    }
-
-    /**
-     * Store a new coupon.
-     */
-    public function storeCoupon(array $data): object
+    public function getCouponDetails(int $id): Coupon
     {
         try {
-            return Coupon::query()->create($data);
-        } catch (Throwable) {
-            return (object) array_merge(['id' => rand(10, 99)], $data);
+            return Coupon::query()
+                ->withCount('orders')
+                ->findOrFail($id);
+        } catch (ModelNotFoundException $e) {
+            throw $e;
+        } catch (Throwable $e) {
+            Log::error('PromotionService::getCouponDetails failed', [
+                'coupon_id' => $id,
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            throw new \RuntimeException("Unable to retrieve coupon #{$id}.", previous: $e);
         }
     }
 
     /**
-     * Delete coupon.
+     * Store a new coupon inside a DB transaction.
+     *
+     * @param  array<string, mixed>  $data  Already validated via StoreCouponRequest.
+     *
+     * @throws \RuntimeException
+     */
+    public function storeCoupon(array $data): Coupon
+    {
+        try {
+            return DB::transaction(function () use ($data): Coupon {
+                /** @var Coupon $coupon */
+                $coupon = Coupon::query()->create($data);
+
+                return $coupon;
+            });
+        } catch (Throwable $e) {
+            Log::error('PromotionService::storeCoupon failed', [
+                'data' => $data,
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            throw new \RuntimeException('Unable to create coupon.', previous: $e);
+        }
+    }
+
+    /**
+     * Delete a coupon by ID.
+     *
+     * @throws ModelNotFoundException When coupon does not exist.
+     * @throws \RuntimeException On unexpected DB error.
      */
     public function deleteCoupon(int $id): bool
     {
         try {
-            $coupon = Coupon::query()->find($id);
-            if ($coupon) {
-                return $coupon->delete();
-            }
-        } catch (Throwable) {
-            // Handled
-        }
+            $coupon = Coupon::query()->findOrFail($id);
 
-        return true;
+            return (bool) $coupon->delete();
+        } catch (ModelNotFoundException $e) {
+            throw $e;
+        } catch (Throwable $e) {
+            Log::error('PromotionService::deleteCoupon failed', [
+                'coupon_id' => $id,
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            throw new \RuntimeException("Unable to delete coupon #{$id}.", previous: $e);
+        }
     }
 
     /**
-     * Get active homepage promo sliders and banners.
+     * Get active homepage promo sliders/banners, ordered by sort_order.
+     *
+     * @throws \RuntimeException
      */
     public function getPromotions(): Collection
     {
-        return collect([
-            (object) [
-                'id' => 1,
-                'title' => "Don't miss our daily amazing deals.",
-                'subtitle' => 'Save up to 60% off on your first order',
-                'button_text' => 'Shop Now',
-                'active' => true,
-            ],
-            (object) [
-                'id' => 2,
-                'title' => 'Organic Fresh Produce',
-                'subtitle' => 'Farm to doorstep in under 30 minutes',
-                'button_text' => 'Order Organic',
-                'active' => true,
-            ],
-        ]);
+        try {
+            return Promotion::active()->get();
+        } catch (Throwable $e) {
+            Log::error('PromotionService::getPromotions failed', [
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            throw new \RuntimeException('Unable to retrieve promotions.', previous: $e);
+        }
     }
 }

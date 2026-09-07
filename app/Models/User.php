@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -27,6 +28,7 @@ class User extends Authenticatable
         'phone',
         'role_id',
         'mfa_enabled',
+        'setting_id'
     ];
 
     /**
@@ -55,6 +57,12 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Role::class);
     }
+
+  public function setting(): HasOne 
+{
+    return $this->hasOne(Setting::class);
+}
+    
 
     public function addresses(): HasMany
     {

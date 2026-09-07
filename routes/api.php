@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\Http\Controllers\Api\Auth\SocialLoginController;
 use App\Http\Controllers\Api\Auth\VerifyMfaOtpController;
 use App\Http\Controllers\Api\Auth\VerifyPasswordResetOtpController;
+use App\Http\Controllers\Api\SettingController;
 use App\Http\Controllers\Api\SmartItemController;
 use App\Http\Controllers\Api\SmartListController;
 use App\Http\Controllers\CategoryController;
@@ -91,6 +92,10 @@ Route::get('/support', [SupportController::class, 'index']);
 
 
 Route::prefix('user')->middleware('auth:sanctum')->group(function (): void {
+    Route::get('/settings', [SettingController::class, 'show']);
+    Route::post('/settings', [SettingController::class, 'store']);
+    Route::put('/settings', [SettingController::class, 'update']);
+    Route::delete('/settings', [SettingController::class, 'destroy']);
     Route::resource('addresses', AddressController::class);
     Route::resource('smart-lists', SmartListController::class);
        Route::post(

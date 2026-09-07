@@ -9,15 +9,16 @@ use App\Http\Resources\Address\AddressResource;
 use App\Models\Address;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AddressController extends Controller
 {
     /**
      * Display a listing of the user's addresses.
      */
-    public function index(Request $request): JsonResponse
+    public function index(): JsonResponse
     {
-        $addresses = $request->user()
+        $addresses = Auth::user()
             ->addresses()
             ->latest()
             ->get();

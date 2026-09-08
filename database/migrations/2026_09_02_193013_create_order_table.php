@@ -20,7 +20,7 @@ return new class extends Migration
                 ->nullOnDelete();
             $table->decimal('subtotal', 10, 2);
             $table->decimal('tax', 10, 2)->nullable();
-            $table->decimal('delivery_fee', 10, 2);
+            $table->decimal('delivery_fee', 10, 2)->default(0);
             $table->decimal('total', 10, 2);
             $table->enum('status', ['shipped', 'canceled', 'pending', 'returned'])->default('pending');
             $table->enum('fulfillment_type', ['Pick-Up', 'delivery'])->default('delivery');

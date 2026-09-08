@@ -12,6 +12,12 @@ use App\Http\Controllers\Api\Auth\VerifyMfaOtpController;
 use App\Http\Controllers\Api\Auth\VerifyPasswordResetOtpController;
 
 use App\Http\Controllers\Api\CartController;
+
+use App\Http\Controllers\Api\CheckoutController;
+use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\ProductController;
+use Illuminate\Http\Request;
+
 use App\Http\Controllers\Api\CouponController;
 use App\Http\Controllers\Api\PointsController;
 use App\Http\Controllers\Api\SettingController;
@@ -84,6 +90,18 @@ Route::middleware('auth:sanctum')->prefix('cart')->group(function () {
     Route::delete('/items/{item}', [CartController::class, 'destroy']);
     Route::delete('/', [CartController::class, 'clear']);
 });
+
+
+Route::middleware("auth:sanctum")->post('/checkout',[CheckoutController::class,'store']);
+
+Route::middleware('auth:sanctum')->prefix('orders')->group(function(){
+    Route::get('/',[OrderController::class,'index']);
+    Route::get('/{order}',[OrderController::class,'show']);
+
+});
+
+
+
 
 Route::get('/user', function (Request $request) {
     return $request->user();

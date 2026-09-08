@@ -4,9 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 
-use Illuminate\Http\Request;
+ 
 use App\Http\Resources\ProductResource;
 use App\Traits\ApiJsonTrait;
+use Illuminate\Support\Facades\Request;
 
 class ProductsController extends Controller
 {

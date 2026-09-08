@@ -4,14 +4,15 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CouponRequest;
+use App\Http\Resources\CouponResource;
 use App\Models\Coupon;
 use App\Services\Coupon\CouponServices;
-use App\Traits\ApiJsonTrait;
+use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 
 class CouponController extends Controller
 {
-    use ApiJsonTrait;
+    use ApiResponse;
 
     public function __construct(
         private CouponServices $couponService
@@ -20,22 +21,36 @@ class CouponController extends Controller
     public function index(): JsonResponse
     {
         $coupons = $this->couponService->getAllCoupons();
+  
+       
+      if ($coupons->isEmpty()) {
+        return $this->error("Failed to create coupons", 500);
+    }
 
-        return $this->successApiTrait(
-            'Coupons retrieved successfully.',
-            $coupons
-        );
+    return $this->success(
+        [
+             'Coupons created successfully',
+             CouponResource::collection($coupons)
+        ],
+        200
+    );
     }
 
     public function store(CouponRequest $request): JsonResponse
     {
+       
         $coupon = $this->couponService->createCoupon(
             $request->validated()
         );
+        if (!$coupon) {
+            return $this->error("Failed to create coupons", 500);
+        }
 
-        return $this->successApiTrait(
-            'Coupon created successfully.',
-            $coupon,
+        return $this->success(
+            [
+                'Coupon created successfully.',
+                new CouponResource($coupon)
+            ],
             201
         );
     }
@@ -44,9 +59,16 @@ class CouponController extends Controller
     {
         $coupon = $this->couponService->getCoupon($coupon);
 
-        return $this->successApiTrait(
-            'Coupon retrieved successfully.',
-            $coupon
+        if (!$coupon) {
+            return $this->error("Failed to retrieved coupons", 500);
+        }
+
+        return $this->success(
+            [
+                'Coupon retrieved successfully.',
+                new CouponResource($coupon),
+                200
+            ]
         );
     }
 
@@ -58,10 +80,15 @@ class CouponController extends Controller
             $coupon,
             $request->validated()
         );
-
-        return $this->successApiTrait(
-            'Coupon updated successfully.',
-            $coupon
+        if (!$coupon) {
+            return $this->error("Failed to updated coupons", 500);
+        }
+        return $this->success(
+            [
+                'Coupon updated successfully.',
+                new CouponResource($coupon)
+            ],
+            200
         );
     }
 
@@ -69,11 +96,9 @@ class CouponController extends Controller
     {
         $this->couponService->deleteCoupon($coupon);
 
-        return $this->successApiTrait(
+        return $this->success(
             'Coupon deleted successfully.',
-            null
+            200
         );
     }
-
-  
 }

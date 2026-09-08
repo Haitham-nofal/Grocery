@@ -118,12 +118,13 @@ Route::prefix('user')->middleware('auth:sanctum')->group(function (): void {
     Route::get('/settings', [SettingController::class, 'show']);
     Route::post('/settings', [SettingController::class, 'store']);
     Route::put('/settings', [SettingController::class, 'update']);
+    Route::delete('/settings', [SettingController::class, 'destroy']);
 
     Route::resource('/coupons', CouponController::class);
     Route::get('/points', [PointsController::class, 'calculate']);
+ 
 
 
-    Route::delete('/settings', [SettingController::class, 'destroy']);
     Route::resource('addresses', AddressController::class);
     Route::resource('smart-lists', SmartListController::class);
     Route::post(

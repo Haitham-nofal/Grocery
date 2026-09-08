@@ -12,13 +12,13 @@ use App\Http\Resources\SmartListItemResource;
 use App\Models\SmartList;
 use App\Models\SmartListItem;
 use App\Services\SmartList\SmartListService;
-use App\Traits\ApiJsonTrait;
+use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class SmartListController extends Controller
 {
-    use ApiJsonTrait;
+    use ApiResponse;
     public function __construct(
         private readonly SmartListService $service
     ) {}
@@ -34,24 +34,21 @@ class SmartListController extends Controller
 
 
         if ($lists->isEmpty()) {
-            return $this->errorApiTrait("failed to index Smart List", 404);
+            return $this->error("failed to index Smart List", 404);
         }
-        return $this->successApiTrait(" Smart List retrieved successfully", SmartListResource::collection($lists), 200);
+        return $this->success([" Smart List retrieved successfully", SmartListResource::collection($lists)], 200);
     }
 
-    public function store(
-        StoreSmartListRequest $request
-    ): JsonResponse {
+    public function store(StoreSmartListRequest $request): JsonResponse {
         $smartList = $this->service->create(
             $request->user(),
             $request->validated()
         );
 
-
-        if ($smartList->isEmpty()) {
-            return $this->errorApiTrait("failed to create Smart List", 404);
+        if (!$smartList) {
+            return $this->error("failed to create Smart List", 404);
         }
-        return $this->successApiTrait("Smart list created successfully", SmartListResource::collection($smartList), 200);
+        return $this->success(["Smart list created successfully",new  SmartListResource($smartList)], 200);
     }
 
     public function show(
@@ -64,10 +61,10 @@ class SmartListController extends Controller
             'items.product',
         ]);
 
-        if ($smartList->isEmpty()) {
-            return $this->errorApiTrait("failed to show Smart List", 404);
+        if (!$smartList) {
+            return $this->error("failed to show Smart List", 404);
         }
-        return $this->successApiTrait(" Smart List retrieved successfully", SmartListResource::collection($smartList), 200);
+        return $this->success([" Smart List retrieved successfully",new SmartListResource($smartList)], 200);
     }
 
     public function update(UpdateSmartListRequest $request,   SmartList $smartList): JsonResponse
@@ -79,10 +76,10 @@ class SmartListController extends Controller
             $request->validated()
         );
 
-        if ($smartList->isEmpty()) {
-            return $this->errorApiTrait("failed to update Smart List", 404);
+        if (!$smartList) {
+            return $this->error("failed to update Smart List", 404);
         }
-        return $this->successApiTrait(" Smart List Updated successfully", SmartListResource::collection($smartList), 200);
+        return $this->success([" Smart List Updated successfully", new SmartListResource($smartList)], 200);
     }
 
     public function destroy(
@@ -93,10 +90,10 @@ class SmartListController extends Controller
 
         $this->service->delete($smartList);
 
-        if ($smartList->isEmpty()) {
-            return $this->errorApiTrait("failed to destroy Smart List", 404);
+        if (!$smartList) {
+            return $this->error("failed to destroy Smart List", 404);
         }
-        return $this->successApiTrait(" Smart List Deleted successfully", SmartListResource::collection($smartList), 200);
+        return $this->success([" Smart List Deleted successfully",new SmartListResource($smartList)], 200);
     }
 
 

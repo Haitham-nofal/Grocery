@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 
 use Illuminate\Http\Request;
-use App\Http\Resources\productResource;
+use App\Http\Resources\ProductResource;
 use App\Traits\ApiJsonTrait;
 
 class ProductsController extends Controller
@@ -21,7 +21,7 @@ class ProductsController extends Controller
         if($products->isEmpty()){
             return $this->errorApiTrait("failed to indexing products",404);
         }
-        return $this->successApiTrait("products returned successfully",productResource::collection($products));
+        return $this->successApiTrait("products returned successfully",ProductResource::collection($products));
 
     }
 }

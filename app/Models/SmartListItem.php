@@ -6,9 +6,13 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['smart_list_id', 'product_id', 'quantity'])]
 class SmartListItem extends Model
 {
+    protected $fillable = [
+        'smart_list_id',
+        'product_id',
+        'quantity',
+    ];
     protected function casts(): array
     {
         return ['quantity' => 'integer'];

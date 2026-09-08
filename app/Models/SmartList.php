@@ -8,9 +8,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['user_id', 'name'])]
+ 
 class SmartList extends Model
 {
+    protected $fillable = [
+        'user_id',
+        'name',
+    ];
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

@@ -5,18 +5,19 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 
 use App\Http\Resources\categoryResource;
-use App\Traits\ApiJsonTrait;
+
+use App\Traits\ApiResponse;
 
 class CategoryController extends Controller
 {
-    use ApiJsonTrait;
+    use ApiResponse;
     public function index(){
-        $categories=Category::all();
+        $categories=Category::paginate(10);
         if($categories->isEmpty()){
-          return $this->errorApiTrait("failed to index categories",404);
+          return $this->error("failed to index categories",404);
 
         }
-          return $this->successApiTrait("all categories indexed successfully",categoryResource::collection($categories),200) ;
+          return $this->success(categoryResource::collection($categories),"all categories indexed successfully") ;
     }
 
 }

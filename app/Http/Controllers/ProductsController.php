@@ -6,11 +6,12 @@ use App\Models\Product;
 
 use Illuminate\Http\Request;
 use App\Http\Resources\productResource;
-use App\Traits\ApiJsonTrait;
+
+use App\Traits\ApiResponse;
 
 class ProductsController extends Controller
 {
-    use ApiJsonTrait;
+    use ApiResponse;
     
     public function index(Request $request){
         $query = Product::query();
@@ -19,9 +20,9 @@ class ProductsController extends Controller
         };
         $products = $query->paginate(10)->withQueryString();
         if($products->isEmpty()){
-            return $this->errorApiTrait("failed to indexing products",404);
+            return $this->error("failed to indexing products",404);
         }
-        return $this->successApiTrait("products returned successfully",productResource::collection($products));
+        return $this->success(productResource::collection($products),"products returned successfully");
 
     }
 }

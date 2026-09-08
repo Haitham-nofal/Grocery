@@ -23,7 +23,7 @@ class CategoryController extends Controller
         //     "data"=>CategoryResource::collection($subCategories)->response()->getData(true)
         // ],200);
         $data=CategoryResource::collection($subCategories)->response()->getData(true);
-        return $this->successResponse($data, 'Subcategories retrieved successfully');
+        return $this->success($data, 'Subcategories retrieved successfully');
     }
     public function search(Request $request)
     {
@@ -38,7 +38,7 @@ class CategoryController extends Controller
         //   "data"=>CategoryResource::collection($categories)->response()->getData(true)
     //   ],200);
     $data=CategoryResource::collection($categories)->response()->getData(true);
-    return $this->successResponse($data, 'Categories retrieved successfully');
+    return $this->success($data, 'Categories retrieved successfully');
     }
     public function getProducts(Category $category)
     {
@@ -49,6 +49,6 @@ class CategoryController extends Controller
         //     "data"=>ProductResource::collection($products)->response()->getData(true)
         // ],200);
         $data=ProductResource::collection($products)->response()->getData(true);
-        return $this->successResponse($data, 'Products retrieved successfully');
+        return $this->success($data, 'Products retrieved successfully');
     }
 }

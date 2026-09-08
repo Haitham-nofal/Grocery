@@ -3,14 +3,15 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\OrderResource;
 use App\Models\Order;
-use App\Traits\ApiJsonTrait;
-use GrahamCampbell\ResultType\Success;
+use App\Traits\ApiResponse;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
-    use ApiJsonTrait;
+    use ApiResponse,AuthorizesRequests;
     public function index(Request $request){
             $orders = $request->user()
     ->orders()
@@ -19,18 +20,16 @@ class OrderController extends Controller
         'items.product:id,name,price',
     ])
     ->latest()
-    ->get();
+    ->paginate(10);
         
         
 
-        return $this->successApiTrait('orders indexed successfully',$orders);
+        return $this->success( OrderResource::collection($orders),'orders indexed successfully');
         
     }
     public function show(Request $request, Order $order){
-            if($request->user()->id !== $order->user_id){
-                return $this->errorApiTrait('failed to show order',null,403);
-            }
-        return $this->successApiTrait('order showed successfully',$order->load(   'items:id,order_id,product_id,quantity',
-        'items.product:id,name,price'));
+          $this->authorize('view',$order);
+        return $this->success($order->load(   'items:id,order_id,product_id,quantity',
+        'items.product:id,name,price'),'order showed successfully');
     }
 }

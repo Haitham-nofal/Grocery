@@ -98,11 +98,10 @@ Route::get('subCategories/{category}', [CategoryController::class, 'getSubCatego
 Route::get('search', [CategoryController::class, 'search']);
 Route::get('productCategories/{category}', [CategoryController::class, 'getProducts']);
 
-Route::get('/products/{product}', [ProductController::class, 'show']);
+Route::get('/products/{product}', [ProductController::class, 'show']) ->name('products.show');
 Route::get('/products/{product}/bought-together', [ProductController::class, 'boughtTogether']);
 
-Route::post('/products/{product}/favorite', [FavoriteController::class, 'store']);
-Route::delete('/products/{product}/favorite', [FavoriteController::class, 'destroy']);
+ 
 Route::get('/categories', [CategoryController::class, 'index']);
 
 Route::get('/products', [ProductsController::class, 'index']);
@@ -132,4 +131,8 @@ Route::prefix('user')->middleware('auth:sanctum')->group(function (): void {
         [SmartItemController::class, 'toggleSmartItemList']
 
     );
+Route::post(
+    'favorite/toggle',
+    [FavoriteController::class, 'toggle']
+);
 });

@@ -52,9 +52,9 @@ class Product extends Model
         return $this->belongsToMany(SmartList::class, 'smart_list_items')->withPivot('quantity')->withTimestamps();
     }
 
-    public function favoritedBy(): BelongsToMany
+  public function favorites(): HasMany
     {
-        return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
+        return $this->hasMany(Favorite::class);
     }
 
       

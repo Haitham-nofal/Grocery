@@ -113,14 +113,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('{id}', [UserController::class, 'update'])->name('update');
     });
 
-    // 10. Roles & Permissions
+    // 10. Roles & Access Control
     Route::prefix('roles')->name('roles.')->group(function () {
         Route::get('/', [RoleController::class, 'roles'])->name('index');
-        Route::get('permissions', [RoleController::class, 'permissions'])->name('permissions');
-        Route::get('admin-users', [RoleController::class, 'adminUsers'])->name('admin-users');
-        Route::get('admins', [RoleController::class, 'adminUsers'])->name('admins');
-        Route::get('{id}', [RoleController::class, 'roleDetails'])->name('show');
+        Route::get('create', [RoleController::class, 'create'])->name('create');
         Route::post('/', [RoleController::class, 'storeRole'])->name('store');
+        Route::get('{role}', [RoleController::class, 'roleDetails'])->name('show');
+        Route::get('{role}/edit', [RoleController::class, 'edit'])->name('edit');
+        Route::put('{role}', [RoleController::class, 'update'])->name('update');
+        Route::delete('{role}', [RoleController::class, 'destroy'])->name('destroy');
     });
 
     // 8. Support & AI

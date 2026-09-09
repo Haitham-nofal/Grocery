@@ -32,12 +32,9 @@ class DeliveryManagementService
     {
         try {
             if (DB::connection()->getPdo()) {
-                $roleId = DB::table('roles')->where('name', 'delivery_partner')->value('id');
-                if ($roleId) {
-                    $drivers = User::query()->where('role_id', $roleId)->with(['deliveries', 'deliveryProfile'])->get();
-                    if ($drivers->isNotEmpty()) {
-                        return $drivers;
-                    }
+                $drivers = User::role('delivery_partner')->with(['deliveries', 'deliveryProfile'])->get();
+                if ($drivers->isNotEmpty()) {
+                    return $drivers;
                 }
             }
         } catch (Throwable) {

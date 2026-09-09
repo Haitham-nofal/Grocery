@@ -22,8 +22,9 @@ class UserController extends Controller
         $search = $request->query('search');
 
         $users = $this->userService->getUsers($role, $search);
+        $roles = $this->userService->getAvailableRoles();
 
-        return view('admin.users.index', compact('users', 'role'));
+        return view('admin.users.index', compact('users', 'role', 'roles'));
     }
 
     public function customers(): View
@@ -43,8 +44,9 @@ class UserController extends Controller
     public function show(int $id): View
     {
         $user = $this->userService->getUserDetails($id);
+        $roles = $this->userService->getAvailableRoles();
 
-        return view('admin.users.show', compact('user'));
+        return view('admin.users.show', compact('user', 'roles'));
     }
 
     public function store(StoreUserRequest $request): RedirectResponse

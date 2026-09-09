@@ -43,4 +43,12 @@ class UserManagementService
     {
         return $this->userFactory->update($id, $data);
     }
+
+    /**
+     * Get all available system roles.
+     */
+    public function getAvailableRoles(): Collection
+    {
+        return $this->userFactory->getAvailableRoles();
+    }
 }

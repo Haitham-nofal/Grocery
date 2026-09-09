@@ -20,11 +20,11 @@ it('returns 422 when registration fields are missing', function () {
 
 it('returns 422 when email or phone is already taken', function () {
     $role = Role::firstOrCreate(['name' => 'customer']);
-    User::factory()->create([
+    $user = User::factory()->create([
         'email' => 'ibrahem@example.com',
         'phone' => '01012345678',
-        'role_id' => $role->id,
     ]);
+    $user->assignRole('customer');
 
     $this->postJson('/api/auth/register', [
         'name' => 'Ibrahem New',

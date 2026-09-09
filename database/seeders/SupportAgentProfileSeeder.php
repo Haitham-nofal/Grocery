@@ -71,10 +71,11 @@ class SupportAgentProfileSeeder extends Seeder
                     'name' => $data['name'],
                     'phone' => $data['phone'],
                     'password' => Hash::make('password'),
-                    'role_id' => $role->id,
+
                     'mfa_enabled' => false,
                 ]
             );
+            $user->assignRole('support_agent');
 
             SupportAgentProfile::updateOrCreate(
                 ['user_id' => $user->id],

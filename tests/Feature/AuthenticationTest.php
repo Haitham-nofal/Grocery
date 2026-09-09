@@ -20,12 +20,15 @@ function makeAuthenticationUser(array $attributes = []): User
         $role->save();
     }
 
-    return User::factory()->create(array_merge([
+    $user = User::factory()->create(array_merge([
         'phone' => '010'.random_int(10000000, 99999999),
-        'role_id' => $role->id,
         'mfa_enabled' => false,
         'password' => Hash::make('correct-password'),
     ], $attributes));
+
+    $user->assignRole('customer');
+
+    return $user;
 }
 
 function makeMfaChallenge(User $user, array $attributes = []): MfaChallenge

@@ -13,9 +13,8 @@ class SupportAgentFactory
      */
     public function all(): Collection
     {
-        return User::query()
-            ->whereHas('role', fn ($q) => $q->where('name', 'support_agent'))
-            ->with(['role', 'supportProfile'])
+        return User::role('support_agent')
+            ->with(['supportProfile'])
             ->withCount('supportTickets')
             ->latest('id')
             ->get();
@@ -26,9 +25,8 @@ class SupportAgentFactory
      */
     public function find(int $id): User
     {
-        return User::query()
-            ->whereHas('role', fn ($q) => $q->where('name', 'support_agent'))
-            ->with(['role', 'supportProfile'])
+        return User::role('support_agent')
+            ->with(['supportProfile'])
             ->withCount('supportTickets')
             ->findOrFail($id);
     }
@@ -38,16 +36,15 @@ class SupportAgentFactory
      */
     public function create(array $data): User
     {
-        $role = $this->findRole();
-
         $user = User::query()->create([
             'name' => $data['name'],
             'email' => $data['email'],
             'phone' => $data['phone'] ?? null,
             'password' => $data['password'],
-            'role_id' => $role->id,
             'mfa_enabled' => false,
         ]);
+
+        $user->assignRole('support_agent');
 
         $user->supportProfile()->create([
             'department' => $data['department'] ?? 'general',

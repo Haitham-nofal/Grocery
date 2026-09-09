@@ -19,8 +19,8 @@ class StoreRoleRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:50', 'unique:roles,name'],
-            'description' => ['nullable', 'string', 'max:255'],
             'permissions' => ['nullable', 'array'],
+            'permissions.*' => ['string'],
         ];
     }
 }

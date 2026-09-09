@@ -185,22 +185,14 @@
       </div>
     </li>
 
-    <!-- 10. Roles & Permissions -->
+    <!-- 10. Roles & Access -->
     <li class="nav-item menu-items {{ request()->routeIs('admin.roles.*') ? 'active' : '' }}">
-      <a class="nav-link" data-bs-toggle="collapse" href="#roles-menu" aria-expanded="{{ request()->routeIs('admin.roles.*') ? 'true' : 'false' }}">
+      <a class="nav-link" href="{{ route('admin.roles.index') }}">
         <span class="menu-icon">
           <i class="mdi mdi-shield-account text-warning"></i>
         </span>
         <span class="menu-title">Roles & Access</span>
-        <i class="menu-arrow"></i>
       </a>
-      <div class="collapse {{ request()->routeIs('admin.roles.*') ? 'show' : '' }}" id="roles-menu">
-        <ul class="nav flex-column sub-menu">
-          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.roles.index') }}">Roles List</a></li>
-          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.roles.permissions') }}">Permissions Matrix</a></li>
-          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.roles.admin-users') }}">Admin Users</a></li>
-        </ul>
-      </div>
     </li>
 
     <!-- 11. Settings -->

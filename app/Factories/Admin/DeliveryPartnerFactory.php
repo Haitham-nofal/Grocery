@@ -13,9 +13,8 @@ class DeliveryPartnerFactory
      */
     public function all(): Collection
     {
-        return User::query()
-            ->whereHas('role', fn ($q) => $q->where('name', 'delivery_partner'))
-            ->with(['role', 'deliveryProfile'])
+        return User::role('delivery_partner')
+            ->with(['deliveryProfile'])
             ->withCount('deliveries')
             ->latest('id')
             ->get();
@@ -26,9 +25,8 @@ class DeliveryPartnerFactory
      */
     public function find(int $id): User
     {
-        return User::query()
-            ->whereHas('role', fn ($q) => $q->where('name', 'delivery_partner'))
-            ->with(['role', 'deliveryProfile'])
+        return User::role('delivery_partner')
+            ->with(['deliveryProfile'])
             ->withCount('deliveries')
             ->findOrFail($id);
     }
@@ -38,16 +36,15 @@ class DeliveryPartnerFactory
      */
     public function create(array $data): User
     {
-        $role = $this->findRole();
-
         $user = User::query()->create([
             'name' => $data['name'],
             'email' => $data['email'],
             'phone' => $data['phone'] ?? null,
             'password' => $data['password'],
-            'role_id' => $role->id,
             'mfa_enabled' => false,
         ]);
+
+        $user->assignRole('delivery_partner');
 
         $user->deliveryProfile()->create([
             'vehicle_type' => $data['vehicle_type'] ?? 'motorcycle',

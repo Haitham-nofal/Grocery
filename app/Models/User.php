@@ -5,17 +5,23 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, HasRoles, Notifiable;
+
+    /**
+     * The guard name for Spatie permissions and roles.
+     * Ensures roles & permissions work across both Web (Session) and Mobile App (Sanctum).
+     */
+    protected string $guard_name = 'web';
 
     /**
      * @var list<string>
@@ -25,7 +31,6 @@ class User extends Authenticatable
         'email',
         'password',
         'phone',
-        'role_id',
         'mfa_enabled',
     ];
 
@@ -49,11 +54,6 @@ class User extends Authenticatable
             'mfa_enabled' => 'boolean',
             'password' => 'hashed',
         ];
-    }
-
-    public function role(): BelongsTo
-    {
-        return $this->belongsTo(Role::class);
     }
 
     public function addresses(): HasMany
@@ -148,6 +148,11 @@ class User extends Authenticatable
 
     public function isAdmin(): bool
     {
-        return $this->role?->name === 'admin';
+        return $this->hasRole('admin');
+    }
+
+    public function getRoleAttribute()
+    {
+        return $this->roles->first();
     }
 }

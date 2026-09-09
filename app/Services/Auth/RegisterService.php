@@ -27,10 +27,9 @@ class RegisterService
                 'email' => $data['email'] ?? null,
                 'phone' => $data['phone'] ?? null,
                 'password' => Hash::make($data['password']),
-                'role_id' => $role->id,
                 'mfa_enabled' => false,
             ]);
-
+            $user->assignRole('customer');
             $deviceName = ! empty($data['device_name']) ? $data['device_name'] : 'Mobile App';
 
             $token = $this->authenticatedSessionService->create(

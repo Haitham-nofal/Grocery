@@ -11,14 +11,17 @@ uses(LazilyRefreshDatabase::class);
 
 function makePasswordResetUser(array $attributes = []): User
 {
-    $role = Role::firstOrCreate(['name' => 'customer']);
+    Role::firstOrCreate(['name' => 'customer']);
 
-    return User::factory()->create(array_merge([
+    $user = User::factory()->create(array_merge([
         'email' => 'resetuser@example.com',
         'phone' => '01012345678',
-        'role_id' => $role->id,
         'password' => Hash::make('old-password-123'),
     ], $attributes));
+
+    $user->assignRole('customer');
+
+    return $user;
 }
 
 it('returns 422 when forgot password has no email or phone', function () {

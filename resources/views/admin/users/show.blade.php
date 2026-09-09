@@ -49,6 +49,20 @@
   </div>
 </div>
 
+@if(session('success'))
+  <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+    <i class="mdi mdi-check-circle me-1"></i> {{ session('success') }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+@endif
+
+@if(session('error'))
+  <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+    <i class="mdi mdi-alert-circle me-1"></i> {{ session('error') }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+@endif
+
 <div class="row">
   {{-- Left Column: User Identity Card --}}
   <div class="col-md-4 grid-margin stretch-card">
@@ -110,6 +124,29 @@
           <p class="text-light mb-2"><i class="mdi mdi-email text-muted me-2"></i> {{ $user->email }}</p>
           <p class="text-light mb-2"><i class="mdi mdi-phone text-muted me-2"></i> {{ $user->phone ?? 'Not provided' }}</p>
           <p class="text-muted small mb-0"><i class="mdi mdi-calendar text-muted me-2"></i> Joined: {{ $user->created_at ? $user->created_at->format('M d, Y') : 'Registered' }}</p>
+        </div>
+
+        {{-- Assign / Change Role --}}
+        <div class="mt-4 pt-3 border-top border-dark text-start">
+          <label class="text-white small font-weight-bold mb-2 d-block">
+            <i class="mdi mdi-shield-account text-warning me-1"></i> Assign / Change Role
+          </label>
+          <form action="{{ route('admin.users.update', $user->id) }}" method="POST">
+            @csrf
+            @method('PUT')
+            <div class="input-group input-group-sm">
+              <select name="role_id" class="form-select bg-dark text-white border-secondary">
+                @foreach($roles ?? [] as $r)
+                  <option value="{{ $r->id }}" {{ $user->hasRole($r->name) ? 'selected' : '' }}>
+                    {{ ucwords(str_replace('_', ' ', $r->name)) }}
+                  </option>
+                @endforeach
+              </select>
+              <button type="submit" class="btn btn-primary">
+                <i class="mdi mdi-check"></i> Save
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </div>

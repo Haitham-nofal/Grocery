@@ -10,10 +10,10 @@ class OrderSeeder extends Seeder
 {
     public function run(): void
     {
-        $statuses = ['pending', 'shipped', 'canceled', 'returned'];
+        $statuses = ['pending', 'processing', 'shipped', 'delivered', 'cancelled', 'returned'];
         $fulfillmentTypes = ['Pick-Up', 'delivery'];
         $scheduleDelivery = ['deliver_now', 'deliver_later'];
-        $deliverySpeeds = ['standerd', 'priority'];
+        $deliverySpeeds = ['standard', 'priority'];
 
         $products = DB::table('products')->get(['id', 'price']);
         $couponIds = DB::table('coupons')->pluck('id');

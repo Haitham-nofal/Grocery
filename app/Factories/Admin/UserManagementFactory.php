@@ -14,12 +14,12 @@ class UserManagementFactory
     public function getUsers(?string $role = null, ?string $search = null): Collection
     {
         $query = User::query()
-            ->with(['role', 'deliveryProfile', 'supportProfile'])
+            ->with(['roles', 'deliveryProfile', 'supportProfile'])
             ->withCount('orders')
             ->latest('id');
 
         if ($role && $role !== 'all') {
-            $query->whereHas('role', fn ($q) => $q->where('name', $role));
+            $query->role($role);
         }
 
         if ($search) {
@@ -38,7 +38,7 @@ class UserManagementFactory
     public function getUserWithRelations(int $id): User
     {
         $user = User::query()
-            ->with(['role', 'deliveryProfile', 'supportProfile'])
+            ->with(['roles', 'deliveryProfile', 'supportProfile'])
             ->withCount(['orders', 'addresses', 'deliveries', 'supportTickets', 'chats'])
             ->withSum('orders as total_spent', 'total')
             ->findOrFail($id);
@@ -79,7 +79,19 @@ class UserManagementFactory
      */
     public function create(array $attributes): User
     {
-        return User::query()->create($attributes);
+        $roleId = $attributes['role_id'] ?? null;
+        unset($attributes['role_id']);
+
+        $user = User::query()->create($attributes);
+
+        if ($roleId) {
+            $role = Role::find($roleId);
+            if ($role) {
+                $user->assignRole($role);
+            }
+        }
+
+        return $user;
     }
 
     /**
@@ -93,6 +105,14 @@ class UserManagementFactory
             unset($attributes['password']);
         }
 
+        if (isset($attributes['role_id'])) {
+            $role = Role::find($attributes['role_id']);
+            if ($role) {
+                $model->syncRoles([$role]);
+            }
+            unset($attributes['role_id']);
+        }
+
         return (bool) $model->update($attributes);
     }
 
@@ -102,5 +122,13 @@ class UserManagementFactory
     public function findRoleByName(string $name): Role
     {
         return Role::firstOrCreate(['name' => $name]);
+    }
+
+    /**
+     * Get all available system roles.
+     */
+    public function getAvailableRoles(): Collection
+    {
+        return Role::query()->get();
     }
 }

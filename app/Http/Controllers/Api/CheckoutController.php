@@ -9,7 +9,6 @@ use App\Models\Address;
 use App\Models\Coupon;
 use App\Models\Order;
 use App\Traits\ApiResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class CheckoutController extends Controller

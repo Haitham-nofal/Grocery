@@ -13,6 +13,15 @@ class ProductsController extends Controller
 
     public function index(Request $request)
     {
+
+
+
+class ProductsController extends Controller
+{
+    use ApiResponse;
+    
+    public function index(Request $request){
+
         $query = Product::query();
 
         if ($request->filled('search')) {
@@ -21,9 +30,13 @@ class ProductsController extends Controller
 
         $products = $query->paginate(10)->withQueryString();
 
+
         if ($products->isEmpty()) {
             return $this->errorApiTrait('No products found', null, 404);
         }
+
+
+
 
         return $this->successApiTrait(
             'Products retrieved successfully',

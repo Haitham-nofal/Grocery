@@ -8,9 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Laravel\Scout\Searchable;
 
 class Product extends Model
 {
+    use Searchable;
     protected $fillable = ['category_id', 'name', 'descreption', 'how_to_use', 'image', 'quantity', 'price', 'discount_price'];
     protected function casts(): array
     {
@@ -57,9 +59,18 @@ class Product extends Model
         return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
     }
 
-      
+
     public function averageRating(): Attribute {
      return Attribute::get(fn () => round($this->ratings->avg('stars'), 1));
     }
+    public function toSearchableArray(): array
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'category_id' => $this->category_id,
+        ];
+    }
+
 
 }

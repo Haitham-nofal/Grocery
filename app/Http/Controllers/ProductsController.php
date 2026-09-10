@@ -2,27 +2,40 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\ProductResource;
 use App\Models\Product;
+use App\Traits\ApiJsonTrait;
+use App\Traits\ApiResponse;
+use Illuminate\Http\Request;
 
  
-use App\Http\Resources\ProductResource;
-use App\Traits\ApiJsonTrait;
-use Illuminate\Support\Facades\Request;
 
 class ProductsController extends Controller
 {
-    use ApiJsonTrait;
+    use ApiResponse;
     
     public function index(Request $request){
-        $query = Product::query();
-        if($request->filled("search")){
-            $query->where("name",'like',"%{$request->search}%");
-        };
-        $products = $query->paginate(10)->withQueryString();
-        if($products->isEmpty()){
-            return $this->errorApiTrait("failed to indexing products",404);
-        }
-        return $this->successApiTrait("products returned successfully",ProductResource::collection($products));
 
-    }
+        $query = Product::query();
+
+        if ($request->filled('search')) {
+            $query->where('name', 'like', "%{$request->search}%");
+        }
+
+        $products = $query->paginate(10)->withQueryString();
+
+
+        if ($products->isEmpty()) {
+            return $this->error('No products found',  404);
+        }
+
+
+
+
+        return $this->success(
+            'Products retrieved successfully',
+            ProductResource::collection($products)->response()->getData(true)
+        );
+    
 }
+    }

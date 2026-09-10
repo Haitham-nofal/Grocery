@@ -12,6 +12,12 @@ use App\Http\Controllers\Api\Auth\VerifyMfaOtpController;
 use App\Http\Controllers\Api\Auth\VerifyPasswordResetOtpController;
 
 use App\Http\Controllers\Api\CartController;
+
+use App\Http\Controllers\Api\CheckoutController;
+use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\ProductController;
+use Illuminate\Http\Request;
+
 use App\Http\Controllers\Api\CouponController;
 use App\Http\Controllers\Api\PointsController;
 use App\Http\Controllers\Api\SettingController;
@@ -24,12 +30,11 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\OrderHistoryController;
 use App\Http\Controllers\PaymentMethodController;
-use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\SupportController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserDashboardController;
-use Illuminate\Support\Facades\Request;
+ 
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->name('auth.')->group(function (): void {
@@ -85,10 +90,23 @@ Route::middleware('auth:sanctum')->prefix('cart')->group(function () {
     Route::delete('/', [CartController::class, 'clear']);
 });
 
+
+Route::middleware("auth:sanctum")->post('/checkout',[CheckoutController::class,'store']);
+
+Route::middleware('auth:sanctum')->prefix('orders')->group(function(){
+    Route::get('/',[OrderController::class,'index']);
+    Route::get('/{order}',[OrderController::class,'show']);
+
+});
+
+
+
+
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+// =======
 
 Route::get('/user', [UserController::class, 'show'])->middleware('auth:sanctum');
 Route::get('/user/dashboard', [UserDashboardController::class, 'show'])->middleware('auth:sanctum');

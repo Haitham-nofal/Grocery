@@ -111,9 +111,11 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
-    ],
-    'admin_address' => env('ADMIN_EMAIL', 'haithamnofal049@gmail.com'),
+    'address' => env('MAIL_FROM_ADDRESS', 'ahmedabdeldaem01000@gmail.com'),//chang email to email admin to send Seals Report last email (haithamnofal049@gmail.com)
+    'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Grocery')),
+],
+
+'admin_email' => env('ADMIN_EMAIL'),
+   
 
 ];

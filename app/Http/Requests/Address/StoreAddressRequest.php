@@ -5,7 +5,7 @@ namespace App\Http\Requests\Address;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 
-class StoreAddressRequest extends FormRequest
+class   StoreAddressRequest extends FormRequest
 {
     public function authorize(): bool
     {

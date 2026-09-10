@@ -139,8 +139,8 @@ class User extends Authenticatable
         return $this->hasMany(NotificationPreference::class);
     }
 
-    public function favorites(): BelongsToMany
+     public function favorites(): HasMany
     {
-        return $this->belongsToMany(Product::class, 'favorites')->withTimestamps();
+        return $this->hasMany(Favorite::class);
     }
 }

@@ -5,13 +5,13 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SettingRequest;
 use App\Http\Resources\SettingResource;
-use App\Traits\ApiJsonTrait;
+use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
 
 class SettingController extends Controller
 {
-    use ApiJsonTrait;
+    use ApiResponse;
     /**
      * Get authenticated user's settings.
      */
@@ -20,12 +20,12 @@ class SettingController extends Controller
         $user = Auth::user();
 
         $setting = $user->setting;
-
-                    if($setting->isEmpty()){
-          return $this->errorApiTrait("failed to Show Setting",404);
+ 
+                    if(!$setting){
+          return $this->error("failed to Show Setting",404);
 
         }
-          return $this->successApiTrait(" Smart List Show successfully",SettingResource::collection($setting),200) ;
+          return $this->success([" Smart List Show successfully",new SettingResource($setting)],200) ;
 
    
     }
@@ -47,11 +47,11 @@ class SettingController extends Controller
             $request->validated()
         );
 
-                        if($setting->isEmpty()){
-          return $this->errorApiTrait("failed to Create Setting",404);
+                        if(!$setting){
+          return $this->error("failed to Create Setting",404);
 
         }
-          return $this->successApiTrait(" Smart List Create successfully",SettingResource::collection($setting),200) ;
+          return $this->success([" Smart List Create successfully",new SettingResource($setting)],200) ;
 
     }
 
@@ -70,11 +70,11 @@ class SettingController extends Controller
             $request->validated()
         );
 
-                        if($setting->isEmpty()){
-          return $this->errorApiTrait("failed to Update Setting",404);
+                        if(!$setting){
+          return $this->error("failed to Update Setting",404);
 
         }
-          return $this->successApiTrait(" Smart List Updated successfully",SettingResource::collection($setting),200) ;
+          return $this->success([" Smart List Updated successfully",new SettingResource($setting)],200) ;
 
     }
 
@@ -91,11 +91,11 @@ class SettingController extends Controller
 
         $setting->delete();
 
-                          if($setting->isEmpty()){
-          return $this->errorApiTrait("failed to Delete Setting",404);
+                          if(!$setting){
+          return $this->error("failed to Delete Setting",404);
 
         }
-          return $this->successApiTrait(" Smart List Deleted successfully",SettingResource::collection($setting),200) ;
+          return $this->success([" Smart List Deleted successfully",new SettingResource($setting)],200) ;
 
     }
 }

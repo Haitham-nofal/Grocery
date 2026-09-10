@@ -9,8 +9,7 @@ use App\Http\Resources\categoryResource;
 
 use App\Traits\ApiResponse;
 
-use App\Http\Resources\CategoryResource;
-
+ 
 
 class CategoryController extends Controller
 {
@@ -21,11 +20,10 @@ class CategoryController extends Controller
           return $this->error("failed to index categories",404);
 
         }
-checkout
+ 
           return $this->success(categoryResource::collection($categories),"all categories indexed successfully") ;
 
-          return $this->successApiTrait("all categories indexed successfully",CategoryResource::collection($categories),200) ;
-
+ 
     }
 
 }

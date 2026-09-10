@@ -2,27 +2,54 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Product;
-use App\Models\User;
+use App\Events\ProductAddedToFavorite;
+use App\Http\Controllers\Controller;
+use App\Models\Favorite;
 use App\Traits\ApiResponse;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class FavoriteController extends Controller
 {
     use ApiResponse;
-
-    public function store(Product $product)
+    public function toggle(Request $request): JsonResponse
     {
-        $user = User::findOrFail(1);
-        $user->favorites()->syncWithoutDetaching([$product->id]);
+        $validated = $request->validate([
+            'product_id' => ['required', 'exists:products,id'],
+        ]);
 
-        return $this->success(null, 'Product added to favorites');
-    }
+        $user = $request->user();
 
-    public function destroy(Product $product)
-    {
-        $user = User::findOrFail(1);
-        $user->favorites()->detach($product->id);
+        $favorite = Favorite::where('user_id', $user->id)
+            ->where('product_id', $validated['product_id'])
+            ->first();
 
-        return $this->success(null, 'Product removed from favorites');
+        // موجود بالفعل => Remove
+        if ($favorite) {
+            $favorite->delete();
+
+            return $this->success(
+                'Product removed from Favorites successfully.',
+                
+                200
+            );
+        }
+
+        
+
+        // مش موجود => Add
+        $favorite = Favorite::create([
+            'product_id' => $validated['product_id'],
+            'user_id'    => $user->id,
+        ]);
+
+   
+        event(new ProductAddedToFavorite($favorite));
+
+        return $this->success(
+            'Product added to Favorites successfully.',
+            $favorite,
+            201
+        );
     }
 }

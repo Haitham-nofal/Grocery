@@ -5,16 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Resources\ProductResource;
 use App\Models\Product;
 use App\Traits\ApiJsonTrait;
+use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
 
-class ProductsController extends Controller
-{
-    use ApiJsonTrait;
-
-    public function index(Request $request)
-    {
-
-
+ 
 
 class ProductsController extends Controller
 {
@@ -32,15 +26,16 @@ class ProductsController extends Controller
 
 
         if ($products->isEmpty()) {
-            return $this->errorApiTrait('No products found', null, 404);
+            return $this->error('No products found',  404);
         }
 
 
 
 
-        return $this->successApiTrait(
+        return $this->success(
             'Products retrieved successfully',
             ProductResource::collection($products)->response()->getData(true)
         );
-    }
+    
 }
+    }

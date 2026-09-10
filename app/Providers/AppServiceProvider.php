@@ -9,6 +9,10 @@ use App\Repositories\Categories\CategoryRepository;
 use Illuminate\Support\Facades\RateLimiter;
 use App\Models\Product; //
 use App\Observers\ProductObserver;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
 class AppServiceProvider extends ServiceProvider
 {
     /**

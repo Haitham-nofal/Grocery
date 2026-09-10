@@ -104,9 +104,9 @@ class User extends Authenticatable
         return $this->hasMany(ProductView::class);
     }
 
-    public function carts(): HasMany
+    public function cart(): HasOne
     {
-        return $this->hasMany(Cart::class);
+        return $this->hasOne(Cart::class);
     }
 
     public function orders(): HasMany

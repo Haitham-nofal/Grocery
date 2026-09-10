@@ -60,6 +60,7 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('password-reset', function (Request $request): Limit {
             return Limit::perMinute(5)->by($this->limiterKey($request, 'challenge_id'));
         });
+        
         Product::observe(ProductObserver::class);
 
     }

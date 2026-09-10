@@ -102,7 +102,16 @@ class CartController extends Controller
  app/Mail/DailySalesReportMail.php
  app/Mail/FavoriteProductMail.php
  app/Models/Address.php
-    
+ app/Http/Controllers/Api/AddressController.php
+ app/Http/Controllers/Api/CouponController.php
+ app/Http/Controllers/Api/SettingController.php  
+ app/Http/Controllers/Api/SettingController.php  
+ app/Http/Controllers/Api/SmartItemController.php 
+ app/Http/Controllers/Api/SmartListController.php
+ app/Http/Controllers/CategoryController.php  
+ app/Http/Controllers/FavoriteController.php  
+ app/Http/Controllers/ProductsController.php
+
  app/Models/Favorite.php
  app/Models/Product.php
  app/Models/User.php

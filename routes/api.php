@@ -38,56 +38,40 @@ use App\Http\Controllers\UserDashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->name('auth.')->group(function (): void {
-    Route::post('/register', RegisterController::class)
-        ->middleware('throttle:register')
-        ->name('register');
+    Route::post('/register', RegisterController::class)->middleware('throttle:register')->name('register');
 
-    Route::post('/login', LoginController::class)
-        ->middleware('throttle:login')
-        ->name('login');
+    Route::post('/login', LoginController::class)->middleware('throttle:login')->name('login');
 
-    Route::post('/google', SocialLoginController::class)
-        ->middleware('throttle:login')
+    Route::post('/google', SocialLoginController::class)->middleware('throttle:login')
         ->name('google');
 
-    Route::post('/social/{provider}', SocialLoginController::class)
-        ->middleware('throttle:login')
+    Route::post('/social/{provider}', SocialLoginController::class)->middleware('throttle:login')
         ->name('social');
 
-    Route::post('/mfa/verify', VerifyMfaOtpController::class)
-        ->middleware('throttle:mfa-otp')
-        ->name('mfa.verify');
+    Route::post('/mfa/verify', VerifyMfaOtpController::class)->middleware('throttle:mfa-otp')->name('mfa.verify');
 
-    Route::post('/mfa/fallback', ResendMfaOtpController::class)
-        ->middleware('throttle:mfa-fallback')
-        ->name('mfa.fallback');
+    Route::post('/mfa/fallback', ResendMfaOtpController::class)->middleware('throttle:mfa-fallback')->name('mfa.fallback');
 
     Route::prefix('password')->name('password.')->group(function (): void {
-        Route::post('/forgot', ForgotPasswordController::class)
-            ->middleware('throttle:password-forgot')
-            ->name('forgot');
+        Route::post('/forgot', ForgotPasswordController::class)->middleware('throttle:password-forgot')->name('forgot');
 
-        Route::post('/resend-otp', ResendPasswordResetOtpController::class)
-            ->middleware('throttle:password-resend')
-            ->name('resend-otp');
+        Route::post('/resend-otp', ResendPasswordResetOtpController::class)->middleware('throttle:password-resend')->name('resend-otp');
 
-        Route::post('/verify-otp', VerifyPasswordResetOtpController::class)
-            ->middleware('throttle:password-verify')
-            ->name('verify-otp');
+        Route::post('/verify-otp', VerifyPasswordResetOtpController::class)->middleware('throttle:password-verify')->name('verify-otp');
 
-        Route::post('/reset', ResetPasswordController::class)
-            ->middleware('throttle:password-reset')
-            ->name('reset');
+        Route::post('/reset', ResetPasswordController::class)->middleware('throttle:password-reset')->name('reset');
     });
 });
 
 
 Route::middleware('auth:sanctum')->prefix('cart')->group(function () {
-    Route::get("/", [CartController::class, 'show']);
-    Route::post('/items', [CartController::class, 'store']);
-    Route::put('/items/{item}', [CartController::class, 'update']);
-    Route::delete('/items/{item}', [CartController::class, 'destroy']);
-    Route::delete('/', [CartController::class, 'clear']);
+    // Route::get("/", [CartController::class, 'show']);
+    // Route::post('/items', [CartController::class, 'store']);
+    // Route::put('/items/{item}', [CartController::class, 'update']);
+    // Route::delete('/items/{item}', [CartController::class, 'destroy']);
+    // Route::delete('/', [CartController::class, 'clear']);
+    
+    Route::apiResource("items",CartController::class);
 });
 
 
@@ -100,12 +84,7 @@ Route::middleware('auth:sanctum')->prefix('orders')->group(function () {
 
 
 
-
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
-
-// =======
+ 
 
 Route::get('/user', [UserController::class, 'show'])->middleware('auth:sanctum');
 Route::get('/user/dashboard', [UserDashboardController::class, 'show'])->middleware('auth:sanctum');
@@ -120,13 +99,9 @@ Route::get('/products/{product}/bought-together', [ProductController::class, 'bo
 
 
 Route::get('/categories', [CategoryController::class, 'index']);
-
 Route::get('/products', [ProductsController::class, 'index']);
-
 Route::get('/user/orders', [OrderHistoryController::class, 'show'])->middleware('auth:sanctum');
-
 Route::get('/user/payment-methods', [PaymentMethodController::class, 'show'])->middleware('auth:sanctum');
-
 Route::get('/support', [SupportController::class, 'index']);
 
 
@@ -146,10 +121,34 @@ Route::prefix('user')->middleware('auth:sanctum')->group(function (): void {
     Route::post(
         'smart-lists/{smartList}/items',
         [SmartItemController::class, 'toggleSmartItemList']
-// 
+        // 
     );
     Route::post(
         'favorite/toggle',
         [FavoriteController::class, 'toggle']
     );
+});
+
+
+
+
+
+
+
+
+
+
+Route::middleware('auth:sanctum')->group(function (): void {
+
+
+
+
+
+
+
+
+
+
+
+
 });

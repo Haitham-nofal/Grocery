@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\DB;
 class CartController extends Controller
 {
     use ApiResponse;
+
     public function show(Request $request)
     {
         $cart = Cart::with('items.product.price')->where('user_id', $request->user()->id)->first();
@@ -24,6 +25,8 @@ class CartController extends Controller
 
         return $this->success( $cart,'cart showed successfully');
     }
+
+    
 
     public function store(StoreCartRequest $request)
     {
@@ -85,3 +88,28 @@ class CartController extends Controller
         return $this->success('cart cleared successfully');
     }
 }
+
+
+
+
+/*****
+ app/Console/Commands/SendDailySalesReport.php
+ app/Events/ProductAddedToFavorite.php
+ app/Http/Requests/Address/StoreAddressRequest.php
+ app/Http/Resources/CouponResource.php
+ app/Jobs/SendFavoriteProductEmail.php
+ app/Listeners/QueueFavoriteProductEmail.php
+ app/Mail/DailySalesReportMail.php
+ app/Mail/FavoriteProductMail.php
+ app/Models/Address.php
+    
+ app/Models/Favorite.php
+ app/Models/Product.php
+ app/Models/User.php
+ app/Services/Report/DailySalesReportService.php
+ bootstrap/app.php
+ composer.lock
+ config/mail.php
+ database/migrations/2026_09_09_173347_create_favorites_table.php
+ package-lock.json
+ */

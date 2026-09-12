@@ -10,6 +10,7 @@ class CategorySeeder extends Seeder
     public function run(): void
     {
         $mainCategories = [
+            ['name_en' => 'Uncategorized', 'name_ar' => 'غير مصنف', 'children' => []],
             ['name_en' => 'Fruits & Vegetables', 'name_ar' => 'خضروات وفواكه', 'children' => [
                 ['name_en' => 'Fresh Fruits', 'name_ar' => 'فاكهة طازجة'],
                 ['name_en' => 'Fresh Vegetables', 'name_ar' => 'خضروات طازجة'],

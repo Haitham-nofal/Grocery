@@ -1,14 +1,16 @@
 <?php
 
 namespace App\Providers;
-
+use App\Contracts\Products\ProductRepositoryInterface;
+use App\Repositories\Products\ProductRepository;
+use App\Models\Product; //
+use App\Observers\ProductObserver;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
-
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -17,6 +19,11 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         //
+        $this->app->bind(
+            ProductRepositoryInterface::class,
+            ProductRepository::class
+        );
+
     }
 
     /**
@@ -59,6 +66,9 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('password-reset', function (Request $request): Limit {
             return Limit::perMinute(5)->by($this->limiterKey($request, 'challenge_id'));
         });
+        
+        Product::observe(ProductObserver::class);
+
     }
 
     private function limiterKey(Request $request, string $input): string

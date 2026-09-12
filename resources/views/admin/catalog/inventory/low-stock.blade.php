@@ -50,8 +50,8 @@
               <td class="text-muted">#{{ $prod->id }}</td>
               <td>
                 <div class="d-flex align-items-center">
-                  @if(!empty($prod->image))
-                    <img src="{{ $prod->image }}" alt="" class="rounded me-2" style="width: 40px; height: 40px; object-fit: cover;">
+                  @if(!empty(asset($prod->image)))
+                    <img src="{{ asset($prod->image) }}" alt="" class="rounded me-2" style="width: 40px; height: 40px; object-fit: cover;">
                   @endif
                   <span class="text-white font-weight-bold">{{ $prod->name }}</span>
                 </div>
@@ -66,15 +66,18 @@
                 </span>
               </td>
               <td>
-                <form action="{{ route('admin.catalog.inventory.stock.update') }}" method="POST" class="d-flex align-items-center gap-2">
-                  @csrf
-                  <input type="hidden" name="product_id" value="{{ $prod->id }}">
-                  <input type="hidden" name="operation" value="add">
-                  <input type="number" name="quantity" class="form-control form-control-sm text-white" style="width: 90px;" min="1" placeholder="+ Qty" required>
-                  <button type="submit" class="btn btn-sm btn-success">
-                    <i class="mdi mdi-plus"></i> Restock
-                  </button>
-                </form>
+<form action="{{ route('admin.catalog.inventory.stock.update', $prod->id) }}" method="POST" class="d-flex align-items-center gap-2">
+    @csrf
+
+    {{-- الحقل المفقود --}}
+    <input type="hidden" name="product_id" value="{{ $prod->id }}">
+    <input type="hidden" name="operation" value="add">
+
+    <input type="number" name="quantity" class="form-control form-control-sm text-white" style="width: 90px;" min="1" placeholder="+ Qty" required>
+    <button type="submit" class="btn btn-sm btn-success">
+        <i class="mdi mdi-plus"></i> Restock
+    </button>
+</form>
               </td>
             </tr>
           @empty

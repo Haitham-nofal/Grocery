@@ -27,7 +27,7 @@
     <div class="card">
       <div class="card-body text-center">
         @if(!empty($product->image))
-          <img src="{{ $product->image }}" alt="{{ $product->name }}" class="img-fluid rounded mb-3" style="max-height: 260px; width: 100%; object-fit: cover;">
+          <img src="{{ asset($product->image) }}" alt="{{ $product->name }}" class="img-fluid rounded mb-3" style="max-height: 260px; width: 100%; object-fit: cover;">
         @else
           <div class="rounded mb-3 bg-secondary d-flex align-items-center justify-content-center" style="height: 220px;">
             <i class="mdi mdi-image-outline text-muted display-4"></i>
@@ -91,7 +91,7 @@
         </div>
 
         <h5 class="text-white mt-4 mb-3">Quick Stock Adjust</h5>
-        <form action="{{ route('admin.catalog.inventory.stock.update') }}" method="POST" class="row g-2 align-items-center">
+        <form action="{{ route('admin.catalog.inventory.stock.update', $product->id) }}" method="POST" class="row g-2 align-items-center">
           @csrf
           <input type="hidden" name="product_id" value="{{ $product->id }}">
           <div class="col-auto">

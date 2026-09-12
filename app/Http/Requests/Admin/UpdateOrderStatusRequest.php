@@ -18,7 +18,7 @@ class UpdateOrderStatusRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'status' => ['required', 'string', 'in:pending,processing,shipped,delivered,cancelled,returned'],
+            'status' => ['required', 'string', 'in:pending,processing,shipped,delivered,cancelled'],
             'note' => ['nullable', 'string', 'max:500'],
         ];
     }

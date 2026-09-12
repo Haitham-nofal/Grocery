@@ -1,5 +1,6 @@
 <?php
 
+
 namespace App\Traits;
 
 use Illuminate\Http\JsonResponse;
@@ -40,5 +41,7 @@ trait ApiResponse
         }
 
         return response()->json($response, $status);
+
     }
+
 }

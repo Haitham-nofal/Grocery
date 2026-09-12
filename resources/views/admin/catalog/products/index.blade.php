@@ -68,7 +68,7 @@
               <td>
                 <div class="d-flex align-items-center">
                   @if(!empty($product->image))
-                    <img src="{{ $product->image }}" alt="{{ $product->name }}" class="rounded me-3" style="width: 44px; height: 44px; object-fit: cover;">
+                    <img src="{{ asset($product->image) }}" alt="{{ $product->name }}" class="rounded me-3" style="width: 44px; height: 44px; object-fit: cover;">
                   @else
                     <div class="rounded me-3 bg-secondary d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
                       <i class="mdi mdi-image-outline text-muted fs-4"></i>

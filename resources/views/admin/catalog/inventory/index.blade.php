@@ -44,12 +44,12 @@
               <td>
                 <div class="d-flex align-items-center">
                   @if(!empty($item->image))
-                    <img src="{{ $item->image }}" alt="" class="rounded me-2" style="width: 36px; height: 36px; object-fit: cover;">
+                    <img src="{{ asset($item->image) }}" alt="" class="rounded me-2" style="width: 36px; height: 36px; object-fit: cover;">
                   @endif
                   <span class="text-white font-weight-bold">{{ $item->name }}</span>
                 </div>
               </td>
-              <td>{{ $item->category->name_en ?? $item->category->name ?? 'General' }}</td>
+              <td>{{ $item->category->name_en ?? $item->category->name_ar ?? 'General' }}</td>
               <td>
                 <span class="fs-5 font-weight-bold text-white">{{ $qty }}</span>
               </td>
@@ -63,17 +63,20 @@
                 @endif
               </td>
               <td>
-                <form action="{{ route('admin.catalog.inventory.stock.update') }}" method="POST" class="d-flex align-items-center gap-1">
-                  @csrf
-                  <input type="hidden" name="product_id" value="{{ $item->id }}">
-                  <select name="operation" class="form-select form-select-sm bg-dark text-white border-secondary" style="width: 100px;">
-                    <option value="add">+ Add</option>
-                    <option value="subtract">- Cut</option>
-                    <option value="set">= Set</option>
-                  </select>
-                  <input type="number" name="quantity" class="form-control form-control-sm text-white" style="width: 70px;" min="1" placeholder="Qty" required>
-                  <button type="submit" class="btn btn-sm btn-outline-info">Save</button>
-                </form>
+              <form action="{{ route('admin.catalog.inventory.stock.update', $item->id) }}" method="POST" class="d-flex align-items-center gap-1">
+  @csrf
+
+  {{-- الحقل المفقود --}}
+  <input type="hidden" name="product_id" value="{{ $item->id }}">
+
+  <select name="operation" class="form-select form-select-sm bg-dark text-white border-secondary" style="width: 100px;">
+    <option value="add">+ Add</option>
+    <option value="deduct">- Cut</option>
+    <option value="set">= Set</option>
+  </select>
+  <input type="number" name="quantity" class="form-control form-control-sm text-white" style="width: 70px;" min="1" placeholder="Qty" required>
+  <button type="submit" class="btn btn-sm btn-outline-info">Save</button>
+</form>
               </td>
             </tr>
           @empty

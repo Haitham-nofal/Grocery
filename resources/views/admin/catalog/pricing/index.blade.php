@@ -20,7 +20,7 @@
   <div class="card-body">
     <h4 class="card-title text-white mb-2">Active SKUs Price & Discount Matrix</h4>
     <p class="text-muted mb-4">Manage baseline prices, sale offers, and instant margin calculations across the grocery catalogue.</p>
-    
+
     <div class="table-responsive">
       <table class="table table-hover">
         <thead>
@@ -48,7 +48,7 @@
                   @endif
                   <div>
                     <span class="text-white font-weight-bold">{{ $prod->name }}</span>
-                    <br><small class="text-muted">SKU: #{{ $prod->id }}</small>
+                    <br><small class="text-muted">SKU: {{ $prod->id }}</small>
                   </div>
                 </div>
               </td>
@@ -68,7 +68,7 @@
                 @endif
               </td>
               <td>
-                <form action="{{ route('admin.catalog.pricing.update') }}" method="POST" class="d-flex align-items-center gap-2">
+                <form action="{{ route('admin.catalog.pricing.update',$prod->id) }}" method="POST" class="d-flex align-items-center gap-2">
                   @csrf
                   <input type="hidden" name="product_id" value="{{ $prod->id }}">
                   <div class="input-group input-group-sm" style="width: 120px;">

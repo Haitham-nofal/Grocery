@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
@@ -7,6 +6,8 @@ use App\Http\Requests\Admin\StoreProductRequest;
 use App\Http\Requests\Admin\UpdatePricingRequest;
 use App\Http\Requests\Admin\UpdateProductRequest;
 use App\Http\Requests\Admin\UpdateStockRequest;
+use App\Models\Category;
+use App\Models\Product;
 use App\Services\Admin\CatalogService;
 use App\Services\Admin\CategoryService;
 use Illuminate\Contracts\View\View;
@@ -22,10 +23,10 @@ class ProductController extends Controller
 
     public function index(Request $request): View
     {
-        $categoryId = $request->query('category_id') ? (int) $request->query('category_id') : null;
+        $category = $request->filled('category_id') ? Category::find($request->query('category_id')) : null;
         $search = $request->query('search');
 
-        $products = $this->catalogService->getProducts($categoryId, $search);
+        $products = $this->catalogService->getProducts($category, $search);
         $categories = $this->categoryService->getAllCategories();
 
         return view('admin.catalog.products.index', compact('products', 'categories'));
@@ -45,50 +46,50 @@ class ProductController extends Controller
         return redirect()->route('admin.catalog.products.index')->with('success', 'Product created successfully.');
     }
 
-    public function show(int $id): View
+    public function show(Product $product): View
     {
-        $product = $this->catalogService->getProductDetails($id);
+        $productDetails = $this->catalogService->getProductDetails($product);
 
-        return view('admin.catalog.products.show', compact('product'));
+        return view('admin.catalog.products.show', ['product' => $productDetails]);
     }
 
-    public function edit(int $id): View
+    public function edit(Product $product): View
     {
-        $product = $this->catalogService->getProductDetails($id);
+        $productDetails = $this->catalogService->getProductDetails($product);
         $categories = $this->categoryService->getAllCategories();
 
-        return view('admin.catalog.products.edit', compact('product', 'categories'));
+        return view('admin.catalog.products.edit', ['product' => $productDetails, 'categories' => $categories]);
     }
 
-    public function update(UpdateProductRequest $request, int $id): RedirectResponse
+    public function update(UpdateProductRequest $request, Product $product): RedirectResponse
     {
-        $this->catalogService->updateProduct($id, $request->validated());
+        $this->catalogService->updateProduct($product, $request->validated());
 
         return redirect()->route('admin.catalog.products.index')->with('success', 'Product updated successfully.');
     }
 
-    public function destroy(int $id): RedirectResponse
+    public function destroy(Product $product): RedirectResponse
     {
-        $this->catalogService->deleteProduct($id);
+        $this->catalogService->deleteProduct($product);
 
         return redirect()->route('admin.catalog.products.index')->with('success', 'Product deleted successfully.');
     }
 
     public function inventory(): View
     {
-        $inventory = $this->catalogService->getInventoryData();
+        $inventory = $this->catalogService->getProducts();
 
         return view('admin.catalog.inventory.index', compact('inventory'));
     }
 
-    public function updateStock(UpdateStockRequest $request): RedirectResponse
+    public function updateStock(UpdateStockRequest $request, Product $product): RedirectResponse
     {
         $validated = $request->validated();
+
         $this->catalogService->updateStock(
-            $validated['product_id'],
-            $validated['quantity'],
-            $validated['operation'],
-            $validated['reason'] ?? null
+            $product,
+            (int) $validated['quantity'],
+            $validated['operation']
         );
 
         return back()->with('success', 'Inventory stock updated successfully.');
@@ -96,23 +97,24 @@ class ProductController extends Controller
 
     public function lowStock(): View
     {
-        $lowStockProducts = $this->catalogService->getLowStockProducts();
+        $lowStockProducts = Product::where('quantity', '<=', 15)->get();
 
         return view('admin.catalog.inventory.low-stock', compact('lowStockProducts'));
     }
 
     public function pricingOffers(): View
     {
-        $products = $this->catalogService->getPricingOffers();
+        $products = Product::whereNotNull('discount_price')->get();
 
         return view('admin.catalog.pricing.index', compact('products'));
     }
 
-    public function updatePricing(UpdatePricingRequest $request): RedirectResponse
+    public function updatePricing(UpdatePricingRequest $request, Product $product): RedirectResponse
     {
         $validated = $request->validated();
+
         $this->catalogService->updatePricing(
-            $validated['product_id'],
+            $product,
             (float) $validated['price'],
             isset($validated['discount_price']) ? (float) $validated['discount_price'] : null
         );

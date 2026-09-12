@@ -33,14 +33,13 @@
           <option value="shipped" {{ ($status ?? '') == 'shipped' ? 'selected' : '' }}>Shipped / In Transit</option>
           <option value="delivered" {{ ($status ?? '') == 'delivered' ? 'selected' : '' }}>Delivered</option>
           <option value="cancelled" {{ ($status ?? '') == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
-          <option value="returned" {{ ($status ?? '') == 'returned' ? 'selected' : '' }}>Returned</option>
         </select>
       </div>
       <div class="col-md-3">
         <select name="fulfillment" class="form-select text-white bg-dark border-secondary">
           <option value="all" {{ ($fulfillment ?? 'all') == 'all' ? 'selected' : '' }}>All Fulfillment Types</option>
           <option value="delivery" {{ ($fulfillment ?? '') == 'delivery' ? 'selected' : '' }}>Home Delivery</option>
-          <option value="Pick-Up" {{ ($fulfillment ?? '') == 'Pick-Up' ? 'selected' : '' }}>Store Pickup</option>
+          <option value="pickup" {{ ($fulfillment ?? '') == 'pickup' ? 'selected' : '' }}>Store Pickup</option>
         </select>
       </div>
       <div class="col-md-2 d-flex gap-2">
@@ -92,7 +91,7 @@
               </td>
               <td>
                 <span class="text-white font-weight-bold">${{ number_format($order->total ?? 0, 2) }}</span>
-                <br><small class="text-muted">{{ optional($order->payments->first())->method ?? 'Card' }}</small>
+                <br><small class="text-muted">{{ $order->payment_method ?? 'Card' }}</small>
               </td>
               <td>
                 @php
@@ -101,7 +100,7 @@
                     'delivered', 'completed' => 'bg-success',
                     'shipped', 'in_transit' => 'bg-primary',
                     'processing' => 'bg-info',
-                    'cancelled', 'returned' => 'bg-danger',
+                    'cancelled' => 'bg-danger',
                     default => 'bg-warning'
                   };
                 @endphp
@@ -120,11 +119,6 @@
           @endforelse
         </tbody>
       </table>
-    </div>
-
-    <!-- Pagination Links -->
-    <div class="mt-4 d-flex justify-content-center">
-        {{ $orders->links('pagination::bootstrap-5') }}
     </div>
   </div>
 </div>

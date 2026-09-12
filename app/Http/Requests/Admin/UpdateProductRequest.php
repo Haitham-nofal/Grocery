@@ -25,7 +25,7 @@ class UpdateProductRequest extends FormRequest
             'quantity' => ['sometimes', 'required', 'integer', 'min:0'],
             'descreption' => ['nullable', 'string'],
             'how_to_use' => ['nullable', 'string'],
-            'image' => ['nullable', 'string'],
+            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ];
     }
 }

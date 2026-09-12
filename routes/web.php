@@ -31,18 +31,23 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('products', [ProductController::class, 'index'])->name('products.index');
         Route::get('products/create', [ProductController::class, 'create'])->name('products.create');
         Route::post('products', [ProductController::class, 'store'])->name('products.store');
-        Route::get('products/{id}', [ProductController::class, 'show'])->name('products.show');
-        Route::get('products/{id}/edit', [ProductController::class, 'edit'])->name('products.edit');
-        Route::put('products/{id}', [ProductController::class, 'update'])->name('products.update');
-        Route::delete('products/{id}', [ProductController::class, 'destroy'])->name('products.destroy');
+        Route::get('products/{product}', [ProductController::class, 'show'])->name('products.show');
+        Route::get('products/{product}/edit', [ProductController::class, 'edit'])->name('products.edit');
+        Route::put('products/{product}', [ProductController::class, 'update'])->name('products.update');
+        Route::delete('products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
 
         Route::get('inventory', [ProductController::class, 'inventory'])->name('inventory.index');
         Route::get('inventory/low-stock', [ProductController::class, 'lowStock'])->name('inventory.low-stock');
-        Route::post('inventory/stock', [ProductController::class, 'updateStock'])->name('inventory.stock.update');
+        Route::post('inventory/{product}/stock', [ProductController::class, 'updateStock'])->name('inventory.stock.update');
 
         Route::get('pricing', [ProductController::class, 'pricingOffers'])->name('pricing.index');
-        Route::post('pricing', [ProductController::class, 'updatePricing'])->name('pricing.update');
+        Route::post('pricing/{product}', [ProductController::class, 'updatePricing'])->name('pricing.update');
     });
+
+    // Inventory top-level route aliases
+    // Route::get('inventory', [ProductController::class, 'inventory'])->name('inventory.index');
+    // Route::get('inventory/low-stock', [ProductController::class, 'lowStock'])->name('inventory.low-stock');
+    // Route::post('inventory/stock/{product}', [ProductController::class, 'updateStock'])->name('inventory.stock.update');
 
     // 3. Categories
     Route::prefix('categories')->name('categories.')->group(function () {
@@ -50,18 +55,19 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('create', [CategoryController::class, 'create'])->name('create');
         Route::post('/', [CategoryController::class, 'store'])->name('store');
         Route::get('subcategories', [CategoryController::class, 'subcategories'])->name('subcategories');
-        Route::get('{category}/edit', [CategoryController::class, 'edit'])->name('edit');
-        Route::put('{category}', [CategoryController::class, 'update'])->name('update');
-        Route::delete('{category}', [CategoryController::class, 'destroy'])->name('destroy');
+        Route::get('{id}/edit', [CategoryController::class, 'edit'])->name('edit');
+        Route::put('{id}', [CategoryController::class, 'update'])->name('update');
+        Route::delete('{id}', [CategoryController::class, 'destroy'])->name('destroy');
     });
+
     // 4. Orders
     Route::prefix('orders')->name('orders.')->group(function () {
         Route::get('/', [OrderController::class, 'index'])->name('index');
-        Route::get('{order}', [OrderController::class, 'show'])->name('show');
-        Route::patch('{order}/status', [OrderController::class, 'updateStatus'])->name('status.update');
+        Route::get('{id}', [OrderController::class, 'show'])->name('show');
+        Route::patch('{id}/status', [OrderController::class, 'updateStatus'])->name('status.update');
     });
 
-    // 5. Deliveries & Fleet ?
+    // 5. Deliveries & Fleet
     Route::prefix('deliveries')->name('deliveries.')->group(function () {
         Route::get('/', [DeliveryController::class, 'overview'])->name('overview');
         Route::get('overview', [DeliveryController::class, 'overview']);
@@ -135,9 +141,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('handoffs', [SupportController::class, 'humanHandoffs'])->name('handoffs');
         Route::get('tickets', [SupportController::class, 'tickets'])->name('tickets');
         Route::get('tickets/{id}', [SupportController::class, 'showTicket'])->name('tickets.show');
-        Route::post('tickets/{id}/reply', [SupportController::class, 'reply'])->name('tickets.reply');
-        Route::patch('tickets/{id}/assign', [SupportController::class, 'assign'])->name('tickets.assign');
-        Route::patch('tickets/{id}/escalate', [SupportController::class, 'escalate'])->name('tickets.escalate');
         Route::patch('tickets/{id}/status', [SupportController::class, 'updateTicketStatus'])->name('tickets.status.update');
         Route::get('refunds', [SupportController::class, 'refundsCompensation'])->name('refunds');
         Route::post('refunds/process', [SupportController::class, 'processRefund'])->name('refunds.process');

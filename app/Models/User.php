@@ -3,7 +3,6 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -32,6 +31,7 @@ class User extends Authenticatable
         'password',
         'phone',
         'mfa_enabled',
+        'setting_id'
     ];
 
     /**
@@ -96,9 +96,9 @@ class User extends Authenticatable
         return $this->hasMany(ProductView::class);
     }
 
-    public function carts(): HasMany
+    public function cart(): HasOne
     {
-        return $this->hasMany(Cart::class);
+        return $this->hasOne(Cart::class);
     }
 
     public function orders(): HasMany

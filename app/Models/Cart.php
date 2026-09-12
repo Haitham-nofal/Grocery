@@ -8,9 +8,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['user_id'])]
+
 class Cart extends Model
 {
+    protected $fillable = ['user_id'];
     protected $table = 'cart';
 
     const UPDATED_AT = null;

@@ -36,16 +36,16 @@
           </div>
 
           <div class="form-group mb-3">
-            <label for="driver_id" class="form-label text-light">Select Available Driver <span class="text-danger">*</span></label>
-            <select class="form-select bg-dark text-white border-secondary @error('driver_id') is-invalid @enderror" id="driver_id" name="driver_id" required>
+            <label for="user_id" class="form-label text-light">Select Available Driver <span class="text-danger">*</span></label>
+            <select class="form-select bg-dark text-white border-secondary @error('user_id') is-invalid @enderror" id="user_id" name="user_id" required>
               <option value="">Choose Driver</option>
               @foreach($drivers as $driver)
-                <option value="{{ $driver->id }}" {{ old('driver_id') == $driver->id ? 'selected' : '' }}>
-                  {{ $driver->name }} ({{ $driver->current_zone ?? 'Available' }})
+                <option value="{{ $driver->user?->id }}" {{ old('user_id') == $driver->user?->id ? 'selected' : '' }}>
+                  {{ $driver->user?->name }} ({{ $driver->current_zone ?? 'Available' }})
                 </option>
               @endforeach
             </select>
-            @error('driver_id')
+            @error('user_id')
               <div class="invalid-feedback">{{ $message }}</div>
             @enderror
           </div>
@@ -90,11 +90,11 @@
             <tbody>
               @forelse($drivers as $driver)
                 <tr>
-                  <td class="text-white font-weight-bold">{{ $driver->name }}</td>
-                  <td class="text-muted">{{ $driver->phone }}</td>
+                  <td class="text-white font-weight-bold">{{ $driver->user?->name }}</td>
+                  <td class="text-muted">{{ $driver->user?->phone }}</td>
                   <td class="text-light">{{ $driver->current_zone ?? 'Central Store' }}</td>
-                  <td><span class="text-warning"><i class="mdi mdi-star"></i> {{ $driver->rating ?? 4.9 }}</span></td>
-                  <td><span class="badge bg-success">Ready</span></td>
+                  <td><span class="text-warning"><i class="mdi mdi-star"></i> {{ $driver->rating ?? 0 }}</span></td>
+                  <td><span class="badge bg-success">{{ ucfirst($driver->availability_status) }}</span></td>
                 </tr>
               @empty
                 <tr>

@@ -17,7 +17,7 @@
 </div>
 
 <div class="row">
-  <div class="col-xl-3 col-sm-6 grid-margin stretch-card">
+  <div class="col-xl-4 col-sm-6 grid-margin stretch-card">
     <div class="card">
       <div class="card-body">
         <h6 class="text-muted font-weight-normal">Overall Compliance</h6>
@@ -27,7 +27,7 @@
     </div>
   </div>
 
-  <div class="col-xl-3 col-sm-6 grid-margin stretch-card">
+  <div class="col-xl-4 col-sm-6 grid-margin stretch-card">
     <div class="card">
       <div class="card-body">
         <h6 class="text-muted font-weight-normal">Priority 15-Min SLA</h6>
@@ -37,17 +37,7 @@
     </div>
   </div>
 
-  <div class="col-xl-3 col-sm-6 grid-margin stretch-card">
-    <div class="card">
-      <div class="card-body">
-        <h6 class="text-muted font-weight-normal">Average Trip Duration</h6>
-        <h2 class="text-info font-weight-bold mb-0 mt-2">{{ $sla['average_minutes'] }} mins</h2>
-        <span class="text-muted small">From checkout to doorstep</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="col-xl-3 col-sm-6 grid-margin stretch-card">
+  <div class="col-xl-4 col-sm-6 grid-margin stretch-card">
     <div class="card">
       <div class="card-body">
         <h6 class="text-muted font-weight-normal">SLA Breaches (Today)</h6>
@@ -59,56 +49,33 @@
 </div>
 
 <div class="row">
-  <div class="col-md-7 grid-margin stretch-card">
+  <div class="col-12 grid-margin stretch-card">
     <div class="card">
       <div class="card-body">
-        <h4 class="card-title text-white mb-3">SLA Variance & Delay Root Causes</h4>
-        <div class="table-responsive">
-          <table class="table table-bordered border-dark">
-            <thead>
-              <tr>
-                <th>Factor / Delay Category</th>
-                <th>Breach Incidents</th>
-                <th>Mitigation Policy</th>
-              </tr>
-            </thead>
-            <tbody>
-              @forelse($sla['breach_reasons'] as $item)
-                <tr>
-                  <td class="text-light">{{ $item->reason }}</td>
-                  <td class="text-danger font-weight-bold">{{ $item->occurrences }} times</td>
-                  <td><span class="badge bg-secondary">Reroute GPS waypoint</span></td>
-                </tr>
-              @empty
-                <tr>
-                  <td colspan="3" class="text-center text-muted">No breach events recorded.</td>
-                </tr>
-              @endforelse
-            </tbody>
-          </table>
+        <h4 class="card-title text-white mb-3">Service Level Commitments & Policies</h4>
+        <div class="row">
+          <div class="col-md-4 py-2 border-end border-dark">
+            <div class="d-flex align-items-center mb-2">
+              <i class="mdi mdi-lightning-bolt text-success fs-4 me-2"></i>
+              <strong class="text-light">Priority Speed Policy</strong>
+            </div>
+            <p class="text-muted mb-0">Maximum 15 minutes window from checkout to doorstep within the delivery cluster.</p>
+          </div>
+          <div class="col-md-4 py-2 border-end border-dark">
+            <div class="d-flex align-items-center mb-2">
+              <i class="mdi mdi-clock-check-outline text-info fs-4 me-2"></i>
+              <strong class="text-light">Standard Scheduled Policy</strong>
+            </div>
+            <p class="text-muted mb-0">Maximum 45 minutes door-to-door fulfillment timeline for standard delivery runs.</p>
+          </div>
+          <div class="col-md-4 py-2">
+            <div class="d-flex align-items-center mb-2">
+              <i class="mdi mdi-gift-outline text-warning fs-4 me-2"></i>
+              <strong class="text-light">Compensation Clause</strong>
+            </div>
+            <p class="text-muted mb-0">Automated store credit voucher issued immediately if delivery exceeds promised SLA.</p>
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="col-md-5 grid-margin stretch-card">
-    <div class="card">
-      <div class="card-body">
-        <h4 class="card-title text-white mb-3">Service Level Commitments</h4>
-        <ul class="list-unstyled text-muted">
-          <li class="py-2 border-bottom border-dark">
-            <i class="mdi mdi-lightning-bolt text-success me-2"></i>
-            <strong class="text-light">Priority Speed:</strong> Maximum 15 minutes window within cluster.
-          </li>
-          <li class="py-2 border-bottom border-dark">
-            <i class="mdi mdi-clock-check-outline text-info me-2"></i>
-            <strong class="text-light">Standard Scheduled:</strong> Maximum 45 minutes door-to-door.
-          </li>
-          <li class="py-2">
-            <i class="mdi mdi-gift-outline text-warning me-2"></i>
-            <strong class="text-light">Compensation Clause:</strong> Automated $5 credit voucher issued if delivery exceeds promised SLA.
-          </li>
-        </ul>
       </div>
     </div>
   </div>

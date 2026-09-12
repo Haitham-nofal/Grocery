@@ -38,17 +38,18 @@
             <tr>
               <td class="text-muted">#{{ $item->id }}</td>
               <td><a href="{{ route('admin.orders.show', $item->order_id) }}" class="text-info font-weight-bold">#{{ $item->order_id }}</a></td>
-              <td class="text-white">{{ $item->customer_name }}</td>
-              <td class="text-light">{{ $item->driver_name }}</td>
+              <td class="text-white">{{ $item->order?->user?->name ?? 'Customer' }}</td>
+              <td class="text-light">{{ $item->user?->name ?? 'Courier' }}</td>
               <td>
-                @if($item->speed === 'priority')
+                @php $speed = strtolower($item->type ?? ($item->order?->delivery_speed ?? 'standard')); @endphp
+                @if($speed === 'priority' || $speed === 'express')
                   <span class="badge badge-priority">Priority</span>
                 @else
                   <span class="badge bg-secondary">Standard</span>
                 @endif
               </td>
-              <td class="text-success font-weight-bold">{{ $item->delivery_time }}</td>
-              <td class="text-muted">{{ $item->completed_at }}</td>
+              <td class="text-success font-weight-bold">{{ $item->type ?? 'Standard' }}</td>
+              <td class="text-muted">{{ $item->updated_at ? $item->updated_at->format('M d, Y h:i A') : 'Completed' }}</td>
               <td><span class="badge bg-success">{{ ucfirst($item->status) }}</span></td>
             </tr>
           @empty

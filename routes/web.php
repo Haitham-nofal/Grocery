@@ -67,11 +67,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     // 5. Deliveries & Fleet
     Route::prefix('deliveries')->name('deliveries.')->group(function () {
         Route::get('/', [DeliveryController::class, 'overview'])->name('overview');
-        Route::get('overview', [DeliveryController::class, 'overview']);
         Route::get('partners', [DeliveryController::class, 'partners'])->name('partners');
-        Route::get('partners/{id}', [DeliveryController::class, 'partnerDetails'])->name('partners.show');
-        Route::get('live', [DeliveryController::class, 'liveTracking'])->name('live');
-        Route::get('live-tracking', [DeliveryController::class, 'liveTracking'])->name('live-tracking');
+        Route::get('partners/{partner}', [DeliveryController::class, 'partnerDetails'])->name('partners.show');
         Route::get('assignments', [DeliveryController::class, 'assignments'])->name('assignments');
         Route::post('assign', [DeliveryController::class, 'assignDriver'])->name('assign');
         Route::get('sla-performance', [DeliveryController::class, 'slaPerformance'])->name('sla-performance');

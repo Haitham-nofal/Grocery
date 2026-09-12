@@ -18,7 +18,7 @@ class UpdateTicketStatusRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'status' => ['required', 'string', 'in:open,pending,resolved,closed'],
+            'status' => ['required', 'string', 'in:open,in_progress,pending,escalated,resolved,closed'],
             'response_message' => ['nullable', 'string'],
         ];
     }

@@ -62,10 +62,12 @@ class RoleSeeder extends Seeder
 
         // 3. إنشاء الأدوار وتوزيع الصلاحيات
 
-        $adminRole = Role::firstOrCreate(['name' => 'admin']);
+        $adminRole = Role::firstOrCreate(['name' => 'admin'], ['is_system' => true]);
+        $adminRole->update(['is_system' => true]);
         $adminRole->givePermissionTo(Permission::all());
 
-        $supportRole = Role::firstOrCreate(['name' => 'support_agent']);
+        $supportRole = Role::firstOrCreate(['name' => 'support_agent'], ['is_system' => true]);
+        $supportRole->update(['is_system' => true]);
         $supportRole->givePermissionTo([
             'orders.view',
             'orders.refund',
@@ -74,12 +76,14 @@ class RoleSeeder extends Seeder
             'ai.handoff_manage',
         ]);
 
-        $deliveryRole = Role::firstOrCreate(['name' => 'delivery_partner']);
+        $deliveryRole = Role::firstOrCreate(['name' => 'delivery_partner'], ['is_system' => true]);
+        $deliveryRole->update(['is_system' => true]);
         $deliveryRole->givePermissionTo([
             'orders.view',
             'deliveries.view',
         ]);
 
-        $customerRole = Role::firstOrCreate(['name' => 'customer']);
+        $customerRole = Role::firstOrCreate(['name' => 'customer'], ['is_system' => true]);
+        $customerRole->update(['is_system' => true]);
     }
 }

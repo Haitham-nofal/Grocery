@@ -1,5 +1,6 @@
 <?php
 
+use App\Factories\Admin\SupportTicketFactory;
 use App\Models\DeliveryPartnerProfile;
 use App\Models\Promotion;
 use App\Models\Role;
@@ -98,7 +99,13 @@ test('admin support and AI routes render with status 200', function () {
     $this->get(route('admin.support.ai'))->assertOk();
     $this->get(route('admin.support.handoffs'))->assertOk();
     $this->get(route('admin.support.tickets'))->assertOk();
-    $this->get(route('admin.support.tickets.show', 201))->assertOk();
+
+    $ticket = app(SupportTicketFactory::class)->createTicket([
+        'user_id' => 1,
+        'subject' => 'Test support inquiry',
+    ]);
+
+    $this->get(route('admin.support.tickets.show', $ticket->id))->assertOk();
     $this->get(route('admin.support.refunds'))->assertOk();
 });
 
@@ -151,6 +158,8 @@ test('admin can create, update, and delete custom roles', function () {
 
 test('protected system roles cannot be deleted', function () {
     $adminRole = Role::findByName('admin');
+    expect($adminRole->is_system)->toBeTrue();
+
     $deleteResponse = $this->delete(route('admin.roles.destroy', $adminRole->id));
     $deleteResponse->assertRedirect(route('admin.roles.index'));
     $deleteResponse->assertSessionHas('error');

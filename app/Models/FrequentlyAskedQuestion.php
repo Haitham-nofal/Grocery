@@ -2,8 +2,17 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['question', 'answer'])]
-class FrequentlyAskedQuestion extends Model {}
+class FrequentlyAskedQuestion extends Model
+{
+    use HasFactory;
+
+    protected $table = 'frequently_asked_questions';
+
+    protected $fillable = [
+        'question',
+        'answer',
+    ];
+}

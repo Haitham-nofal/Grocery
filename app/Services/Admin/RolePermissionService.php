@@ -74,11 +74,10 @@ class RolePermissionService
     {
         $role = $this->roleFactory->findRoleWithUsersCount($role);
 
-        $protectedRoles = ['admin', 'customer', 'delivery_partner', 'support_agent'];
-        if (in_array($role->name, $protectedRoles)) {
+        if ($role->is_system) {
             return [
                 'success' => false,
-                'message' => "The '{$role->name}' role is a protected system role and cannot be deleted.",
+                'message' => "The '{$role->name}' role is a core system role and cannot be deleted.",
             ];
         }
 

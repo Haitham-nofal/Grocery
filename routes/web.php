@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DeliveryController;
 use App\Http\Controllers\Admin\DeliveryPartnerController;
+use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\PromotionBannerController;
@@ -134,10 +135,16 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('handoffs', [SupportController::class, 'humanHandoffs'])->name('handoffs');
         Route::get('tickets', [SupportController::class, 'tickets'])->name('tickets');
         Route::get('tickets/{id}', [SupportController::class, 'showTicket'])->name('tickets.show');
+        Route::post('tickets/{id}/reply', [SupportController::class, 'reply'])->name('tickets.reply');
+        Route::patch('tickets/{id}/assign', [SupportController::class, 'assign'])->name('tickets.assign');
+        Route::patch('tickets/{id}/escalate', [SupportController::class, 'escalate'])->name('tickets.escalate');
         Route::patch('tickets/{id}/status', [SupportController::class, 'updateTicketStatus'])->name('tickets.status.update');
         Route::get('refunds', [SupportController::class, 'refundsCompensation'])->name('refunds');
         Route::post('refunds/process', [SupportController::class, 'processRefund'])->name('refunds.process');
     });
+
+    // 8.1 Frequently Asked Questions (FAQs)
+    Route::resource('faqs', FaqController::class);
 
     // 9. Reports
     Route::prefix('reports')->name('reports.')->group(function () {

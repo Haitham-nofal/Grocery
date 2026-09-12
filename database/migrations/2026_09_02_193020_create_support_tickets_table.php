@@ -11,11 +11,16 @@ return new class extends Migration
         Schema::create('support_tickets', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained();
-            $table->foreignId('order_id')->constrained('order');
-            $table->string('channel');
-            $table->string('status');
+            $table->foreignId('order_id')->nullable()->constrained('order');
+            $table->string('channel')->default('direct_support');
+            $table->string('status')->default('open');
             $table->string('subject');
-            $table->timestamp('created_at')->useCurrent();
+            $table->string('priority')->default('medium');
+            $table->foreignId('assigned_to')->nullable()->constrained('users')->nullOnDelete();
+            $table->timestamp('sla_due_at')->nullable();
+            $table->timestamp('escalated_at')->nullable();
+            $table->timestamp('resolved_at')->nullable();
+            $table->timestamps();
         });
     }
 

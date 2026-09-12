@@ -52,6 +52,9 @@
                 <tr>
                   <td>
                     <span class="text-white font-weight-bold">{{ ucfirst($role->name) }}</span>
+                    @if($role->is_system)
+                      <span class="badge bg-danger ms-1" style="font-size: 10px;">Core System</span>
+                    @endif
                   </td>
                   <td><span class="badge bg-secondary font-monospace">{{ $role->guard_name }}</span></td>
                   <td><span class="badge bg-primary">{{ $role->users_count ?? 0 }} users</span></td>
@@ -63,7 +66,7 @@
                       <a href="{{ route('admin.roles.edit', $role->id) }}" class="btn btn-sm btn-outline-warning" title="Edit">
                         <i class="mdi mdi-pencil"></i> Edit
                       </a>
-                      @if(!in_array($role->name, ['admin', 'customer', 'delivery_partner', 'support_agent']))
+                      @if(!$role->is_system)
                         <form action="{{ route('admin.roles.destroy', $role->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete role {{ $role->name }}?');">
                           @csrf
                           @method('DELETE')

@@ -3,7 +3,6 @@
 namespace App\Models;
 
 // use Attribute;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -32,4 +31,42 @@ class Category extends Model
         get: fn () => app()->getLocale() == 'ar' ? $this->name_ar : $this->name_en
     );
 }
+
+    public function scopeParents($query)
+    {
+        return $query->whereNull('parent_id');
+    }
+
+    public function scopeSubcategories($query)
+    {
+        return $query->whereNotNull('parent_id');
+    }
+
+     protected static function booted()
+    {
+        static::deleting(function (Category $category) {
+            $uncategorized = Category::firstOrCreate(
+                ['name_en' => 'Uncategorized'],
+                ['name_ar' => 'غير مصنف', 'parent_id' => null]
+            );
+
+            if ($category->id !== $uncategorized->id) {
+                $category->children()->update(['parent_id' => $uncategorized->id]);
+                $category->products()->update(['category_id' => $uncategorized->id]);
+            }
+        });
+
+        static::updated(function (Category $category) {
+            if ($category->wasChanged('parent_id') && $category->parent_id !== null) {
+                $uncategorized = Category::firstOrCreate(
+                    ['name_en' => 'Uncategorized'],
+                    ['name_ar' => 'غير مصنف', 'parent_id' => null]
+                );
+
+                if ($category->id !== $uncategorized->id) {
+                    $category->children()->update(['parent_id' => $uncategorized->id]);
+                }
+            }
+        });
+    }
 }

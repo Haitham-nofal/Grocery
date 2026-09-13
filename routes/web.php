@@ -135,19 +135,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
     });
 
     // 11. Settings
-    Route::prefix('settings')->name('settings.')->group(function () {
+      Route::prefix('settings')->name('settings.')->group(function () {
         Route::get('general', [SettingController::class, 'general'])->name('general');
-        Route::get('store', [SettingController::class, 'store'])->name('store');
-        Route::get('delivery', [SettingController::class, 'delivery'])->name('delivery');
-        Route::get('tax', [SettingController::class, 'tax'])->name('tax');
         Route::get('notifications', [SettingController::class, 'notifications'])->name('notifications');
-        Route::get('security', [SettingController::class, 'security'])->name('security');
-        Route::get('mfa', [SettingController::class, 'mfa'])->name('mfa');
-        Route::get('email', [SettingController::class, 'email'])->name('email');
-        Route::get('sms', [SettingController::class, 'sms'])->name('sms');
-
-        Route::post('store', [SettingController::class, 'updateStore'])->name('store.update');
-        Route::post('security', [SettingController::class, 'updateSecurity'])->name('security.update');
+        
+        Route::post('general', [SettingController::class, 'updateGeneral'])->name('general.update');
         Route::post('notifications', [SettingController::class, 'updateNotifications'])->name('notifications.update');
     });
 });

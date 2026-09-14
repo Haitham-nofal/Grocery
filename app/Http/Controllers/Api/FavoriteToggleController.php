@@ -47,9 +47,9 @@ class FavoriteToggleController extends Controller
         event(new ProductAddedToFavorite($favorite));
 
         return $this->success(
-            'Product added to Favorites successfully.',
             $favorite,
-            201
+            'Product added to Favorites successfully.',
+             
         );
     }
 }

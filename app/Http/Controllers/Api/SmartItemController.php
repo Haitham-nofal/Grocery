@@ -39,9 +39,12 @@ class SmartItemController extends Controller
         ]);
 
 
-        if (!$smartList) {
-            return $this->error("Failed To Add This Item To Smart List", 404);
-        }
+         if ($item->isEmpty()) {
+        return $this->error(
+            'No  products found.',
+            404
+        );
+    }
         return  $this->success(new SmartListItemResource($item),"Product added to smart list successfully.");
 
     }

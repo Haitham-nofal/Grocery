@@ -20,10 +20,13 @@ class FavoriteController extends Controller
     ->where('user_id', $request->user()->id)
     ->get();
    
-
-           if (!$favorites) {
-        return $this->error("Failed To Index Favorites", 500);
+    if ($favorites->isEmpty()) {
+        return $this->error(
+            'No favorite products found.',
+            404
+        );
     }
+       
 
     return $this->success(
         

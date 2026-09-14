@@ -53,7 +53,7 @@ class SmartListController extends Controller
         Request $request,
         SmartList $smartList
     ): JsonResponse {
-        $this->ensureOwnership($request, $smartList);
+       //  $this->ensureOwnership($request, $smartList);
 
         $smartList->load([
             'items.product',
@@ -65,11 +65,8 @@ class SmartListController extends Controller
         );
     }
 
-    public function update(
-        UpdateSmartListRequest $request,
-        SmartList $smartList
-    ): JsonResponse {
-        $this->ensureOwnership($request, $smartList);
+    public function update( UpdateSmartListRequest $request, SmartList $smartList): JsonResponse {
+        ////  $this->ensureOwnership($request, $smartList);
 
         $smartList = $this->service->update(
             $smartList,
@@ -86,7 +83,7 @@ class SmartListController extends Controller
         Request $request,
         SmartList $smartList
     ): JsonResponse {
-        $this->ensureOwnership($request, $smartList);
+       //  $this->ensureOwnership($request, $smartList);
 
         $this->service->delete($smartList);
 
@@ -102,8 +99,8 @@ class SmartListController extends Controller
     ): void {
         abort_unless(
             $smartList->user_id === $request->user()->id,
-            403,
-            'You are not authorized to access this Smart List.'
+            404,
+            'Not Found'
         );
     }
 }

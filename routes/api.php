@@ -26,6 +26,7 @@ use App\Http\Controllers\Api\SmartListController;
 
 use App\Models\Category;
 
+
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\Api\FavoriteController;
 use App\Http\Controllers\Api\FavoriteToggleController;

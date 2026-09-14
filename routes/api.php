@@ -15,7 +15,7 @@ use App\Http\Controllers\Api\CartController;
 
 use App\Http\Controllers\Api\CheckoutController;
 use App\Http\Controllers\Api\OrderController;
-use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProductsController;
 use Illuminate\Http\Request;
 
 use App\Http\Controllers\Api\CouponController;
@@ -30,7 +30,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\OrderHistoryController;
 use App\Http\Controllers\PaymentMethodController;
-use App\Http\Controllers\ProductsController;
+
 use App\Http\Controllers\SupportController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserDashboardController;
@@ -70,7 +70,7 @@ Route::middleware('auth:sanctum')->prefix('cart')->group(function () {
     // Route::put('/items/{item}', [CartController::class, 'update']);
     // Route::delete('/items/{item}', [CartController::class, 'destroy']);
     // Route::delete('/', [CartController::class, 'clear']);
-    
+
     Route::apiResource("items",CartController::class);
 });
 
@@ -84,7 +84,7 @@ Route::middleware('auth:sanctum')->prefix('orders')->group(function () {
 
 
 
- 
+
 
 Route::get('/user', [UserController::class, 'show'])->middleware('auth:sanctum');
 Route::get('/user/dashboard', [UserDashboardController::class, 'show'])->middleware('auth:sanctum');
@@ -94,8 +94,8 @@ Route::get('subCategories/{category}', [CategoryController::class, 'getSubCatego
 Route::get('search', [CategoryController::class, 'search']);
 Route::get('productCategories/{category}', [CategoryController::class, 'getProducts']);
 
-Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
-Route::get('/products/{product}/bought-together', [ProductController::class, 'boughtTogether']);
+Route::get('/products/{product}', [ProductsController::class, 'show'])->name('products.show');
+Route::get('/products/{product}/bought-together', [ProductsController::class, 'boughtTogether']);
 
 
 Route::get('/categories', [CategoryController::class, 'index']);
@@ -121,7 +121,7 @@ Route::prefix('user')->middleware('auth:sanctum')->group(function (): void {
     Route::post(
         'smart-lists/{smartList}/items',
         [SmartItemController::class, 'toggleSmartItemList']
-        // 
+        //
     );
     Route::post(
         'favorite/toggle',

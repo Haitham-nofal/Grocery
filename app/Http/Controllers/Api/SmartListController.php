@@ -3,14 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\SmartList\StoreSmartListItemRequest;
 use App\Http\Requests\SmartList\StoreSmartListRequest;
-use App\Http\Requests\SmartList\UpdateSmartListItemRequest;
 use App\Http\Requests\SmartList\UpdateSmartListRequest;
 use App\Http\Resources\SmartListResource;
-use App\Http\Resources\SmartListItemResource;
 use App\Models\SmartList;
-use App\Models\SmartListItem;
 use App\Services\SmartList\SmartListService;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
@@ -19,36 +15,38 @@ use Illuminate\Http\Request;
 class SmartListController extends Controller
 {
     use ApiResponse;
+
     public function __construct(
         private readonly SmartListService $service
     ) {}
 
     public function index(Request $request): JsonResponse
     {
-        $perPage = $request['perPage'];
+        $perPage = (int) $request->input('perPage', 5);
 
         $lists = $this->service->getUserLists(
             $request->user(),
-            (int) $perPage
+            $perPage
         );
 
-
-        if ($lists->isEmpty()) {
-            return $this->error("failed to index Smart List", 404);
-        }
-        return $this->success(  SmartListResource::collection($lists)," Smart List retrieved successfully");
+        return $this->success(
+            SmartListResource::collection($lists),
+            'Smart Lists retrieved successfully.'
+        );
     }
 
-    public function store(StoreSmartListRequest $request): JsonResponse {
+    public function store(StoreSmartListRequest $request): JsonResponse
+    {
         $smartList = $this->service->create(
             $request->user(),
             $request->validated()
         );
 
-        if (!$smartList) {
-            return $this->error("failed to create Smart List", 404);
-        }
-        return $this->success( new  SmartListResource($smartList),"Smart list created successfully");
+        return $this->success(
+            new SmartListResource($smartList),
+            'Smart List created successfully.',
+            201
+        );
     }
 
     public function show(
@@ -61,14 +59,16 @@ class SmartListController extends Controller
             'items.product',
         ]);
 
-        if (!$smartList) {
-            return $this->error("failed to show Smart List", 404);
-        }
-        return $this->success( new SmartListResource($smartList)," Smart List retrieved successfully");
+        return $this->success(
+            new SmartListResource($smartList),
+            'Smart List retrieved successfully.'
+        );
     }
 
-    public function update(UpdateSmartListRequest $request,   SmartList $smartList): JsonResponse
-    {
+    public function update(
+        UpdateSmartListRequest $request,
+        SmartList $smartList
+    ): JsonResponse {
         $this->ensureOwnership($request, $smartList);
 
         $smartList = $this->service->update(
@@ -76,10 +76,10 @@ class SmartListController extends Controller
             $request->validated()
         );
 
-        if (!$smartList) {
-            return $this->error("failed to update Smart List", 404);
-        }
-        return $this->success(  new SmartListResource($smartList)," Smart List Updated successfully");
+        return $this->success(
+            new SmartListResource($smartList),
+            'Smart List updated successfully.'
+        );
     }
 
     public function destroy(
@@ -90,23 +90,20 @@ class SmartListController extends Controller
 
         $this->service->delete($smartList);
 
-        if (!$smartList) {
-            return $this->error("failed to destroy Smart List", 404);
-        }
-        return $this->success(new SmartListResource($smartList)," Smart List Deleted successfully");
+        return $this->success(
+            null,
+            'Smart List deleted successfully.'
+        );
     }
 
-
-
-
-
-
-
-    private function ensureOwnership(Request $request, SmartList $smartList): void
-    {
+    private function ensureOwnership(
+        Request $request,
+        SmartList $smartList
+    ): void {
         abort_unless(
             $smartList->user_id === $request->user()->id,
-            403
+            403,
+            'You are not authorized to access this Smart List.'
         );
     }
 }

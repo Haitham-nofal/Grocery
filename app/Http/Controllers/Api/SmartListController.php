@@ -36,7 +36,7 @@ class SmartListController extends Controller
         if ($lists->isEmpty()) {
             return $this->error("failed to index Smart List", 404);
         }
-        return $this->success([" Smart List retrieved successfully", SmartListResource::collection($lists)], 200);
+        return $this->success(  SmartListResource::collection($lists)," Smart List retrieved successfully");
     }
 
     public function store(StoreSmartListRequest $request): JsonResponse {
@@ -48,7 +48,7 @@ class SmartListController extends Controller
         if (!$smartList) {
             return $this->error("failed to create Smart List", 404);
         }
-        return $this->success(["Smart list created successfully",new  SmartListResource($smartList)], 200);
+        return $this->success( new  SmartListResource($smartList),"Smart list created successfully");
     }
 
     public function show(
@@ -64,7 +64,7 @@ class SmartListController extends Controller
         if (!$smartList) {
             return $this->error("failed to show Smart List", 404);
         }
-        return $this->success([" Smart List retrieved successfully",new SmartListResource($smartList)], 200);
+        return $this->success( new SmartListResource($smartList)," Smart List retrieved successfully");
     }
 
     public function update(UpdateSmartListRequest $request,   SmartList $smartList): JsonResponse
@@ -79,7 +79,7 @@ class SmartListController extends Controller
         if (!$smartList) {
             return $this->error("failed to update Smart List", 404);
         }
-        return $this->success([" Smart List Updated successfully", new SmartListResource($smartList)], 200);
+        return $this->success(  new SmartListResource($smartList)," Smart List Updated successfully");
     }
 
     public function destroy(
@@ -93,7 +93,7 @@ class SmartListController extends Controller
         if (!$smartList) {
             return $this->error("failed to destroy Smart List", 404);
         }
-        return $this->success([" Smart List Deleted successfully",new SmartListResource($smartList)], 200);
+        return $this->success(new SmartListResource($smartList)," Smart List Deleted successfully");
     }
 
 

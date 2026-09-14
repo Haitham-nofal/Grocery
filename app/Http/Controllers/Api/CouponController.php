@@ -28,11 +28,10 @@ class CouponController extends Controller
     }
 
     return $this->success(
-        [
-             'Coupons Indexed successfully',
-             CouponResource::collection($coupons)
-        ],
-        200
+        
+            CouponResource::collection($coupons),
+             'Coupons Indexed successfully'
+      
     );
     }
 
@@ -46,13 +45,11 @@ class CouponController extends Controller
             return $this->error("Failed to create coupons", 500);
         }
 
-        return $this->success(
-            [
-                'Coupon created successfully.',
-                new CouponResource($coupon)
-            ],
-            201
-        );
+   return $this->success(
+    new CouponResource($coupon),
+    'Coupon created successfully.'
+    
+);
     }
 
     public function show(Coupon $coupon): JsonResponse
@@ -64,11 +61,11 @@ class CouponController extends Controller
         }
 
         return $this->success(
-            [
-                'Coupon retrieved successfully.',
-                new CouponResource($coupon),
-                200
-            ]
+            
+            new CouponResource($coupon),
+                'Coupon retrieved successfully.'
+                
+            
         );
     }
 
@@ -84,11 +81,10 @@ class CouponController extends Controller
             return $this->error("Failed to updated coupons", 500);
         }
         return $this->success(
-            [
+            
+            new CouponResource($coupon),
                 'Coupon updated successfully.',
-                new CouponResource($coupon)
-            ],
-            200
+             
         );
     }
 

@@ -30,7 +30,7 @@ class SmartItemController extends Controller
         if ($item) {
             $item->delete();
 
-            return  $this->success(["Product removed from smart list successfully.",new SmartListItemResource($item)],200);
+            return  $this->success(new SmartListItemResource($item),"Product removed from smart list successfully.");
         }
 
         $item = $smartList->items()->create([
@@ -42,7 +42,8 @@ class SmartItemController extends Controller
         if (!$smartList) {
             return $this->error("Failed To Add This Item To Smart List", 404);
         }
-        return $this->success(["Product added to smart list successfully",new  SmartListItemResource($smartList)], 200);
+        return  $this->success(new SmartListItemResource($item),"Product added to smart list successfully.");
+
     }
 
     private function ensureOwnership(

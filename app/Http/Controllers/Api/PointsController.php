@@ -9,11 +9,12 @@ use App\Models\Coupon;
 use App\Models\Order;
 use App\Services\Coupon\CouponServices;
 use App\Traits\ApiJsonTrait;
+use App\Traits\ApiResponse;
 use Illuminate\Support\Facades\Auth;
 
 class PointsController extends Controller
 {
-        use ApiJsonTrait;
+        use ApiResponse;
 
     public function __construct(
         private CouponServices $couponService
@@ -27,9 +28,9 @@ public function calculate()
 
     $result = $this->couponService->calculateCoupons($user);
 
-    return $this->successApiTrait(
-        $result['message'],
-        [
+    return $this->success(
+     [   $result['message'],
+        
             'orders_counted' => $result['orders_counted'],
             'points' => $result['points'],
         ]

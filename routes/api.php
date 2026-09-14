@@ -32,12 +32,9 @@ use App\Http\Controllers\Api\FavoriteController;
 use App\Http\Controllers\Api\FavoriteToggleController;
 use App\Http\Controllers\OrderHistoryController;
 use App\Http\Controllers\PaymentMethodController;
-<<<<<<< Updated upstream
 use App\Http\Controllers\ProductsController;
-=======
 
 
->>>>>>> Stashed changes
 use App\Http\Controllers\SupportController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserDashboardController;

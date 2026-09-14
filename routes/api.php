@@ -69,13 +69,13 @@ Route::prefix('auth')->name('auth.')->group(function (): void {
 
 
 Route::middleware('auth:sanctum')->prefix('cart')->group(function () {
-    // Route::get("/", [CartController::class, 'show']);
-    // Route::post('/items', [CartController::class, 'store']);
-    // Route::put('/items/{item}', [CartController::class, 'update']);
-    // Route::delete('/items/{item}', [CartController::class, 'destroy']);
-    // Route::delete('/', [CartController::class, 'clear']);
+    Route::get("/", [CartController::class, 'show']);
+    Route::post('/items', [CartController::class, 'store']);
+    Route::put('/items/{item}', [CartController::class, 'update']);
+    Route::delete('/items/{item}', [CartController::class, 'destroy']);
+    Route::delete('/', [CartController::class, 'clear']);
 
-    Route::apiSingleton("items", CartController::class)->only("show", 'store', 'update', 'destroy');
+    // Route::apiSingleton("items", CartController::class)->only("show", 'store', 'update', 'destroy');
 });
 
 

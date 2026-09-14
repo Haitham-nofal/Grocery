@@ -1,18 +1,20 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
 use App\Http\Resources\ProductResource;
-use App\Traits\ApiResponse;
 use App\Models\OrderItem;
 use App\Models\Product;
+use App\Traits\ApiJsonTrait;
 
 class ProductsController extends Controller
 {
-  use ApiResponse;
+    use ApiJsonTrait,
+        ApiResponse;
 
-  public function index(Request $request){
-
+    public function index(Request $request)
+    {
         $query = Product::query();
 
         if ($request->filled('search')) {
@@ -21,33 +23,35 @@ class ProductsController extends Controller
 
         $products = $query->paginate(10)->withQueryString();
 
-
         if ($products->isEmpty()) {
-            return $this->error('No products found',  404);
+            return $this->errorApiTrait('No products found', null, 404);
         }
 
+     return $this->success(['data'=>$products]);
+;
+    }
 
+    public function show(Product $product)
+    {
+        $product->load('ratings.user');
 
-
-        return $this->success(
-            'Products retrieved successfully',
-            ProductResource::collection($products)->response()->getData(true)
+        return $this->successApiTrait(
+            new ProductResource($product),
+            'Product retrieved successfully'
         );
-  }
+    }
 
-  public function show(Product $product) {
-    $product->load('ratings.user');
+    public function boughtTogether(Product $product)
+    {
+        $orderIds = $product->orders()->pluck('order_id');
 
-    return $this->success(new ProductResource($product));
-  }
+        $productsIds = OrderItem::whereIn('order_id', $orderIds)->pluck('product_id');
 
-  public function boughtTogether(Product $product) {
-    $orderIds = $product->orders()->pluck('order_id');
+        $relatedProducts = Product::whereIn('id', $productsIds)->get();
 
-    $productsIds = OrderItem::whereIn('order_id', $orderIds)->pluck('product_id');
-
-    $relatedProducts = Product::whereIn('id', $productsIds)->get();
-
-    return $this->success(ProductResource::collection($relatedProducts));
-  }
+        return $this->successApiTrait(
+            ProductResource::collection($relatedProducts),
+            'Related products retrieved successfully'
+        );
+    }
 }

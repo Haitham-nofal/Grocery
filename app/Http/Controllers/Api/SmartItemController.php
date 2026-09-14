@@ -19,7 +19,7 @@ class SmartItemController extends Controller
     ) {}
 
     public function toggleSmartItemList(StoreSmartListItemRequest $request,SmartList $smartList): JsonResponse {
-        $this->ensureOwnership($request, $smartList);
+       //  $this->ensureOwnership($request, $smartList);
         $item = $smartList->items()
             ->where('product_id', $request->product_id)
             ->first();

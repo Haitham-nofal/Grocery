@@ -24,12 +24,12 @@ class CouponController extends Controller
   
        
       if ($coupons->isEmpty()) {
-        return $this->error("Failed to create coupons", 500);
+        return $this->error("Failed To Index Coupons", 500);
     }
 
     return $this->success(
         [
-             'Coupons created successfully',
+             'Coupons Indexed successfully',
              CouponResource::collection($coupons)
         ],
         200

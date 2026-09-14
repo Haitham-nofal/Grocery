@@ -12,90 +12,52 @@ use Illuminate\Support\Facades\Auth;
 class SettingController extends Controller
 {
     use ApiResponse;
+
     /**
-     * Get authenticated user's settings.
+     * Display the authenticated user's setting.
      */
     public function show(): JsonResponse
     {
-        $user = Auth::user();
+        $setting = Auth::user()->setting;
 
-        $setting = $user->setting;
- 
-                    if(!$setting){
-          return $this->error("failed to Show Setting",404);
-
+        if (!$setting) {
+            return $this->error("Setting not found", 404);
         }
-          return $this->success([" Smart List Show successfully",new SettingResource($setting)],200) ;
 
-   
+        return $this->success(new SettingResource($setting), "Settings retrieved successfully", 200);
     }
 
     /**
-     * Create settings for authenticated user.
-     */
-    public function store(SettingRequest $request): JsonResponse
-    {
-        $user = Auth::user();
-
-        if ($user->setting) {
-            return response()->json([
-                'message' => 'Settings already exist for this user.',
-            ], 409);
-        }
-
-        $setting = $user->setting()->create(
-            $request->validated()
-        );
-
-                        if(!$setting){
-          return $this->error("failed to Create Setting",404);
-
-        }
-          return $this->success([" Smart List Create successfully",new SettingResource($setting)],200) ;
-
-    }
-
-    /**
-     * Update authenticated user's settings.
+     * Update the authenticated user's setting.
      */
     public function update(SettingRequest $request): JsonResponse
     {
-        $user = Auth::user();
+        $setting = Auth::user()->setting;
 
-        $setting = $user->setting;
-
-   
-
-        $setting->update(
-            $request->validated()
-        );
-
-                        if(!$setting){
-          return $this->error("failed to Update Setting",404);
-
+        if (!$setting) {
+            return $this->error("Setting not found", 404);
         }
-          return $this->success([" Smart List Updated successfully",new SettingResource($setting)],200) ;
 
+        $setting->update($request->validated());
+
+        return $this->success(new SettingResource($setting), "Settings updated successfully", 200);
     }
 
     /**
-     * Delete authenticated user's settings.
+     * Delete the authenticated user's setting.
      */
     public function destroy(): JsonResponse
     {
         $user = Auth::user();
+ 
+        
+        $user->delete();
+        
 
-        $setting = $user->setting;
-
-    
-
-        $setting->delete();
-
-                          if(!$setting){
-          return $this->error("failed to Delete Setting",404);
-
-        }
-          return $this->success([" Smart List Deleted successfully",new SettingResource($setting)],200) ;
-
+      return $this->success(null, "Account deleted successfully", 200);
+      
+    //   soft delete   بتوعه الي كان مسجل بيهم قبل كده email or  phone هتمسح بس العميل مش هينفع يسجل بي ال 
+    //  ينفع يتمسح email and phone من عند ال  unqie لاكن لو شيلنا 
+    //  ->nullable()->constrained()->nullOnDelete(); او ممكن نغير العلاقات كلها الي 
     }
 }

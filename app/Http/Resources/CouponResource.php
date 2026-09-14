@@ -15,6 +15,7 @@ class CouponResource extends JsonResource
     public function toArray(Request $request): array
     {
         return  [
+            "id"=>$this->id,
             'code' => $this->code,
             'discount_type' => $this->discount_type,
             'discount_value' => $this->discount_value,

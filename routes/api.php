@@ -16,7 +16,7 @@ use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\CheckoutController;
 use App\Http\Controllers\Api\AccountDownloadController;
 use App\Http\Controllers\Api\OrderController;
-use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProductsController;
 use Illuminate\Http\Request;
 
 use App\Http\Controllers\Api\CouponController;
@@ -94,9 +94,16 @@ Route::get('/user', [UserController::class, 'show'])->middleware('auth:sanctum')
 Route::get('/user/dashboard', [UserDashboardController::class, 'show'])->middleware('auth:sanctum');
 
 
-Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
-Route::get('/products/{product}/bought-together', [ProductController::class, 'boughtTogether']);
+
 Route::get('/products', [ProductsController::class, 'index']);
+
+Route::get('subCategories/{category}', [CategoryController::class, 'getSubCategories']);
+Route::get('search', [CategoryController::class, 'search']);
+Route::get('productCategories/{category}', [CategoryController::class, 'getProducts']);
+
+Route::get('/products/{product}', [ProductsController::class, 'show'])->name('products.show');
+Route::get('/products/{product}/bought-together', [ProductsController::class, 'boughtTogether']);
+
 
 
 Route::get('subCategories/{category}', [CategoryController::class, 'getSubCategories']);

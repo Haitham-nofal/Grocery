@@ -26,11 +26,10 @@ class FavoriteController extends Controller
     }
 
     return $this->success(
-        [
+        
+        FavoriteResource::collection($favorites),
              'Coupons created successfully',
-             FavoriteResource::collection($favorites)
-        ],
-        200
+         
     );
     }
 }

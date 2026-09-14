@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 
 use App\Events\ProductAddedToFavorite;
 use App\Http\Controllers\Controller;
@@ -9,7 +9,7 @@ use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-class FavoriteController extends Controller
+class FavoriteToggleController extends Controller
 {
     use ApiResponse;
     public function toggle(Request $request): JsonResponse

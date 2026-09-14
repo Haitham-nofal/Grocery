@@ -5,12 +5,15 @@ use Illuminate\Support\ServiceProvider;
 use App\Contracts\Products\ProductRepositoryInterface;
 use App\Repositories\Products\ProductRepository;
 use App\Contracts\Categories\CategoryRepositoryInterface;
+use App\Events\UserRegistered;
+use App\Listeners\CreateDefaultSetting;
 use App\Repositories\Categories\CategoryRepository;
 use Illuminate\Support\Facades\RateLimiter;
 use App\Models\Product; //
 use App\Observers\ProductObserver;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
@@ -66,6 +69,11 @@ class AppServiceProvider extends ServiceProvider
         });
         
         Product::observe(ProductObserver::class);
+
+          Event::listen(
+        UserRegistered::class,
+        CreateDefaultSetting::class
+    );
 
     }
 

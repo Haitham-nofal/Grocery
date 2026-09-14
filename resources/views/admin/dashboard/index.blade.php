@@ -18,8 +18,8 @@
             </p>
           </div>
           <div class="col-3 col-sm-2 col-xl-2 ps-0 text-center">
-            <a href="{{ route('admin.deliveries.live') }}" class="btn btn-outline-light btn-rounded get-started-btn">
-              <i class="mdi mdi-radar me-1"></i> Live Radar
+            <a href="{{ route('admin.deliveries.overview') }}" class="btn btn-outline-light btn-rounded get-started-btn">
+              <i class="mdi mdi-truck-delivery me-1"></i> Deliveries
             </a>
           </div>
         </div>
@@ -247,7 +247,7 @@
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="card-title mb-0">Low Stock SKUs</h4>
-          <a href="{{ route('admin.inventory.low-stock') }}" class="btn btn-sm btn-outline-danger">Inventory</a>
+          <a href="{{ route('admin.catalog.inventory.low-stock') }}" class="btn btn-sm btn-outline-danger">Inventory</a>
         </div>
         <p class="text-muted small">Items below minimum reorder threshold</p>
         <div class="list-wrapper">

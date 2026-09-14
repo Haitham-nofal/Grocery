@@ -44,25 +44,25 @@
                     <i class="mdi mdi-moped text-success fs-5"></i>
                   </div>
                   <div>
-                    <span class="text-white font-weight-bold">{{ $partner->name }}</span>
+                    <span class="text-white font-weight-bold">{{ $partner->user->name }}</span>
                     <br><small class="text-muted">ID #{{ $partner->id }}</small>
                   </div>
                 </div>
               </td>
               <td>
-                <span class="text-light">{{ $partner->phone }}</span>
-                <br><small class="text-muted">{{ $partner->email }}</small>
+                <span class="text-light">{{ $partner->user->phone }}</span>
+                <br><small class="text-muted">{{ $partner->user->email }}</small>
               </td>
               <td>
                 <span class="text-light">{{ $partner->current_zone ?? 'Central Store' }}</span>
               </td>
               <td class="text-white font-weight-bold">{{ $partner->completed_trips ?? 0 }} trips</td>
               <td>
-                <span class="text-warning"><i class="mdi mdi-star"></i> {{ $partner->rating ?? 4.9 }}</span>
+                <span class="text-warning"><i class="mdi mdi-star"></i> {{ $partner->rating ?? 0 }}</span>
               </td>
               <td>
                 @php
-                  $status = $partner->status ?? 'available';
+                  $status = $partner->availability_status ?? 'available';
                   $badge = match($status) {
                     'available' => 'bg-success',
                     'busy' => 'bg-warning',

@@ -52,11 +52,11 @@
               @forelse($order->items ?? [] as $item)
                 <tr>
                   <td>
-                    <span class="text-white font-weight-bold">{{ $item->product_name ?? $item->product->name ?? 'Grocery Item' }}</span>
+                    <span class="text-white font-weight-bold">{{ $item->product->name ?? 'Grocery Item' }}</span>
                   </td>
                   <td class="text-center text-white">{{ $item->quantity }}</td>
-                  <td class="text-end">${{ number_format($item->unit_price ?? $item->price ?? 0, 2) }}</td>
-                  <td class="text-end text-success font-weight-bold">${{ number_format($item->total_price ?? (($item->unit_price ?? $item->price ?? 0) * $item->quantity), 2) }}</td>
+                  <td class="text-end">${{ number_format($item->unit_price ?? 0, 2) }}</td>
+                  <td class="text-end text-success font-weight-bold">${{ number_format(($item->unit_price ?? 0) * $item->quantity, 2) }}</td>
                 </tr>
               @empty
                 <tr>
@@ -68,15 +68,16 @@
         </div>
 
         <!-- Assigned Courier / Driver -->
-        @if(!empty($order->delivery))
+        @php $delivery = $order->deliveries->first(); @endphp
+        @if($delivery)
           <div class="card bg-gray-dark border border-secondary p-3 mt-4">
             <div class="d-flex justify-content-between align-items-center">
               <div>
                 <h5 class="text-white mb-1"><i class="mdi mdi-moped text-primary me-2"></i> Assigned Delivery Partner</h5>
-                <p class="text-light mb-0 font-weight-bold">{{ $order->delivery->driver_name ?? 'Courier Partner' }} &bull; {{ $order->delivery->driver_phone ?? '' }}</p>
-                <small class="text-muted">Status: {{ ucfirst($order->delivery->status ?? 'in_transit') }} | ETA: {{ $order->delivery->eta ?? '15 mins' }}</small>
+                <p class="text-light mb-0 font-weight-bold">{{ $delivery->user->name ?? 'Courier Partner' }} &bull; {{ $delivery->user->phone ?? 'No phone' }}</p>
+                <small class="text-muted">Status: {{ ucfirst($delivery->status ?? 'in_transit') }} | ETA: {{ $delivery->eta ? \Carbon\Carbon::parse($delivery->eta)->diffForHumans() : 'Pending' }}</small>
               </div>
-              <a href="{{ route('admin.deliveries.live') }}" class="btn btn-outline-info btn-sm">
+              <a href="#" class="btn btn-outline-info btn-sm">
                 <i class="mdi mdi-map-marker-radius"></i> Live Radar
               </a>
             </div>
@@ -94,7 +95,18 @@
         <h4 class="card-title text-white mb-3">Order Status & Lifecycle</h4>
         <div class="mb-3">
           <span class="text-muted small">Current State:</span>
-          <h4 class="text-warning font-weight-bold text-uppercase mt-1">{{ $order->status }}</h4>
+          @php
+            $statusColors = [
+              'pending' => 'text-warning',
+              'processing' => 'text-info',
+              'shipped' => 'text-primary',
+              'delivered' => 'text-success',
+              'cancelled' => 'text-danger',
+              'returned' => 'text-danger'
+            ];
+            $colorClass = $statusColors[$order->status] ?? 'text-white';
+          @endphp
+          <h4 class="{{ $colorClass }} font-weight-bold text-uppercase mt-1">{{ $order->status }}</h4>
         </div>
 
         <form action="{{ route('admin.orders.status.update', $order->id) }}" method="POST">
@@ -109,6 +121,7 @@
               <option value="shipped" {{ $order->status == 'shipped' ? 'selected' : '' }}>Shipped / Dispatched</option>
               <option value="delivered" {{ $order->status == 'delivered' ? 'selected' : '' }}>Delivered / Completed</option>
               <option value="cancelled" {{ $order->status == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
+              <option value="returned" {{ $order->status == 'returned' ? 'selected' : '' }}>Returned / Refunded</option>
             </select>
           </div>
 
@@ -134,8 +147,8 @@
 
         <h6 class="text-white mb-2"><i class="mdi mdi-map-marker text-danger me-1"></i> Delivery Address</h6>
         <p class="text-light small mb-4">
-          @if(!empty($order->address))
-            {{ $order->address->street ?? '' }}, {{ $order->address->city ?? '' }}
+          @if($order->address)
+            {{ $order->address->address }}, {{ $order->address->city }}
           @else
             Store Pickup Selected (Central Hub)
           @endif
@@ -154,10 +167,16 @@
           <span class="text-muted">Delivery Fee</span>
           <span class="text-white">${{ number_format($order->delivery_fee ?? 0, 2) }}</span>
         </div>
-        @if(!empty($order->coupon_discount))
+        @if($order->coupon)
           <div class="d-flex justify-content-between mb-2">
-            <span class="text-success">Coupon Discount</span>
-            <span class="text-success">-${{ number_format($order->coupon_discount, 2) }}</span>
+            <span class="text-success">Coupon Applied ({{ $order->coupon->code }})</span>
+            <span class="text-success">
+              @if($order->coupon->discount_type === 'percentage')
+                -{{ number_format($order->coupon->discount_value, 0) }}%
+              @else
+                -${{ number_format($order->coupon->discount_value, 2) }}
+              @endif
+            </span>
           </div>
         @endif
         <hr class="border-secondary my-2">
@@ -165,7 +184,8 @@
           <span class="text-white font-weight-bold fs-5">Total Paid</span>
           <span class="text-success font-weight-bold fs-5">${{ number_format($order->total ?? 0, 2) }}</span>
         </div>
-        <p class="text-muted small mb-0">Payment Method: {{ $order->payment_method ?? 'Card' }} ({{ ucfirst($order->payment_status ?? 'paid') }})</p>
+        @php $payment = $order->payments->first(); @endphp
+        <p class="text-muted small mb-0">Payment Method: {{ $payment->method ?? 'Cash' }} ({{ ucfirst($payment->status ?? 'pending') }})</p>
       </div>
     </div>
   </div>

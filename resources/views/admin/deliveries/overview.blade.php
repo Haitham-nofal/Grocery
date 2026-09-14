@@ -13,10 +13,7 @@
       </ol>
     </nav>
   </div>
-  <div class="d-flex gap-2">
-    <a href="{{ route('admin.deliveries.live') }}" class="btn btn-primary btn-icon-text">
-      <i class="mdi mdi-radar btn-icon-prepend"></i> Live Tracking Radar
-    </a>
+  <div>
     <a href="{{ route('admin.deliveries.assignments') }}" class="btn btn-outline-success">
       <i class="mdi mdi-account-arrow-right me-1"></i> Quick Dispatch
     </a>
@@ -62,11 +59,11 @@
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-center">
           <div>
-            <h3 class="text-success font-weight-bold mb-0">{{ $overview['priority_sla_compliance'] }}%</h3>
-            <p class="text-muted mb-0 mt-1">Priority 15-Min SLA</p>
+            <h3 class="text-success font-weight-bold mb-0">{{ $overview['available_drivers'] ?? 0 }}</h3>
+            <p class="text-muted mb-0 mt-1">Available Drivers</p>
           </div>
           <div class="icon icon-box-success">
-            <i class="mdi mdi-lightning-bolt icon-item"></i>
+            <i class="mdi mdi-account-check icon-item"></i>
           </div>
         </div>
       </div>
@@ -78,11 +75,11 @@
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-center">
           <div>
-            <h3 class="text-warning font-weight-bold mb-0">{{ $overview['avg_delivery_time_minutes'] }}m</h3>
-            <p class="text-muted mb-0 mt-1">Avg Fulfillment Time</p>
+            <h3 class="text-warning font-weight-bold mb-0">{{ $overview['avg_driver_rating'] ?? '0' }} <i class="mdi mdi-star text-warning" style="font-size: 1.1rem;"></i></h3>
+            <p class="text-muted mb-0 mt-1">Avg Partner Rating</p>
           </div>
           <div class="icon icon-box-warning">
-            <i class="mdi mdi-timer-sand icon-item"></i>
+            <i class="mdi mdi-star icon-item"></i>
           </div>
         </div>
       </div>
@@ -120,26 +117,29 @@
                 </a>
               </td>
               <td>
-                <span class="text-white font-weight-bold">{{ $item->customer_name }}</span>
-                <br><small class="text-muted">{{ $item->destination }}</small>
+                <span class="text-white font-weight-bold">{{ $item->customer_name ?? ($item->order?->user?->name ?? 'Customer') }}</span>
+                <br><small class="text-muted">{{ $item->destination ?? ($item->order?->address?->address ?? ($item->order?->address?->city ?? 'N/A')) }}</small>
               </td>
               <td>
-                <span class="text-light">{{ $item->driver_name }}</span>
+                <span class="text-light">{{ $item->driver_name ?? ($item->user?->name ?? 'Unassigned') }}</span>
               </td>
               <td>
-                @if($item->speed === 'priority')
-                  <span class="badge badge-priority"><i class="mdi mdi-lightning-bolt"></i> 15 Min Priority</span>
+                @php $speed = strtolower($item->speed ?? ($item->type ?? ($item->order?->delivery_speed ?? 'standard'))); @endphp
+                @if($speed === 'priority' || $speed === 'express')
+                  <span class="badge badge-priority"><i class="mdi mdi-lightning-bolt"></i> Priority</span>
                 @else
                   <span class="badge bg-secondary">Standard</span>
                 @endif
               </td>
-              <td class="text-warning font-weight-bold">{{ $item->eta }}</td>
+              <td class="text-warning font-weight-bold">
+                {{ is_string($item->eta) ? $item->eta : ($item->eta ? $item->eta->diffForHumans() : 'N/A') }}
+              </td>
               <td>
                 <span class="badge bg-primary">{{ ucfirst(str_replace('_', ' ', $item->status)) }}</span>
               </td>
               <td class="text-end">
-                <a href="{{ route('admin.deliveries.live') }}" class="btn btn-sm btn-outline-info">
-                  <i class="mdi mdi-crosshairs-gps"></i> Track
+                <a href="{{ route('admin.orders.show', $item->order_id) }}" class="btn btn-sm btn-outline-info">
+                  <i class="mdi mdi-eye"></i> View Order
                 </a>
               </td>
             </tr>

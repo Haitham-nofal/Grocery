@@ -2,6 +2,7 @@
 
 namespace App\Services\Auth;
 
+use App\Events\UserRegistered;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -30,6 +31,7 @@ class RegisterService
                 'role_id' => $role->id,
                 'mfa_enabled' => false,
             ]);
+            event(new UserRegistered($user));//to create default Setting for user
 
             $deviceName = ! empty($data['device_name']) ? $data['device_name'] : 'Mobile App';
 

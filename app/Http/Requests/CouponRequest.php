@@ -6,7 +6,6 @@ use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-
 class CouponRequest extends FormRequest
 {
     /**
@@ -22,7 +21,7 @@ class CouponRequest extends FormRequest
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
-   public function rules(): array
+    public function rules(): array
     {
         $couponId = $this->route('coupon')?->id;
 
@@ -31,6 +30,7 @@ class CouponRequest extends FormRequest
                 'required',
                 'string',
                 'max:50',
+                'regex:/^[A-Z0-9\-\_]+$/',
                 Rule::unique('coupons', 'code')->ignore($couponId),
             ],
 
@@ -57,5 +57,5 @@ class CouponRequest extends FormRequest
                 'after:now',
             ],
         ];
-        }
+    }
 }

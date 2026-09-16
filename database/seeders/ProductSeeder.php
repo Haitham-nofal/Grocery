@@ -21,7 +21,9 @@ class ProductSeeder extends Seeder
 
                 DB::table('products')->insert([
                     'category_id' => $categoryId,
+                    'type' => fake()->randomElement(['organic', 'fresh', 'frozen']),
                     'name' => ucfirst(fake()->words(fake()->numberBetween(2, 3), true)),
+                    'brand' => fake()->randomElement(['Organic Valley', 'Green Giant', 'Dole', 'Del Monte', 'Nestle', 'Kraft', 'Fresh Express', 'Horizon Organic']),
                     'descreption' => fake()->paragraph(3),
                     'how_to_use' => fake()->boolean(50) ? fake()->sentence(10) : null,
                     'image' => 'https://picsum.photos/seed/'.fake()->uuid().'/400/400',

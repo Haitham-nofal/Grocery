@@ -18,6 +18,10 @@ use App\Http\Controllers\Api\Auth\VerifyRegisterOtpController;
 use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\CheckoutController;
+use App\Http\Controllers\Api\AccountDownloadController;
+use App\Http\Controllers\Api\OrderController;
+ 
+
 use App\Http\Controllers\Api\CouponController;
 use App\Http\Controllers\Api\FavoriteController;
 use App\Http\Controllers\Api\FavoriteToggleController;
@@ -26,9 +30,18 @@ use App\Http\Controllers\Api\PointsController;
 use App\Http\Controllers\Api\SettingController;
 use App\Http\Controllers\Api\SmartItemController;
 use App\Http\Controllers\Api\SmartListController;
+
+use App\Models\Category;
+
+
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\Api\FavoriteController;
+use App\Http\Controllers\Api\FavoriteToggleController;
 use App\Http\Controllers\OrderHistoryController;
 use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\ProductsController;
+
+
 use App\Http\Controllers\SupportController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserDashboardController;
@@ -66,7 +79,7 @@ Route::prefix('auth')->name('auth.')->group(function (): void {
 });
 
 Route::middleware('auth:sanctum')->prefix('cart')->group(function () {
-    Route::get('/', [CartController::class, 'show']);
+    Route::get("/", [CartController::class, 'show']);
     Route::post('/items', [CartController::class, 'store']);
     Route::put('/items/{item}', [CartController::class, 'update']);
     Route::delete('/items/{item}', [CartController::class, 'destroy']);
@@ -82,8 +95,15 @@ Route::middleware('auth:sanctum')->prefix('orders')->group(function () {
     Route::get('/{order}', [OrderController::class, 'show']);
 });
 
+
+
+
+
 Route::get('/user', [UserController::class, 'show'])->middleware('auth:sanctum');
 Route::get('/user/dashboard', [UserDashboardController::class, 'show'])->middleware('auth:sanctum');
+
+Route::get('/products', [ProductsController::class, 'index']);
+
 
 Route::get('/products', [ProductsController::class, 'index']);
 
@@ -93,7 +113,6 @@ Route::get('productCategories/{category}', [CategoryController::class, 'getProdu
 
 Route::get('/products/{product}', [ProductsController::class, 'show'])->name('products.show');
 Route::get('/products/{product}/bought-together', [ProductsController::class, 'boughtTogether']);
-
 Route::get('subCategories/{category}', [CategoryController::class, 'getSubCategories']);
 Route::get('search', [CategoryController::class, 'search']);
 Route::get('productCategories/{category}', [CategoryController::class, 'getProducts']);
@@ -105,7 +124,7 @@ Route::get('/support', [SupportController::class, 'index']);
 
 Route::prefix('user')->middleware('auth:sanctum')->group(function (): void {
 
-    Route::apiSingleton('settings', SettingController::class)->only('show', 'update', 'destroy')->destroyable();
+    Route::apiSingleton('settings', SettingController::class)->only("show", "update", "destroy")->destroyable();
     Route::get('account/download', AccountDownloadController::class);
     Route::resource('/coupons', CouponController::class);
     Route::get('/points', [PointsController::class, 'calculate']);

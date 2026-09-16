@@ -15,21 +15,22 @@ class AccountDownloadController extends Controller
     {
         $user = Auth::user();
 
-        $user->load(['setting']);
+         
+        $user->load(['setting']); 
 
         // تجهيز البيانات المراد تصديرها في الملف
         $exportData = [
             'account_information' => [
-                'id' => $user->id,
-                'name' => $user->name,
-                'email' => $user->email,
+                'id'         => $user->id,
+                'name'       => $user->name,
+                'email'      => $user->email,
                 'created_at' => $user->created_at?->toIso8601String(),
             ],
             'settings' => $user->setting,
             'exported_at' => now()->toIso8601String(),
         ];
 
-        $fileName = "user-data-{$user->id}-".now()->format('Y-m-d').'.json';
+        $fileName = "user-data-{$user->id}-" . now()->format('Y-m-d') . ".json";
 
         // إرجاع الملف كـ Stream Download مباشر للمتصفح أو الـ Client
         return response()->streamDownload(function () use ($exportData) {

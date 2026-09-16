@@ -20,11 +20,11 @@ class SettingController extends Controller
     {
         $setting = Auth::user()->setting;
 
-        if (! $setting) {
-            return $this->error('Setting not found', 404);
+        if (!$setting) {
+            return $this->error("Setting not found", 404);
         }
 
-        return $this->success(new SettingResource($setting), 'Settings retrieved successfully', 200);
+        return $this->success(new SettingResource($setting), "Settings retrieved successfully", 200);
     }
 
     /**
@@ -34,13 +34,13 @@ class SettingController extends Controller
     {
         $setting = Auth::user()->setting;
 
-        if (! $setting) {
-            return $this->error('Setting not found', 404);
+        if (!$setting) {
+            return $this->error("Setting not found", 404);
         }
 
         $setting->update($request->validated());
 
-        return $this->success(new SettingResource($setting), 'Settings updated successfully', 200);
+        return $this->success(new SettingResource($setting), "Settings updated successfully", 200);
     }
 
     /**
@@ -49,13 +49,15 @@ class SettingController extends Controller
     public function destroy(): JsonResponse
     {
         $user = Auth::user();
-
+ 
+        
         $user->delete();
+        
 
-        return $this->success(null, 'Account deleted successfully', 200);
-
-        //   soft delete   بتوعه الي كان مسجل بيهم قبل كده email or  phone هتمسح بس العميل مش هينفع يسجل بي ال
-        //  ينفع يتمسح email and phone من عند ال  unqie لاكن لو شيلنا
-        //  ->nullable()->constrained()->nullOnDelete(); او ممكن نغير العلاقات كلها الي
+      return $this->success(null, "Account deleted successfully", 200);
+      
+    //   soft delete   بتوعه الي كان مسجل بيهم قبل كده email or  phone هتمسح بس العميل مش هينفع يسجل بي ال 
+    //  ينفع يتمسح email and phone من عند ال  unqie لاكن لو شيلنا 
+    //  ->nullable()->constrained()->nullOnDelete(); او ممكن نغير العلاقات كلها الي 
     }
 }

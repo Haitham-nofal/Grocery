@@ -28,11 +28,11 @@ class Category extends Model
     }
 
     protected function name(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => app()->getLocale() == 'ar' ? $this->name_ar : $this->name_en
-        );
-    }
+{
+    return Attribute::make(
+        get: fn () => app()->getLocale() == 'ar' ? $this->name_ar : $this->name_en
+    );
+}
 
     public function scopeParents($query)
     {
@@ -44,7 +44,7 @@ class Category extends Model
         return $query->whereNotNull('parent_id');
     }
 
-    protected static function booted()
+     protected static function booted()
     {
         static::deleting(function (Category $category) {
             $uncategorized = Category::firstOrCreate(

@@ -19,9 +19,8 @@ class SmartItemController extends Controller
         private readonly SmartListService $service
     ) {}
 
-    public function toggleSmartItemList(StoreSmartListItemRequest $request, SmartList $smartList): JsonResponse
-    {
-        //  $this->ensureOwnership($request, $smartList);
+    public function toggleSmartItemList(StoreSmartListItemRequest $request,SmartList $smartList): JsonResponse {
+       //  $this->ensureOwnership($request, $smartList);
         $item = $smartList->items()
             ->where('product_id', $request->product_id)
             ->first();
@@ -30,7 +29,7 @@ class SmartItemController extends Controller
         if ($item) {
             $item->delete();
 
-            return $this->success(new SmartListItemResource($item), 'Product removed from smart list successfully.');
+            return  $this->success(new SmartListItemResource($item),"Product removed from smart list successfully.");
         }
 
         $item = $smartList->items()->create([
@@ -38,14 +37,14 @@ class SmartItemController extends Controller
             'quantity' => $request->quantity ?? 1,
         ]);
 
-        if ($item->isEmpty()) {
-            return $this->error(
-                'No  products found.',
-                404
-            );
-        }
 
-        return $this->success(new SmartListItemResource($item), 'Product added to smart list successfully.');
+         if ($item->isEmpty()) {
+        return $this->error(
+            'No  products found.',
+            404
+        );
+    }
+        return  $this->success(new SmartListItemResource($item),"Product added to smart list successfully.");
 
     }
 

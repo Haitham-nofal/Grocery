@@ -12,24 +12,22 @@ use Illuminate\Http\Request;
 class CategoryController extends Controller
 {
     use ApiResponse;
-
-    public function index()
-    {
-        $categories = Category::paginate(10);
-        if ($categories->isEmpty()) {
-            return $this->error('failed to index categories', 404);
+    public function index(){
+        $categories=Category::paginate(10);
+        if($categories->isEmpty()){
+          return $this->error("failed to index categories",404);
 
         }
 
-        return $this->success(CategoryResource::collection($categories), 'all categories indexed successfully');
+          return $this->success(categoryResource::collection($categories),"all categories indexed successfully") ;
+
 
     }
-
     //
     public function getSubCategories(Category $category)
     {
 
-        $subCategories = $category->children()->paginate(7);
+        $subCategories=$category->children()->paginate(7);
         // return response()->json([
         //     'status' => true,
         //     'message' => 'Subcategories retrieved successfully',

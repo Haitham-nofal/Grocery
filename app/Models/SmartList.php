@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class SmartList extends Model
 {
-    use SoftDeletes;
+        use SoftDeletes;
 
     protected $fillable = [
         'user_id',

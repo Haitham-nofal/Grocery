@@ -156,10 +156,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
     });
 
     // 11. Settings
-    Route::prefix('settings')->name('settings.')->group(function () {
+      Route::prefix('settings')->name('settings.')->group(function () {
         Route::get('general', [SettingController::class, 'general'])->name('general');
         Route::get('notifications', [SettingController::class, 'notifications'])->name('notifications');
-
         Route::post('general', [SettingController::class, 'updateGeneral'])->name('general.update');
         Route::post('notifications', [SettingController::class, 'updateNotifications'])->name('notifications.update');
     });

@@ -21,17 +21,18 @@ class CouponController extends Controller
     public function index(): JsonResponse
     {
         $coupons = $this->couponService->getAllCoupons();
+  
+       
+      if ($coupons->isEmpty()) {
+        return $this->error("Failed To Index Coupons", 500);
+    }
 
-        if ($coupons->isEmpty()) {
-            return $this->error('Failed To Index Coupons', 500);
-        }
-
-        return $this->success(
-
+    return $this->success(
+        
             CouponResource::collection($coupons),
-            'Coupons Indexed successfully'
-
-        );
+             'Coupons Indexed successfully'
+      
+    );
     }
 
     public function store(CouponRequest $request): JsonResponse
@@ -44,11 +45,11 @@ class CouponController extends Controller
             return $this->error('Failed to create coupons', 500);
         }
 
-        return $this->success(
-            new CouponResource($coupon),
-            'Coupon created successfully.'
-
-        );
+   return $this->success(
+    new CouponResource($coupon),
+    'Coupon created successfully.'
+    
+);
     }
 
     public function show(Coupon $coupon): JsonResponse
@@ -60,10 +61,11 @@ class CouponController extends Controller
         }
 
         return $this->success(
-
+            
             new CouponResource($coupon),
-            'Coupon retrieved successfully.'
-
+                'Coupon retrieved successfully.'
+                
+            
         );
     }
 
@@ -80,10 +82,10 @@ class CouponController extends Controller
         }
 
         return $this->success(
-
+            
             new CouponResource($coupon),
-            'Coupon updated successfully.',
-
+                'Coupon updated successfully.',
+             
         );
     }
 

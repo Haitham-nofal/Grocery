@@ -11,10 +11,8 @@ class OrderSeeder extends Seeder
     public function run(): void
     {
         $statuses = ['pending', 'shipped', 'cancelled', 'returned', 'delivered'];
-        $statuses = ['pending', 'processing', 'shipped', 'delivered', 'cancelled', 'returned'];
         $fulfillmentTypes = ['Pick-Up', 'delivery'];
         $scheduleDelivery = ['deliver_now', 'deliver_later'];
-        $deliverySpeeds = ['standard', 'priority'];
         $deliverySpeeds = ['standard', 'priority'];
 
         $products = DB::table('products')->get(['id', 'price']);

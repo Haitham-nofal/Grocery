@@ -67,7 +67,7 @@ class SmartListService
                 ]
             );
 
-            if (! $item->wasRecentlyCreated) {
+            if (!$item->wasRecentlyCreated) {
                 $item->increment('quantity', $quantity);
                 $item->refresh();
             }

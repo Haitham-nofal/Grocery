@@ -3,9 +3,13 @@
 namespace App\Providers;
 
 use App\Contracts\Products\ProductRepositoryInterface;
+use App\Repositories\Products\ProductRepository;
+use App\Contracts\Categories\CategoryRepositoryInterface;
 use App\Events\UserRegistered;
 use App\Listeners\CreateDefaultSetting;
-use App\Models\Product;
+use App\Repositories\Categories\CategoryRepository;
+use Illuminate\Support\Facades\RateLimiter;
+use App\Models\Product; //
 use App\Observers\ProductObserver;
 use App\Repositories\Products\ProductRepository;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -90,10 +94,10 @@ class AppServiceProvider extends ServiceProvider
 
         Product::observe(ProductObserver::class);
 
-        Event::listen(
-            UserRegistered::class,
-            CreateDefaultSetting::class
-        );
+          Event::listen(
+        UserRegistered::class,
+        CreateDefaultSetting::class
+    );
 
     }
 

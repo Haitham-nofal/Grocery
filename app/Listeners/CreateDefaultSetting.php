@@ -4,20 +4,25 @@ namespace App\Listeners;
 
 use App\Events\UserRegistered;
 use App\Models\Setting;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\InteractsWithQueue;
 
 class CreateDefaultSetting
 {
     /**
      * Create the event listener.
      */
-    public function __construct() {}
+    public function __construct()
+    {
+        
+    }
 
     /**
      * Handle the event.
      */
     public function handle(UserRegistered $event): void
     {
-        Setting::create([
+     Setting::create([
             'user_id' => $event->user->id,
             'language' => 'en',
             'mode' => 'light',

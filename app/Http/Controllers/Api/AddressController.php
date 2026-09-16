@@ -29,8 +29,7 @@ class AddressController extends Controller
         if ($addresses->isEmpty()) {
             return $this->error('failed to index Addresses', 404);
         }
-
-        return $this->success(AddressResource::collection($addresses), 'all Addresses indexed successfully');
+        return $this->success( AddressResource::collection($addresses),"all Addresses indexed successfully");
     }
 
     /**
@@ -50,8 +49,8 @@ class AddressController extends Controller
             $request->validated()
         );
 
-        if (! $address) {
-            return $this->error('Failed to create address', 500);
+        if (!$address) {
+            return $this->error("Failed to create address", 500);
         }
 
         return $this->success(
@@ -69,15 +68,14 @@ class AddressController extends Controller
     {
         $this->authorizeAddress($request, $address);
 
-        if (! $address) {
-            return $this->error('Failed to create address', 404);
+        if (!$address) {
+            return $this->error("Failed to create address", 404);
         }
-
         return $this->success(
-
-            new AddressResource($address),
-            'Address show successfully',
-
+            
+             new AddressResource($address),
+                  'Address show successfully',
+            
         );
     }
 
@@ -103,11 +101,10 @@ class AddressController extends Controller
             $request->validated()
         );
 
-        if (! $address) {
-            return $this->error('Failed to update address', 404);
+        if (!$address) {
+            return $this->error("Failed to update address", 404);
         }
-
-        return $this->success(new AddressResource($address), 'Address Updated successfully');
+        return $this->success( new AddressResource($address),"Address Updated successfully");
     }
 
     /**

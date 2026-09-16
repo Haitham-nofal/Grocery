@@ -23,15 +23,14 @@ class ProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|text',
-            'price' => 'required|numeric|min:0',
-            'category_id' => 'required|exists:categories,id',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
-            "how_to_use" => 'nullable|text',
-            "discount_price" => 'nullable|numeric|min:0|max:100',
-            "quantity" => 'nullable|numeric|min:0',
+            'name' => ['required', 'string', 'max:255', 'regex:/^[\p{L}0-9\s\-\.\'&]+$/u'],
+            'description' => ['nullable', 'string'],
+            'price' => ['required', 'numeric', 'min:0'],
+            'category_id' => ['required', 'integer', 'exists:categories,id'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
+            'how_to_use' => ['nullable', 'string'],
+            'discount_price' => ['nullable', 'numeric', 'min:0'],
+            'quantity' => ['required', 'integer', 'min:0'],
         ];
     }
 }
-

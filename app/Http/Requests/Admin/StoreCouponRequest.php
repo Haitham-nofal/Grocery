@@ -18,8 +18,8 @@ class StoreCouponRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'code' => ['required', 'string', 'max:50'],
-            'discount_type' => ['required', 'in:percentage,fixed'],
+            'code' => ['required', 'string', 'max:50', 'regex:/^[A-Z0-9\-\_]+$/', 'unique:coupons,code'],
+            'discount_type' => ['required', 'string', 'in:percentage,fixed'],
             'discount_value' => ['required', 'numeric', 'min:0'],
             'expires_at' => ['required', 'date', 'after:today'],
         ];

@@ -23,7 +23,7 @@ class UpdateSmartListItemRequest extends FormRequest
     public function rules(): array
     {
         return [
-             'quantity' => [
+            'quantity' => [
                 'required',
                 'integer',
                 'min:1',

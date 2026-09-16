@@ -99,7 +99,6 @@
         <ul class="nav flex-column sub-menu">
           <li class="nav-item"> <a class="nav-link" href="{{ route('admin.deliveries.overview') }}">Delivery Overview</a></li>
           <li class="nav-item"> <a class="nav-link" href="{{ route('admin.deliveries.partners') }}">Delivery Partners</a></li>
-          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.deliveries.live-tracking') }}">Live Tracking</a></li>
           <li class="nav-item"> <a class="nav-link" href="{{ route('admin.deliveries.assignments') }}">Assignments</a></li>
           <li class="nav-item"> <a class="nav-link" href="{{ route('admin.deliveries.sla-performance') }}">SLA Performance</a></li>
           <li class="nav-item"> <a class="nav-link" href="{{ route('admin.deliveries.history') }}">Delivery History</a></li>
@@ -208,14 +207,7 @@
       <div class="collapse {{ request()->routeIs('admin.settings.*') ? 'show' : '' }}" id="settings-menu">
         <ul class="nav flex-column sub-menu">
           <li class="nav-item"> <a class="nav-link" href="{{ route('admin.settings.general') }}">General Settings</a></li>
-          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.settings.store') }}">Store Hubs</a></li>
-          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.settings.delivery') }}">Delivery & SLA Settings</a></li>
-          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.settings.tax') }}">Tax & VAT</a></li>
           <li class="nav-item"> <a class="nav-link" href="{{ route('admin.settings.notifications') }}">Notification Channels</a></li>
-          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.settings.security') }}">Security Policies</a></li>
-          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.settings.mfa') }}">MFA & OTP Settings</a></li>
-          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.settings.email') }}">Email (SMTP)</a></li>
-          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.settings.sms') }}">SMS Gateway</a></li>
         </ul>
       </div>
     </li>

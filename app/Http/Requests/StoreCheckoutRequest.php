@@ -14,7 +14,8 @@ class StoreCheckoutRequest extends FormRequest
     {
         return true;
     }
-//   ['user_id', 'address_id', 'coupon_id', 'subtotal', 'tax', 'delivery_fee', 'total', 'status', 'fulfillment_type', 'schedule_delivery', 'delivery_speed'];
+
+    //   ['user_id', 'address_id', 'coupon_id', 'subtotal', 'tax', 'delivery_fee', 'total', 'status', 'fulfillment_type', 'schedule_delivery', 'delivery_speed'];
     /**
      * Get the validation rules that apply to the request.
      *
@@ -23,11 +24,9 @@ class StoreCheckoutRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'fulfillment_type'=>['required','in:Pick-Up,delivery']
-            , 'schedule_delivery'=>['required','in:deliver_now, deliver_later']
-            , 'delivery_speed'=>['required','in:standerd,priority'],
-            'coupon_id'=>['nullable','exists:coupons,id'],
-            'address_id'=>['required','exists:addresses,id']
+            'fulfillment_type' => ['required', 'in:Pick-Up,delivery'], 'schedule_delivery' => ['required', 'in:deliver_now, deliver_later'], 'delivery_speed' => ['required', 'in:standerd,priority'],
+            'coupon_id' => ['nullable', 'exists:coupons,id'],
+            'address_id' => ['required', 'exists:addresses,id'],
         ];
     }
 }

@@ -7,9 +7,8 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-
 Artisan::command('make:module {name}', function (string $name) {
-  
+
     $this->call('make:model', [
         'name' => $name,
         '--migration' => true,

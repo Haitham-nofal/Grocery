@@ -12,24 +12,27 @@ use Illuminate\Http\Request;
 class OrderController extends Controller
 {
     use ApiResponse,AuthorizesRequests;
-    public function index(Request $request){
-            $orders = $request->user()
-    ->orders()
-    ->with([
-        'items:id,order_id,product_id,quantity',
-        'items.product:id,name,price',
-    ])
-    ->latest()
-    ->paginate(10);
-        
-        
 
-        return $this->success( OrderResource::collection($orders),'orders indexed successfully');
-        
+    public function index(Request $request)
+    {
+        $orders = $request->user()
+            ->orders()
+            ->with([
+                'items:id,order_id,product_id,quantity',
+                'items.product:id,name,price',
+            ])
+            ->latest()
+            ->paginate(10);
+
+        return $this->success(OrderResource::collection($orders), 'orders indexed successfully');
+
     }
-    public function show(Request $request, Order $order){
-          $this->authorize('view',$order);
-        return $this->success($order->load(   'items:id,order_id,product_id,quantity',
-        'items.product:id,name,price'),'order showed successfully');
+
+    public function show(Request $request, Order $order)
+    {
+        $this->authorize('view', $order);
+
+        return $this->success($order->load('items:id,order_id,product_id,quantity',
+            'items.product:id,name,price'), 'order showed successfully');
     }
 }

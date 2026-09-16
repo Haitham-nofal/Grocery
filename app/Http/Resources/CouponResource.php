@@ -14,11 +14,12 @@ class CouponResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return  [
+        return [
+            'id' => $this->id,
             'code' => $this->code,
             'discount_type' => $this->discount_type,
             'discount_value' => $this->discount_value,
-            'expires_at' => $this->expires_at
+            'expires_at' => $this->expires_at,
         ];
     }
 }

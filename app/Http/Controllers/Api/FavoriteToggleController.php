@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 
 use App\Events\ProductAddedToFavorite;
 use App\Http\Controllers\Controller;
@@ -9,9 +9,10 @@ use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-class FavoriteController extends Controller
+class FavoriteToggleController extends Controller
 {
     use ApiResponse;
+
     public function toggle(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -30,26 +31,23 @@ class FavoriteController extends Controller
 
             return $this->success(
                 'Product removed from Favorites successfully.',
-                
+
                 200
             );
         }
 
-        
-
         // مش موجود => Add
         $favorite = Favorite::create([
             'product_id' => $validated['product_id'],
-            'user_id'    => $user->id,
+            'user_id' => $user->id,
         ]);
 
-   
         event(new ProductAddedToFavorite($favorite));
 
         return $this->success(
-            'Product added to Favorites successfully.',
             $favorite,
-            201
+            'Product added to Favorites successfully.',
+
         );
     }
 }

@@ -21,37 +21,33 @@ class CouponController extends Controller
     public function index(): JsonResponse
     {
         $coupons = $this->couponService->getAllCoupons();
-  
-       
-      if ($coupons->isEmpty()) {
-        return $this->error("Failed to create coupons", 500);
-    }
 
-    return $this->success(
-        [
-             'Coupons created successfully',
-             CouponResource::collection($coupons)
-        ],
-        200
-    );
+        if ($coupons->isEmpty()) {
+            return $this->error('Failed To Index Coupons', 500);
+        }
+
+        return $this->success(
+
+            CouponResource::collection($coupons),
+            'Coupons Indexed successfully'
+
+        );
     }
 
     public function store(CouponRequest $request): JsonResponse
     {
-       
+
         $coupon = $this->couponService->createCoupon(
             $request->validated()
         );
-        if (!$coupon) {
-            return $this->error("Failed to create coupons", 500);
+        if (! $coupon) {
+            return $this->error('Failed to create coupons', 500);
         }
 
         return $this->success(
-            [
-                'Coupon created successfully.',
-                new CouponResource($coupon)
-            ],
-            201
+            new CouponResource($coupon),
+            'Coupon created successfully.'
+
         );
     }
 
@@ -59,16 +55,15 @@ class CouponController extends Controller
     {
         $coupon = $this->couponService->getCoupon($coupon);
 
-        if (!$coupon) {
-            return $this->error("Failed to retrieved coupons", 500);
+        if (! $coupon) {
+            return $this->error('Failed to retrieved coupons', 500);
         }
 
         return $this->success(
-            [
-                'Coupon retrieved successfully.',
-                new CouponResource($coupon),
-                200
-            ]
+
+            new CouponResource($coupon),
+            'Coupon retrieved successfully.'
+
         );
     }
 
@@ -80,15 +75,15 @@ class CouponController extends Controller
             $coupon,
             $request->validated()
         );
-        if (!$coupon) {
-            return $this->error("Failed to updated coupons", 500);
+        if (! $coupon) {
+            return $this->error('Failed to updated coupons', 500);
         }
+
         return $this->success(
-            [
-                'Coupon updated successfully.',
-                new CouponResource($coupon)
-            ],
-            200
+
+            new CouponResource($coupon),
+            'Coupon updated successfully.',
+
         );
     }
 

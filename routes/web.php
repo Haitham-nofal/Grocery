@@ -55,26 +55,23 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('create', [CategoryController::class, 'create'])->name('create');
         Route::post('/', [CategoryController::class, 'store'])->name('store');
         Route::get('subcategories', [CategoryController::class, 'subcategories'])->name('subcategories');
-        Route::get('{id}/edit', [CategoryController::class, 'edit'])->name('edit');
-        Route::put('{id}', [CategoryController::class, 'update'])->name('update');
-        Route::delete('{id}', [CategoryController::class, 'destroy'])->name('destroy');
+        Route::get('{category}/edit', [CategoryController::class, 'edit'])->name('edit');
+        Route::put('{category}', [CategoryController::class, 'update'])->name('update');
+        Route::delete('{category}', [CategoryController::class, 'destroy'])->name('destroy');
     });
 
     // 4. Orders
     Route::prefix('orders')->name('orders.')->group(function () {
         Route::get('/', [OrderController::class, 'index'])->name('index');
-        Route::get('{id}', [OrderController::class, 'show'])->name('show');
-        Route::patch('{id}/status', [OrderController::class, 'updateStatus'])->name('status.update');
+        Route::get('{order}', [OrderController::class, 'show'])->name('show');
+        Route::patch('{order}/status', [OrderController::class, 'updateStatus'])->name('status.update');
     });
 
     // 5. Deliveries & Fleet
     Route::prefix('deliveries')->name('deliveries.')->group(function () {
         Route::get('/', [DeliveryController::class, 'overview'])->name('overview');
-        Route::get('overview', [DeliveryController::class, 'overview']);
         Route::get('partners', [DeliveryController::class, 'partners'])->name('partners');
-        Route::get('partners/{id}', [DeliveryController::class, 'partnerDetails'])->name('partners.show');
-        Route::get('live', [DeliveryController::class, 'liveTracking'])->name('live');
-        Route::get('live-tracking', [DeliveryController::class, 'liveTracking'])->name('live-tracking');
+        Route::get('partners/{partner}', [DeliveryController::class, 'partnerDetails'])->name('partners.show');
         Route::get('assignments', [DeliveryController::class, 'assignments'])->name('assignments');
         Route::post('assign', [DeliveryController::class, 'assignDriver'])->name('assign');
         Route::get('sla-performance', [DeliveryController::class, 'slaPerformance'])->name('sla-performance');
@@ -161,17 +158,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
     // 11. Settings
     Route::prefix('settings')->name('settings.')->group(function () {
         Route::get('general', [SettingController::class, 'general'])->name('general');
-        Route::get('store', [SettingController::class, 'store'])->name('store');
-        Route::get('delivery', [SettingController::class, 'delivery'])->name('delivery');
-        Route::get('tax', [SettingController::class, 'tax'])->name('tax');
         Route::get('notifications', [SettingController::class, 'notifications'])->name('notifications');
-        Route::get('security', [SettingController::class, 'security'])->name('security');
-        Route::get('mfa', [SettingController::class, 'mfa'])->name('mfa');
-        Route::get('email', [SettingController::class, 'email'])->name('email');
-        Route::get('sms', [SettingController::class, 'sms'])->name('sms');
 
-        Route::post('store', [SettingController::class, 'updateStore'])->name('store.update');
-        Route::post('security', [SettingController::class, 'updateSecurity'])->name('security.update');
+        Route::post('general', [SettingController::class, 'updateGeneral'])->name('general.update');
         Route::post('notifications', [SettingController::class, 'updateNotifications'])->name('notifications.update');
     });
 });

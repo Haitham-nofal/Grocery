@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -14,13 +15,7 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasFactory, HasRoles, Notifiable;
-
-    /**
-     * The guard name for Spatie permissions and roles.
-     * Ensures roles & permissions work across both Web (Session) and Mobile App (Sanctum).
-     */
-    protected string $guard_name = 'web';
+    use HasApiTokens, HasFactory, HasRoles, Notifiable, SoftDeletes;
 
     /**
      * @var list<string>
@@ -31,7 +26,10 @@ class User extends Authenticatable
         'password',
         'phone',
         'mfa_enabled',
-        'setting_id'
+        'setting_id',
+        'deleted_at',
+        'email_verified_at',
+        'phone_verified_at',
     ];
 
     /**
@@ -51,6 +49,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'phone_verified_at' => 'datetime',
             'mfa_enabled' => 'boolean',
             'password' => 'hashed',
         ];
@@ -84,6 +83,29 @@ class User extends Authenticatable
     public function passwordResetChallenges(): HasMany
     {
         return $this->hasMany(PasswordResetChallenge::class);
+    }
+
+    public function registrationChallenges(): HasMany
+    {
+        return $this->hasMany(RegistrationChallenge::class);
+    }
+
+    public function loginChallenges(): HasMany
+    {
+        return $this->hasMany(LoginChallenge::class);
+    }
+
+    public function isVerified(): bool
+    {
+        if ($this->email !== null && $this->email_verified_at !== null) {
+            return true;
+        }
+
+        if ($this->phone !== null && $this->phone_verified_at !== null) {
+            return true;
+        }
+
+        return false;
     }
 
     public function socialAccounts(): HasMany
@@ -143,16 +165,11 @@ class User extends Authenticatable
 
     public function deliveries(): HasMany
     {
-        return $this->hasMany(Delivery::class);
+        return $this->hasMany(Favorite::class);
     }
 
     public function isAdmin(): bool
     {
-        return $this->hasRole('admin');
-    }
-
-    public function getRoleAttribute()
-    {
-        return $this->roles->first();
+        return $this->role?->name === 'admin';
     }
 }

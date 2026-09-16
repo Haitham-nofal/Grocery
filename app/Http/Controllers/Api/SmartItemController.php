@@ -4,33 +4,33 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SmartList\StoreSmartListItemRequest;
- use App\Http\Resources\SmartListItemResource;
+use App\Http\Resources\SmartListItemResource;
 use App\Models\SmartList;
- use App\Services\SmartList\SmartListService;
- use App\Traits\ApiResponse;
+use App\Services\SmartList\SmartListService;
+use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class SmartItemController extends Controller
 {
     use ApiResponse;
+
     public function __construct(
         private readonly SmartListService $service
     ) {}
 
-    public function toggleSmartItemList(StoreSmartListItemRequest $request,SmartList $smartList): JsonResponse {
-        $this->ensureOwnership($request, $smartList);
+    public function toggleSmartItemList(StoreSmartListItemRequest $request, SmartList $smartList): JsonResponse
+    {
+        //  $this->ensureOwnership($request, $smartList);
         $item = $smartList->items()
             ->where('product_id', $request->product_id)
             ->first();
-            // if($smartList->id !== $request->id){}
- 
-        
+        // if($smartList->id !== $request->id){}
 
         if ($item) {
             $item->delete();
 
-            return  $this->success(["Product removed from smart list successfully.",new SmartListItemResource($item)],200);
+            return $this->success(new SmartListItemResource($item), 'Product removed from smart list successfully.');
         }
 
         $item = $smartList->items()->create([
@@ -38,11 +38,15 @@ class SmartItemController extends Controller
             'quantity' => $request->quantity ?? 1,
         ]);
 
-
-        if (!$smartList) {
-            return $this->error("Failed To Add This Item To Smart List", 404);
+        if ($item->isEmpty()) {
+            return $this->error(
+                'No  products found.',
+                404
+            );
         }
-        return $this->success(["Product added to smart list successfully",new  SmartListItemResource($smartList)], 200);
+
+        return $this->success(new SmartListItemResource($item), 'Product added to smart list successfully.');
+
     }
 
     private function ensureOwnership(

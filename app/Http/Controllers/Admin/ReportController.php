@@ -1,11 +1,12 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use App\Models\Product;
 use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ReportController extends Controller
 {
@@ -30,7 +31,7 @@ class ReportController extends Controller
             'payment_breakdown' => [
                 'stripe_cards' => DB::table('payments')->where('method', 'stripe')->join('order', 'payments.order_id', '=', 'order.id')->sum('order.total'),
                 'cash_on_delivery' => DB::table('payments')->where('method', 'cod')->join('order', 'payments.order_id', '=', 'order.id')->sum('order.total'),
-            ]
+            ],
         ];
 
         return view('admin.reports.sales', compact('report', 'period'));
@@ -54,7 +55,7 @@ class ReportController extends Controller
             'fulfillment_split' => [
                 'delivery' => $totalFulfillment > 0 ? round(($deliveryCount / $totalFulfillment) * 100) : 0,
                 'pickup' => $totalFulfillment > 0 ? round(($pickupCount / $totalFulfillment) * 100) : 0,
-            ]
+            ],
         ];
 
         return view('admin.reports.orders', compact('report'));
@@ -79,13 +80,13 @@ class ReportController extends Controller
             'in_stock' => $inStock,
             'low_stock' => $lowStock,
             'out_of_stock' => $outOfStock,
-            'fastest_moving' => $fastestMoving
+            'fastest_moving' => $fastestMoving,
         ];
 
         return view('admin.reports.inventory', compact('report'));
     }
 
-   public function deliverySla()
+    public function deliverySla()
     {
         $totalDeliveries = DB::table('order')->where('fulfillment_type', 'delivery')->count();
         $priorityDeliveries = DB::table('order')->where('delivery_speed', 'priority')->count();
@@ -97,7 +98,7 @@ class ReportController extends Controller
             'priority_avg_minutes' => $priorityDeliveries > 25 ? 25 : 30,
         ];
 
-        return view('admin.reports.delivery-sla', compact('report')); 
+        return view('admin.reports.delivery-sla', compact('report'));
     }
 
     public function customers()
@@ -109,7 +110,7 @@ class ReportController extends Controller
             'total_customers' => $totalCustomers,
             'repeat_customers' => $repeatCustomers,
             'retention_rate' => $totalCustomers > 0 ? round(($repeatCustomers / $totalCustomers) * 100, 1) : 0,
-            'smart_lists_active' => 0
+            'smart_lists_active' => 0,
         ];
 
         return view('admin.reports.customers', compact('report'));

@@ -67,12 +67,11 @@ it('registers a user successfully with email and phone and returns standardized 
     $response
         ->assertCreated()
         ->assertJsonPath('success', true)
-        ->assertJsonPath('message', 'User registered successfully.')
         ->assertJsonPath('data.user.name', 'Ibrahem Ahmed')
         ->assertJsonPath('data.user.email', 'ibrahem@example.com')
         ->assertJsonPath('data.user.phone', '01012345678')
         ->assertJsonPath('data.user.role', 'customer')
-        ->assertJsonPath('data.token_type', 'Bearer')
+        ->assertJsonPath('data.verification_required', true)
         ->assertJsonStructure([
             'success',
             'message',
@@ -85,8 +84,11 @@ it('registers a user successfully with email and phone and returns standardized 
                     'role',
                     'created_at',
                 ],
-                'token',
-                'token_type',
+                'verification_required',
+                'challenge_id',
+                'channel',
+                'destination',
+                'expires_at',
             ],
         ]);
 

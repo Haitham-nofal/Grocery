@@ -16,11 +16,11 @@ class LoginService
     ) {}
 
     /**
-     * @param  array{email: string, password: string, device_name: string}  $credentials
+     * @param  array{email?: string, phone?: string, password: string, device_name: string}  $credentials
      */
     public function handle(array $credentials, string $ipAddress): MfaChallenge|NewAccessToken
     {
-        $login = $credentials['email'];
+        $login = $credentials['email'] ?? $credentials['phone'];
 
         $user = User::query()
             ->where(function ($query) use ($login): void {
@@ -31,6 +31,12 @@ class LoginService
         if ($user === null || ! Hash::check($credentials['password'], $user->password)) {
             throw ValidationException::withMessages([
                 'email' => ['The provided credentials are incorrect.'],
+            ]);
+        }
+
+        if (! $user->isVerified()) {
+            throw ValidationException::withMessages([
+                'email' => ['Your account is not verified. Please verify your account before logging in.'],
             ]);
         }
 

@@ -18,8 +18,8 @@
             </p>
           </div>
           <div class="col-3 col-sm-2 col-xl-2 ps-0 text-center">
-            <a href="{{ route('admin.deliveries.live') }}" class="btn btn-outline-light btn-rounded get-started-btn">
-              <i class="mdi mdi-radar me-1"></i> Live Radar
+            <a href="{{ route('admin.deliveries.overview') }}" class="btn btn-outline-light btn-rounded get-started-btn">
+              <i class="mdi mdi-truck-delivery me-1"></i> Deliveries
             </a>
           </div>
         </div>

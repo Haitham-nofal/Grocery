@@ -1,6 +1,5 @@
 <?php
 
-
 return [
     'tax_rate' => env('TAX_RATE', 10),
 
@@ -10,15 +9,3 @@ return [
 
     'priority_delivery_fee' => env('PRIORITY_DELIVERY_FEE', 20),
 ];
-
-
-
-
-
-
-
-
-
-
-
-?>

@@ -1,11 +1,11 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Courier Profile - ' . $partner->name)
+@section('title', 'Courier Profile - ' . ($partner->user?->name ?? 'Courier'))
 
 @section('content')
 <div class="page-header d-flex justify-content-between align-items-center mb-4">
   <div>
-    <h3 class="page-title text-white font-weight-bold">{{ $partner->name }}</h3>
+    <h3 class="page-title text-white font-weight-bold">{{ $partner->user?->name ?? 'Courier' }}</h3>
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb mb-0 ps-0">
         <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}" class="text-muted">Dashboard</a></li>
@@ -26,27 +26,35 @@
         <div class="rounded-circle bg-dark d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; border: 2px solid #00d25b;">
           <i class="mdi mdi-moped text-success display-4"></i>
         </div>
-        <h4 class="text-white font-weight-bold mb-1">{{ $partner->name }}</h4>
-        <p class="text-muted mb-3">{{ $partner->vehicle_type ?? 'Motorcycle' }}</p>
+        <h4 class="text-white font-weight-bold mb-1">{{ $partner->user?->name ?? 'Courier' }}</h4>
+        <p class="text-muted mb-3">{{ ucfirst($partner->vehicle_type ?? 'Motorcycle') }} @if($partner->vehicle_plate_number) ({{ $partner->vehicle_plate_number }}) @endif</p>
 
         <div class="d-flex justify-content-around py-3 border-top border-bottom border-dark">
           <div>
             <h5 class="text-muted mb-0">Rating</h5>
-            <h4 class="text-warning font-weight-bold mt-1"><i class="mdi mdi-star"></i> {{ $partner->rating }}</h4>
+            <h4 class="text-warning font-weight-bold mt-1"><i class="mdi mdi-star"></i> {{ $partner->rating ?? '5.0' }}</h4>
           </div>
           <div>
-            <h5 class="text-muted mb-0">On-Time</h5>
-            <h4 class="text-success font-weight-bold mt-1">{{ $partner->on_time_rate }}</h4>
+            <h5 class="text-muted mb-0">Status</h5>
+            @php
+              $status = $partner->availability_status ?? 'available';
+              $statusColor = match($status) {
+                'available' => 'text-success',
+                'busy' => 'text-warning',
+                default => 'text-secondary'
+              };
+            @endphp
+            <h4 class="{{ $statusColor }} font-weight-bold mt-1">{{ ucfirst($status) }}</h4>
           </div>
           <div>
             <h5 class="text-muted mb-0">Trips</h5>
-            <h4 class="text-info font-weight-bold mt-1">{{ $partner->completed_trips }}</h4>
+            <h4 class="text-info font-weight-bold mt-1">{{ $partner->completed_trips ?? 0 }}</h4>
           </div>
         </div>
 
         <div class="text-start mt-3">
-          <p class="text-light mb-1"><i class="mdi mdi-phone text-muted me-2"></i> {{ $partner->phone }}</p>
-          <p class="text-light mb-0"><i class="mdi mdi-email text-muted me-2"></i> {{ $partner->email }}</p>
+          <p class="text-light mb-1"><i class="mdi mdi-phone text-muted me-2"></i> {{ $partner->user?->phone ?? 'N/A' }}</p>
+          <p class="text-light mb-0"><i class="mdi mdi-email text-muted me-2"></i> {{ $partner->user?->email ?? 'N/A' }}</p>
         </div>
       </div>
     </div>
@@ -57,12 +65,19 @@
       <div class="card-body">
         <h4 class="card-title text-white mb-3">Live Assignment & History</h4>
         
-        @if(!empty($partner->current_order))
+        @php
+          $allDeliveries = $partner->user?->deliveries ?? collect();
+          $currentDelivery = $allDeliveries->whereIn('status', ['assigned', 'on_the_way'])->first();
+          $recentDeliveries = $allDeliveries->where('status', 'delivered')->take(5);
+        @endphp
+
+        @if(!empty($currentDelivery))
           <div class="alert alert-info border-secondary mb-4">
-            <h5 class="alert-heading text-white mb-1"><i class="mdi mdi-navigation text-primary me-2"></i> Currently Delivering Order #{{ $partner->current_order->order_id }}</h5>
-            <p class="mb-1 text-light">Destination: {{ $partner->current_order->address }} ({{ $partner->current_order->customer }})</p>
-            <span class="badge badge-priority me-2">{{ strtoupper($partner->current_order->speed) }}</span>
-            <span class="text-white">ETA: <strong>{{ $partner->current_order->eta }}</strong></span>
+            <h5 class="alert-heading text-white mb-1"><i class="mdi mdi-navigation text-primary me-2"></i> Currently Delivering Order #{{ $currentDelivery->order_id }}</h5>
+            <p class="mb-1 text-light">Destination: {{ $currentDelivery->order?->address?->address ?? ($currentDelivery->order?->address?->city ?? 'N/A') }} ({{ $currentDelivery->order?->user?->name ?? 'Customer' }})</p>
+            @php $speed = strtolower($currentDelivery->type ?? ($currentDelivery->order?->delivery_speed ?? 'standard')); @endphp
+            <span class="badge badge-priority me-2">{{ strtoupper($speed) }}</span>
+            <span class="text-white">ETA: <strong>{{ is_string($currentDelivery->eta) ? $currentDelivery->eta : ($currentDelivery->eta ? $currentDelivery->eta->diffForHumans() : 'N/A') }}</strong></span>
           </div>
         @else
           <div class="alert alert-dark border-secondary mb-4">
@@ -77,17 +92,17 @@
               <tr>
                 <th>Order #</th>
                 <th>Delivered Time</th>
-                <th>Duration</th>
+                <th>Duration / Type</th>
                 <th>Status</th>
               </tr>
             </thead>
             <tbody>
-              @forelse($partner->recent_deliveries ?? [] as $run)
+              @forelse($recentDeliveries as $run)
                 <tr>
                   <td><a href="{{ route('admin.orders.show', $run->order_id) }}" class="text-info">#{{ $run->order_id }}</a></td>
-                  <td class="text-muted">{{ $run->delivered_at }}</td>
-                  <td class="text-success">{{ $run->duration }}</td>
-                  <td><span class="badge bg-success">{{ $run->status }}</span></td>
+                  <td class="text-muted">{{ $run->updated_at ? $run->updated_at->format('M d, h:i A') : 'Delivered' }}</td>
+                  <td class="text-success">{{ ucfirst($run->type ?? 'Standard') }}</td>
+                  <td><span class="badge bg-success">{{ ucfirst($run->status) }}</span></td>
                 </tr>
               @empty
                 <tr>

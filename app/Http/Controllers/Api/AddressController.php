@@ -9,15 +9,13 @@ use App\Http\Resources\Address\AddressResource;
 use App\Models\Address;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
-
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-
-use function PHPUnit\Framework\isEmpty;
 
 class AddressController extends Controller
 {
     use ApiResponse;
+
     /**
      * Display a listing of the user's addresses.
      */
@@ -29,40 +27,40 @@ class AddressController extends Controller
             ->get();
 
         if ($addresses->isEmpty()) {
-            return $this->error("failed to index Addresses", 404);
+            return $this->error('failed to index Addresses', 404);
         }
-        return $this->success(["all Addresses indexed successfully", AddressResource::collection($addresses)], 200);
+
+        return $this->success(AddressResource::collection($addresses), 'all Addresses indexed successfully');
     }
 
     /**
      * Store a newly created address.
      */
-public function store(StoreAddressRequest $request): JsonResponse
-{
-    $user = $request->user();
+    public function store(StoreAddressRequest $request): JsonResponse
+    {
+        $user = $request->user();
 
-    if ($request->boolean('is_default')) {
-        $user->addresses()->update([
-            'is_default' => false,
-        ]);
+        if ($request->boolean('is_default')) {
+            $user->addresses()->update([
+                'is_default' => false,
+            ]);
+        }
+
+        $address = $user->addresses()->create(
+            $request->validated()
+        );
+
+        if (! $address) {
+            return $this->error('Failed to create address', 500);
+        }
+
+        return $this->success(
+
+            new AddressResource($address),
+            'Address created successfully',
+
+        );
     }
-
-    $address = $user->addresses()->create(
-        $request->validated()
-    );
-
-    if (!$address) {
-        return $this->error("Failed to create address", 500);
-    }
-
-    return $this->success(
-        [
-            'message' => 'Address created successfully',
-            'address' => new AddressResource($address),
-        ],
-        201
-    );
-}
 
     /**
      * Display the specified address.
@@ -71,16 +69,16 @@ public function store(StoreAddressRequest $request): JsonResponse
     {
         $this->authorizeAddress($request, $address);
 
-          if (!$address) {
-        return $this->error("Failed to create address", 404);
-    }
-         return $this->success(
-        [
-            'message' => 'Address show successfully',
-            'address' => new AddressResource($address),
-        ],
-        201
-    );
+        if (! $address) {
+            return $this->error('Failed to create address', 404);
+        }
+
+        return $this->success(
+
+            new AddressResource($address),
+            'Address show successfully',
+
+        );
     }
 
     /**
@@ -105,10 +103,11 @@ public function store(StoreAddressRequest $request): JsonResponse
             $request->validated()
         );
 
-          if (!$address) {
-        return $this->error("Failed to update address", 404);
-    }
-        return $this->success(["Address Updated successfully", new AddressResource($address)], 200);
+        if (! $address) {
+            return $this->error('Failed to update address', 404);
+        }
+
+        return $this->success(new AddressResource($address), 'Address Updated successfully');
     }
 
     /**
@@ -120,10 +119,11 @@ public function store(StoreAddressRequest $request): JsonResponse
 
         $address->delete();
 
-        if (!$address) {
-            return $this->error("failed to Delete Address", 404);
+        if (! $address) {
+            return $this->error('failed to Delete Address', 404);
         }
-        return $this->success("Address Deleted successfully", 200);
+
+        return $this->success('Address Deleted successfully', 200);
     }
 
     /**

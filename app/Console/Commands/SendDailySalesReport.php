@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Mail\DailySalesReportMail;
 use App\Services\Report\DailySalesReportService;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Mail;
 
@@ -24,12 +25,12 @@ class SendDailySalesReport extends Command
         $date = $this->option('date');
 
         $report = $this->salesReportService->getReport(
-            $date ? \Carbon\Carbon::parse($date) : now()
+            $date ? Carbon::parse($date) : now()
         );
 
         $adminEmail = config('mail.admin_email');
 
-        if (!$adminEmail) {
+        if (! $adminEmail) {
             $this->error('Admin email is not configured.');
 
             return self::FAILURE;

@@ -27,13 +27,10 @@ class CategoryController extends Controller
     public function getSubCategories(Category $category)
     {
 
-        $subCategories=$category->children()->paginate(7);
-        // return response()->json([
-        //     'status' => true,
-        //     'message' => 'Subcategories retrieved successfully',
-        //     "data"=>CategoryResource::collection($subCategories)->response()->getData(true)
-        // ],200);
-        $data=CategoryResource::collection($subCategories)->response()->getData(true);
+    $subCategories = $category->children()->get();
+
+        $data = CategoryResource::collection($subCategories);
+
         return $this->success($data, 'Subcategories retrieved successfully');
     }
     public function search(Request $request)

@@ -15,8 +15,9 @@ use App\Http\Controllers\Api\CartController;
 
 use App\Http\Controllers\Api\CheckoutController;
 use App\Http\Controllers\Api\AccountDownloadController;
+use App\Http\Controllers\Api\CategoryController as ApiCategoryController;
 use App\Http\Controllers\Api\OrderController;
- 
+
 
 use App\Http\Controllers\Api\CouponController;
 use App\Http\Controllers\Api\PointsController;
@@ -97,19 +98,19 @@ Route::get('/user/dashboard', [UserDashboardController::class, 'show'])->middlew
 
 Route::get('/products', [ProductsController::class, 'index']);
 
-Route::get('subCategories/{category}', [CategoryController::class, 'getSubCategories']);
-Route::get('search', [CategoryController::class, 'search']);
-Route::get('productCategories/{category}', [CategoryController::class, 'getProducts']);
+// Route::get('subCategories/{category}', [CategoryController::class, 'getSubCategories']);
+// Route::get('search', [CategoryController::class, 'search']);
+// Route::get('productCategories/{category}', [CategoryController::class, 'getProducts']);
+Route::get('subCategories/{category}', [ApiCategoryController::class, 'getSubCategories']);
+Route::get('search', [ApiCategoryController::class, 'search']);
+Route::get('productCategories/{category}', [ApiCategoryController::class, 'getProducts']);
+Route::get('/categories', [ApiCategoryController::class, 'index']);
 
 Route::get('/products/{product}', [ProductsController::class, 'show'])->name('products.show');
 Route::get('/products/{product}/bought-together', [ProductsController::class, 'boughtTogether']);
 
 
 
-Route::get('subCategories/{category}', [CategoryController::class, 'getSubCategories']);
-Route::get('search', [CategoryController::class, 'search']);
-Route::get('productCategories/{category}', [CategoryController::class, 'getProducts']);
-Route::get('/categories', [CategoryController::class, 'index']);
 
 Route::get('/user/orders', [OrderHistoryController::class, 'show'])->middleware('auth:sanctum');
 Route::get('/user/payment-methods', [PaymentMethodController::class, 'show'])->middleware('auth:sanctum');

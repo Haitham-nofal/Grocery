@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -28,7 +29,7 @@ class User extends Authenticatable
         'password',
         'phone',
         'mfa_enabled',
-        'setting_id',
+       
         'deleted_at',
         'email_verified_at',
         'phone_verified_at',
@@ -159,6 +160,10 @@ public function notificationPreferences(): HasOne
     {
         return $this->hasMany(Favorite::class);
     }
+ public function setting(): HasOne
+{
+    return $this->hasOne(Setting::class);
+}
 
     public function isAdmin(): bool
     {

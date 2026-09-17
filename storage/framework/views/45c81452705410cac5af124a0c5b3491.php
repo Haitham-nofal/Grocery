@@ -1,1 +1,0 @@
-<?php /**PATH C:\xampp\htdocs\huma-\Grocery-round-13\resources\views\welcome.blade.php ENDPATH**/ ?>

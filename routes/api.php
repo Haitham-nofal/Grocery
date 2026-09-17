@@ -24,13 +24,19 @@ use App\Http\Controllers\Api\CategoryController as ApiCategoryController;
 
 
 use App\Http\Controllers\Api\CouponController;
-use App\Http\Controllers\Api\FavoriteController;
-use App\Http\Controllers\Api\FavoriteToggleController;
-use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\DashboardApiController;
 use App\Http\Controllers\Api\PointsController;
 use App\Http\Controllers\Api\SettingController;
 use App\Http\Controllers\Api\SmartItemController;
 use App\Http\Controllers\Api\SmartListController;
+
+use App\Models\Category;
+
+
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\Api\FavoriteController;
+use App\Http\Controllers\Api\FavoriteToggleController;
+use App\Http\Controllers\Api\PersonalApiController;
 use App\Http\Controllers\OrderHistoryController;
 use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\ProductsController;
@@ -131,9 +137,22 @@ Route::prefix('user')->middleware('auth:sanctum')->group(function (): void {
     Route::post('smart-lists/{smartList}/items', [SmartItemController::class, 'toggleSmartItemList']);
     Route::post('favorite/toggle', [FavoriteToggleController::class, 'toggle']);
     Route::get('favorite', [FavoriteController::class, 'index']);
+    Route::get('profile-info', [DashboardApiController::class, 'index']);
+    Route::get('personal-info', [PersonalApiController::class,'index']);
+    
+     Route::patch('/profile',[PersonalApiController::class, 'updateProfile']); 
+     Route::patch('/personal/settings',[SecurityApiController::class, 'updateSetting']);
+     Route::delete('/personal/settings/delete',[SecurityApiController::class,'destroy']);
+
+
+
 });
 
-Route::get('/whatsapp/webhook', [WhatsAppWebhookController::class, 'verify']);
-Route::post('/whatsapp/webhook', [WhatsAppWebhookController::class, 'handle']);
 
-Route::middleware('auth:sanctum')->group(function (): void {});
+
+
+
+
+
+
+ 

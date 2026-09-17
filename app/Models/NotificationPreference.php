@@ -6,9 +6,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['user_id', 'order_confirmation', 'order_shipped', 'delivery_updates', 'push_notifications', 'account_security_alerts', 'payment_billing_notifications', 'cart_reminders', 'out_of_stock_alerts', 'sms_notifications', 'email_notifications'])]
 class NotificationPreference extends Model
 {
+  protected $fillable=  ['user_id', 'order_confirmation', 'order_shipped', 'delivery_updates', 'push_notifications', 'account_security_alerts', 'payment_billing_notifications', 'cart_reminders', 'out_of_stock_alerts', 'sms_notifications', 'email_notifications'];
     protected $table = 'notification_preference';
 
     protected function casts(): array

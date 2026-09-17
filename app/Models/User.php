@@ -150,22 +150,12 @@ class User extends Authenticatable
         return $this->hasMany(Notification::class);
     }
 
-    public function notificationPreferences(): HasMany
-    {
-        return $this->hasMany(NotificationPreference::class);
-    }
-
-    public function deliveryProfile(): HasOne
-    {
-        return $this->hasOne(DeliveryPartnerProfile::class);
-    }
-
-    public function supportProfile(): HasOne
-    {
-        return $this->hasOne(SupportAgentProfile::class);
-    }
-
-    public function deliveries(): HasMany
+ 
+public function notificationPreferences(): HasOne
+{
+    return $this->hasOne(NotificationPreference::class);
+}
+     public function favorites(): HasMany
     {
         return $this->hasMany(Favorite::class);
     }
@@ -174,4 +164,5 @@ class User extends Authenticatable
     {
         return $this->role?->name === 'admin';
     }
+ 
 }

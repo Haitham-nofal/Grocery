@@ -51,4 +51,26 @@ class UpdateAddressRequest extends FormRequest
             ],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'label.string' => 'The label must be a string.',
+            'label.max' => 'The label may not be greater than 255 characters.',
+
+            'address.string' => 'The address must be a string.',
+            'address.max' => 'The address may not be greater than 255 characters.',
+
+            'city.string' => 'The city must be a string.',
+            'city.max' => 'The city may not be greater than 255 characters.',
+
+            'provenance.string' => 'The provenance must be a string.',
+            'provenance.max' => 'The provenance may not be greater than 255 characters.',
+
+            'postal_code.string' => 'The postal code must be a string.',
+            'postal_code.max' => 'The postal code may not be greater than 20 characters.',
+
+            'is_default.boolean' => 'The is default field must be true or false.',
+        ];
+    }
 }

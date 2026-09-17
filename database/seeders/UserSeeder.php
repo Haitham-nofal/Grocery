@@ -19,8 +19,18 @@ class UserSeeder extends Seeder
             'password' => Hash::make('password'),
             'mfa_enabled' => false,
         ]);
-        $admin->assignRole('admin');
-        // 2. إنشاء 25 عميل وتعيين دور customer لهم
+        DB::table('users')->insert([
+            'name' => 'Admin User',
+            'email' => 'xooahmedoox21@gmail.com',
+            'phone' => '0100000000',
+            'password' => Hash::make('password'),
+            'role_id' => $adminRoleId,
+            'mfa_enabled' => false,
+            'created_at' => Carbon::now(),
+            'updated_at' => Carbon::now(),
+        ]);
+
+        // 25 customers
         for ($i = 1; $i <= 25; $i++) {
             $customer = User::create([
                 'name' => fake()->name(),

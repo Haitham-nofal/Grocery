@@ -26,6 +26,8 @@ class AddressSeeder extends Seeder
                     'provenance' => fake()->randomElement($cities),
                     'postal_code' => fake()->postcode(),
                     'is_default' => $i === 0,
+                    'time_slots_id' => 1,
+
                 ]);
             }
         }

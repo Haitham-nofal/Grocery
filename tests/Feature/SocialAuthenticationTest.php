@@ -98,8 +98,8 @@ it('links google account to existing user with matching email', function () {
     $user = User::factory()->create([
         'email' => 'existing@gmail.com',
         'name' => 'Existing User',
-        'role_id' => $role->id,
     ]);
+    $user->assignRole('customer');
 
     Http::fake([
         'https://oauth2.googleapis.com/tokeninfo*' => Http::response([
@@ -132,8 +132,8 @@ it('logs in existing user with previously linked social account', function () {
     $user = User::factory()->create([
         'email' => 'linked@gmail.com',
         'name' => 'Linked User',
-        'role_id' => $role->id,
     ]);
+    $user->assignRole('customer');
 
     $user->socialAccounts()->create([
         'provider' => 'google',

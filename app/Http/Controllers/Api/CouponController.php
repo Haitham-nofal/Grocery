@@ -37,12 +37,12 @@ class CouponController extends Controller
 
     public function store(CouponRequest $request): JsonResponse
     {
-       
+
         $coupon = $this->couponService->createCoupon(
             $request->validated()
         );
-        if (!$coupon) {
-            return $this->error("Failed to create coupons", 500);
+        if (! $coupon) {
+            return $this->error('Failed to create coupons', 500);
         }
 
    return $this->success(
@@ -56,8 +56,8 @@ class CouponController extends Controller
     {
         $coupon = $this->couponService->getCoupon($coupon);
 
-        if (!$coupon) {
-            return $this->error("Failed to retrieved coupons", 500);
+        if (! $coupon) {
+            return $this->error('Failed to retrieved coupons', 500);
         }
 
         return $this->success(
@@ -77,9 +77,10 @@ class CouponController extends Controller
             $coupon,
             $request->validated()
         );
-        if (!$coupon) {
-            return $this->error("Failed to updated coupons", 500);
+        if (! $coupon) {
+            return $this->error('Failed to updated coupons', 500);
         }
+
         return $this->success(
             
             new CouponResource($coupon),

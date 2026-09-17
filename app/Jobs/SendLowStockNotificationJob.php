@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Jobs;
 
 use App\Mail\LowStockAlertMail;
@@ -14,18 +15,15 @@ class SendLowStockNotificationJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-
     public $tries = 3;
 
-    public function __construct(public Product $product)
-    {
-    }
+    public function __construct(public Product $product) {}
 
     public function handle(): void
     {
 
-    $adminEmail = config('mail.admin_address', 'haithamnofal049@gmail.com');
+        $adminEmail = config('mail.admin_address', 'haithamnofal049@gmail.com');
 
-    Mail::to($adminEmail)->send(new LowStockAlertMail($this->product));
+        Mail::to($adminEmail)->send(new LowStockAlertMail($this->product));
     }
 }

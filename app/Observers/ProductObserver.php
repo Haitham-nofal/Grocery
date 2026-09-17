@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Observers;
+
 use App\Jobs\SendLowStockNotificationJob;
 use App\Models\Product;
 
@@ -20,9 +21,9 @@ class ProductObserver
     public function updated(Product $product): void
     {
         // \Log::info('Product Updated: ' . $product->name . ' - New Qty: ' . $product->quantity);
-       if ($product->wasChanged('quantity') && $product->quantity <= 10) {
-        SendLowStockNotificationJob::dispatch($product);
-    }
+        if ($product->wasChanged('quantity') && $product->quantity <= 10) {
+            SendLowStockNotificationJob::dispatch($product);
+        }
     }
 
     /**

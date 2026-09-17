@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 class FavoriteToggleController extends Controller
 {
     use ApiResponse;
+
     public function toggle(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -30,20 +31,17 @@ class FavoriteToggleController extends Controller
 
             return $this->success(
                 'Product removed from Favorites successfully.',
-                
+
                 200
             );
         }
 
-        
-
         // مش موجود => Add
         $favorite = Favorite::create([
             'product_id' => $validated['product_id'],
-            'user_id'    => $user->id,
+            'user_id' => $user->id,
         ]);
 
-   
         event(new ProductAddedToFavorite($favorite));
 
         return $this->success(

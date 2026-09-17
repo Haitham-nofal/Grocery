@@ -17,7 +17,6 @@ return [
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
-    
 
     'resend' => [
         'key' => env('RESEND_API_KEY'),
@@ -34,6 +33,11 @@ return [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
+    ],
+    'whatsapp' => [
+        'token' => env('WHATSAPP_TOKEN'),
+        'phone_number_id' => env('WHATSAPP_PHONE_NUMBER_ID'),
+        'verify_token' => env('WHATSAPP_VERIFY_TOKEN'),
     ],
 
 ];

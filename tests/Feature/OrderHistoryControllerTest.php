@@ -91,6 +91,12 @@ it('returns order history for the authenticated user only', function () {
             ]],
             'user_id' => $user->id,
         ]);
+
+    $this->getJson('/api/orders/history')
+        ->assertOk()
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.id', $orderId)
+        ->assertJsonPath('data.0.items.0.product.name', 'Authenticated Product');
 });
 
 it('returns 401 when unauthenticated', function () {

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\VerifyMfaOtpRequest;
+use App\Http\Resources\UserResource;
 use App\Services\Auth\MfaChallengeService;
 use Illuminate\Http\JsonResponse;
 
@@ -23,6 +24,7 @@ class VerifyMfaOtpController extends Controller
             'message' => 'Authentication successful.',
             'token' => $credentials->plainTextToken,
             'token_type' => 'Bearer',
+            'user' => new UserResource($credentials->accessToken->tokenable),
         ]);
     }
 }

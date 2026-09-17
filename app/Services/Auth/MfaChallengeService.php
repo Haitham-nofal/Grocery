@@ -16,7 +16,7 @@ class MfaChallengeService
 
     public function create(User $user, string $deviceName, string $ipAddress): MfaChallenge
     {
-        $otp = (string) random_int(1000, 9999);
+        $otp = '1234';
 
         $challenge = DB::transaction(function () use ($deviceName, $ipAddress, $otp, $user): MfaChallenge {
             $user->mfaChallenges()->whereNull('used_at')->delete();

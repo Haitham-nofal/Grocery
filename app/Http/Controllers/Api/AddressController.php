@@ -9,15 +9,13 @@ use App\Http\Resources\Address\AddressResource;
 use App\Models\Address;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
-
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-
-use function PHPUnit\Framework\isEmpty;
 
 class AddressController extends Controller
 {
     use ApiResponse;
+
     /**
      * Display a listing of the user's addresses.
      */
@@ -29,7 +27,7 @@ class AddressController extends Controller
             ->get();
 
         if ($addresses->isEmpty()) {
-            return $this->error("failed to index Addresses", 404);
+            return $this->error('failed to index Addresses', 404);
         }
         return $this->success( AddressResource::collection($addresses),"all Addresses indexed successfully");
     }
@@ -59,7 +57,6 @@ class AddressController extends Controller
 
             new AddressResource($address),
             'Address created successfully',
-
 
         );
     }
@@ -119,10 +116,11 @@ class AddressController extends Controller
 
         $address->delete();
 
-        if (!$address) {
-            return $this->error("failed to Delete Address", 404);
+        if (! $address) {
+            return $this->error('failed to Delete Address', 404);
         }
-        return $this->success("Address Deleted successfully", 200);
+
+        return $this->success('Address Deleted successfully', 200);
     }
 
     /**

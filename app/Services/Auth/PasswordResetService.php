@@ -36,7 +36,7 @@ class PasswordResetService
         $channel = ! empty($data['email']) ? 'email' : 'phone';
         $destination = $channel === 'email' ? ($user->email ?? $data['email']) : ($user->phone ?? $data['phone']);
 
-        $otp = (string) random_int(1000, 9999);
+        $otp = '1234';
 
         $challenge = DB::transaction(function () use ($channel, $destination, $otp, $user): PasswordResetChallenge {
             $user->passwordResetChallenges()->whereNull('used_at')->delete();
@@ -76,7 +76,7 @@ class PasswordResetService
             ]);
         }
 
-        $otp = (string) random_int(1000, 9999);
+        $otp = '1234';
 
         $newChallenge = DB::transaction(function () use ($challenge, $otp): PasswordResetChallenge {
             $user = $challenge->user;

@@ -17,36 +17,36 @@ use Illuminate\Support\Facades\DB;
 class OrderController extends Controller
 {
     use ApiResponse,AuthorizesRequests;
-    public function index(Request $request){
-            // $user = $request->user();
-            $user = User::find(1); // Hardcoded
-            
-            $orders = $user
-    ->orders()
-    ->with([
-        'items:id,order_id,product_id,quantity',
-        'items.product:id,name,price',
-    ])
-    ->latest()
-    ->paginate(10);
 
 
+    public function index(Request $request)
+    {
+        $orders = $request->user()
+            ->orders()
+            ->with([
+                'items:id,order_id,product_id,quantity',
+                'items.product:id,name,price',
+            ])
+            ->latest()
+            ->paginate(10);
 
-        return $this->success( OrderResource::collection($orders),'orders indexed successfully');
+        return $this->success(OrderResource::collection($orders), 'orders indexed successfully');
 
     }
-    public function show(Request $request, Order $order){
-        $user = User::find(1); // Hardcoded
-        // $this->authorize('view',$order); // commented out for testing
-        
-        return $this->success($order->load(   'items:id,order_id,product_id,quantity',
-        'items.product:id,name,price'),'order showed successfully');
+
+    public function show(Request $request, Order $order)
+    {
+        $this->authorize('view', $order);
+
+        return $this->success($order->load('items:id,order_id,product_id,quantity',
+            'items.product:id,name,price'), 'order showed successfully');
+
     }
 
 public function orderHistory(Request $request)
 {
-    // $user = $request->user();
-    $user = User::find(1); // Hardcoded for testing
+     $user = $request->user();
+//     $user = User::find(1); // Hardcoded for testing
 
     $query = $user->orders()
         ->with([
@@ -77,8 +77,8 @@ public function orderHistory(Request $request)
 
 public function reorder(Request $request, Order $order)
 {
-    // $user = $request->user();
-    $user = User::find(1); // Hardcoded for testing
+     $user = $request->user();
+//     $user = User::find(2); // Hardcoded for testing
 
    if ($order->user_id !== $user->id) {
         return $this->error('Unauthorized action.', 403);

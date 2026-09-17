@@ -2,22 +2,17 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Spatie\Permission\Models\Role as SpatieRole;
 
-#[Fillable(['name'])]
-class Role extends Model
+class Role extends SpatieRole
 {
     /**
-     * @var list<string>
+     * @return array<string, string>
      */
-    protected $fillable = [
-        'name',
-    ];
-
-    public function users(): HasMany
+    protected function casts(): array
     {
-        return $this->hasMany(User::class);
+        return [
+            'is_system' => 'boolean',
+        ];
     }
 }

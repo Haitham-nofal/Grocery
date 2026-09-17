@@ -22,7 +22,7 @@ class StoreSmartListItemRequest extends FormRequest
      */
     public function rules(): array
     {
-          return [
+        return [
             'product_id' => [
                 'required',
                 'integer',

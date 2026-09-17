@@ -13,24 +13,23 @@ use Illuminate\Support\Facades\DB;
 
 class CheckoutController extends Controller
 {
-    use ApiResponse ;
-
+    use ApiResponse;
 
     public function store(StoreCheckoutRequest $request)
     {
         $data = $request->validated();
         $cart = $request->user()->cart;
 
-        if (!$cart) {
-            return $this->error("no cart", 404);
+        if (! $cart) {
+            return $this->error('no cart', 404);
         }
         if ($cart->items->isEmpty()) {
-            return $this->error("no cart items", 404);
+            return $this->error('no cart items', 404);
         }
 
         $address = Address::where('id', $data['address_id'])->where('user_id', $request->user()->id)->first();
-        if (!$address) {
-            return $this->error("invalid credintials", 404);
+        if (! $address) {
+            return $this->error('invalid credintials', 404);
         }
 
         return DB::transaction(function () use ($request, $data, $cart) {
@@ -41,8 +40,8 @@ class CheckoutController extends Controller
             $priority_delivery_fee = 0;
 
             foreach ($cart->items as $item) {
-                if (!$item->product) {
-                    return $this->error("product not found", 404);
+                if (! $item->product) {
+                    return $this->error('product not found', 404);
                 }
                 $price = $item->product->price;
 
@@ -54,10 +53,10 @@ class CheckoutController extends Controller
             $total += $tax;
             $coupon = null;
 
-            if (!empty($data['coupon_id'])) {
+            if (! empty($data['coupon_id'])) {
                 $coupon = Coupon::find($data['coupon_id']);
 
-                if (!$coupon) {
+                if (! $coupon) {
                     return $this->error('invalid coupon', 422);
                 }
 
@@ -65,29 +64,19 @@ class CheckoutController extends Controller
                     return $this->error('coupon expired', 422);
                 }
 
-                
-                            
-                                if($coupon->discount_type === 'percentage'){
-                                    $discount = ($total * $coupon->discount_value) / 100 ;
-                                }else{
-                                    $discount = $coupon->discount_value;
-                                }
-                                $discount = min($discount,$total);
-                            $total -= $discount;
-                        
+                if ($coupon->discount_type === 'percentage') {
+                    $discount = ($total * $coupon->discount_value) / 100;
+                } else {
+                    $discount = $coupon->discount_value;
+                }
+                $discount = min($discount, $total);
+                $total -= $discount;
+
             }
-
-
-            
-            
-
-           
-
-           
 
             if ($data['fulfillment_type'] === 'delivery') {
                 $delivery_fee = config('checkout.delivery_fee');
-                $total += $delivery_fee ;
+                $total += $delivery_fee;
             }
 
             if ($data['schedule_delivery'] === 'deliver_later') {
@@ -98,7 +87,6 @@ class CheckoutController extends Controller
                 $priority_delivery_fee = config('checkout.priority_delivery_fee');
                 $total += $priority_delivery_fee;
             }
-
 
             $order = Order::create(
                 [
@@ -112,32 +100,23 @@ class CheckoutController extends Controller
                     'status' => 'pending',
                     'fulfillment_type' => $data['fulfillment_type'] ?? null,
                     'schedule_delivery' => $data['schedule_delivery'] ?? null,
-                    'delivery_speed' => $data['delivery_speed'] ?? null
+                    'delivery_speed' => $data['delivery_speed'] ?? null,
 
                 ]
             );
 
-
-
-
-
-
             foreach ($cart->items as $cartItem) {
                 $order->items()->create([
                     'order_id' => $order->id,
-                    'product_id' =>  $cartItem->product_id,
+                    'product_id' => $cartItem->product_id,
                     'quantity' => $cartItem->quantity,
-                    'unit_price' => $cartItem->product->price
+                    'unit_price' => $cartItem->product->price,
                 ]);
             }
 
-
-
-
-
             $cart->items()->delete();
 
-            return $this->success(new OrderResource($order),'checkout made successfully' );
+            return $this->success(new OrderResource($order), 'checkout made successfully');
         });
     }
 }

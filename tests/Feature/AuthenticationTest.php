@@ -20,12 +20,15 @@ function makeAuthenticationUser(array $attributes = []): User
         $role->save();
     }
 
-    return User::factory()->create(array_merge([
+    $user = User::factory()->create(array_merge([
         'phone' => '010'.random_int(10000000, 99999999),
-        'role_id' => $role->id,
         'mfa_enabled' => false,
         'password' => Hash::make('correct-password'),
     ], $attributes));
+
+    $user->assignRole('customer');
+
+    return $user;
 }
 
 function makeMfaChallenge(User $user, array $attributes = []): MfaChallenge
@@ -58,10 +61,20 @@ it('returns 422 for invalid login credentials without creating a session', funct
         'device_name' => 'Chrome on Windows',
     ])
         ->assertUnprocessable()
-        ->assertJsonValidationErrors(['email' => 'The provided credentials are incorrect.']);
+        ->assertJsonValidationErrors(['email' => 'Invalid email address or password. Please check your details and try again.']);
 
     $this->assertDatabaseCount('personal_access_tokens', 0);
     $this->assertDatabaseCount('user_sessions', 0);
+});
+
+it('returns 422 with phone error key when login with phone fails', function () {
+    $this->postJson('/api/auth/login', [
+        'phone' => '010123459121',
+        'password' => 'WrongPassword123!',
+        'device_name' => 'Postman Test',
+    ])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['phone' => 'Invalid phone number or password. Please check your details and try again.']);
 });
 
 it('returns a token and records the current device when MFA is disabled', function () {

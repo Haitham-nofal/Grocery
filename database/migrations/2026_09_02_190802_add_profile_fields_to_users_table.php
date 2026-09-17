@@ -10,17 +10,15 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->string('phone')->unique()->after('email');
-            $table->foreignId('role_id')->constrained()->after('password');
-            $table->boolean('mfa_enabled')->default(false)->after('role_id');
+            $table->boolean('mfa_enabled')->default(false);
         });
     }
 
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropForeign(['role_id']);
             $table->dropUnique(['phone']);
-            $table->dropColumn(['phone', 'role_id', 'mfa_enabled']);
+            $table->dropColumn(['phone', 'mfa_enabled']);
         });
     }
 };

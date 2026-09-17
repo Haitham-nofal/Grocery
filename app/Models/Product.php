@@ -13,7 +13,7 @@ use Laravel\Scout\Searchable;
 class Product extends Model
 {
     use Searchable;
-    protected $fillable = ['category_id', 'name', 'descreption', 'how_to_use', 'image', 'quantity', 'price', 'discount_price'];
+    protected $fillable = ['category_id', 'type', 'name', 'brand', 'descreption', 'how_to_use', 'image', 'quantity', 'price', 'discount_price'];
     protected function casts(): array
     {
         return ['quantity' => 'integer', 'price' => 'decimal:2', 'discount_price' => 'decimal:2'];

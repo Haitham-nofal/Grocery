@@ -16,10 +16,10 @@ use App\Http\Controllers\Api\Auth\VerifyMfaOtpController;
 use App\Http\Controllers\Api\Auth\VerifyPasswordResetOtpController;
 use App\Http\Controllers\Api\Auth\VerifyRegisterOtpController;
 use App\Http\Controllers\Api\CartController;
+use App\Http\Controllers\Api\CategoryController as ApiCategoryController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\CheckoutController;
 
-use App\Http\Controllers\Api\CategoryController as ApiCategoryController;
 
 
 
@@ -33,10 +33,11 @@ use App\Http\Controllers\Api\SmartListController;
 use App\Models\Category;
 
 
-use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\Api\FavoriteController;
 use App\Http\Controllers\Api\FavoriteToggleController;
+use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PersonalApiController;
+use App\Http\Controllers\Api\SecurityApiController;
 use App\Http\Controllers\OrderHistoryController;
 use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\ProductsController;

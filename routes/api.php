@@ -82,8 +82,11 @@ Route::middleware('auth:sanctum')->prefix('cart')->group(function () {
 
 Route::middleware("auth:sanctum")->post('/checkout', [CheckoutController::class, 'store']);
 
-Route::middleware('auth:sanctum')->prefix('orders')->group(function () {
+// Route::middleware('auth:sanctum')->prefix('orders')->group(function () {
+Route::prefix('orders')->group(function () {
     Route::get('/', [OrderController::class, 'index']);
+    Route::get('/history', [OrderController::class, 'orderHistory']);
+    Route::post('/{order}/reorder', [OrderController::class, 'reorder']);
     Route::get('/{order}', [OrderController::class, 'show']);
 });
 

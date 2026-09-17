@@ -9,7 +9,7 @@ class CouponServices
 {
     public function getAllCoupons()
     {
-        return Coupon::latest('expires_at')->get();
+        return Coupon::latest('expires_at')->limit(3)->get();
     }
 
     public function createCoupon(array $data): Coupon

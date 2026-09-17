@@ -19,8 +19,8 @@ class UpdateDeliveryStatusRequest extends FormRequest
     {
         return [
             'status' => ['required', 'string', 'in:assigned,picked_up,in_transit,delivered,failed'],
-            'current_lat' => ['nullable', 'numeric'],
-            'current_lng' => ['nullable', 'numeric'],
+            'current_lat' => ['nullable', 'numeric', 'between:-90,90'],
+            'current_lng' => ['nullable', 'numeric', 'between:-180,180'],
             'delay_reason' => ['nullable', 'string', 'max:255'],
         ];
     }

@@ -18,9 +18,9 @@ class StoreCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name_en' => ['required', 'string', 'max:255'],
-            'name_ar' => ['required', 'string', 'max:255'],
-            'parent_id' => ['nullable', 'integer'],
+            'name_en' => ['required', 'string', 'max:255', 'regex:/^[a-zA-Z\s\-\.\']+$/'],
+            'name_ar' => ['required', 'string', 'max:255', 'regex:/^[\p{Arabic}\s\-\.]+$/u'],
+            'parent_id' => ['nullable', 'integer', 'exists:categories,id'],
         ];
     }
 }

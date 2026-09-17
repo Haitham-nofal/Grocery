@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,9 +13,7 @@ use Laravel\Scout\Searchable;
 class Product extends Model
 {
     use Searchable;
-
-    protected $fillable = ['category_id', 'name', 'descreption', 'how_to_use', 'image', 'quantity', 'price', 'discount_price'];
-
+    protected $fillable = ['category_id', 'type', 'name', 'brand', 'descreption', 'how_to_use', 'image', 'quantity', 'price', 'discount_price'];
     protected function casts(): array
     {
         return ['quantity' => 'integer', 'price' => 'decimal:2', 'discount_price' => 'decimal:2'];
@@ -55,16 +54,15 @@ class Product extends Model
         return $this->belongsToMany(SmartList::class, 'smart_list_items')->withPivot('quantity')->withTimestamps();
     }
 
-    public function favorites(): HasMany
+  public function favorites(): HasMany
     {
         return $this->hasMany(Favorite::class);
     }
 
-    public function averageRating(): Attribute
-    {
-        return Attribute::get(fn () => round($this->ratings->avg('stars'), 1));
-    }
 
+    public function averageRating(): Attribute {
+     return Attribute::get(fn () => round($this->ratings->avg('stars'), 1));
+    }
     public function toSearchableArray(): array
     {
         return [
@@ -73,4 +71,6 @@ class Product extends Model
             'category_id' => $this->category_id,
         ];
     }
+
+
 }

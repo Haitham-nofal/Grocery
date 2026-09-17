@@ -30,6 +30,7 @@ class CouponRequest extends FormRequest
                 'required',
                 'string',
                 'max:50',
+                'regex:/^[A-Z0-9\-\_]+$/',
                 Rule::unique('coupons', 'code')->ignore($couponId),
             ],
 

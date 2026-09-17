@@ -27,44 +27,36 @@ class CategoryController extends Controller
     public function getSubCategories(Category $category)
     {
 
-        $subCategories=$category->children()->paginate(7);
-        // return response()->json([
-        //     'status' => true,
-        //     'message' => 'Subcategories retrieved successfully',
-        //     "data"=>CategoryResource::collection($subCategories)->response()->getData(true)
-        // ],200);
-        $data = CategoryResource::collection($subCategories)->response()->getData(true);
+    $subCategories = $category->children()->get();
+
+        $data = CategoryResource::collection($subCategories);
 
         return $this->success($data, 'Subcategories retrieved successfully');
     }
-
     public function search(Request $request)
     {
-        $query = $request->input('query');
-        $categories = Category::where('name_en', 'like', '%'.$query.'%')
-            ->orWhere('name_ar', 'like', '%'.$query.'%')
-            ->paginate(7);
+      $query = $request->input('query');
+      $categories = Category::where('name_en', 'like', "%".$query."%")
+          ->orWhere('name_ar', 'like', "%".$query."%")
+          ->paginate(7);
 
-        //   return response()->json([
-        //       'status' => true,
-        //       'message' => 'Categories retrieved successfully',
+    //   return response()->json([
+    //       'status' => true,
+    //       'message' => 'Categories retrieved successfully',
         //   "data"=>CategoryResource::collection($categories)->response()->getData(true)
-        //   ],200);
-        $data = CategoryResource::collection($categories)->response()->getData(true);
-
-        return $this->success($data, 'Categories retrieved successfully');
+    //   ],200);
+    $data=CategoryResource::collection($categories)->response()->getData(true);
+    return $this->success($data, 'Categories retrieved successfully');
     }
-
     public function getProducts(Category $category)
     {
-        $products = $category->products()->paginate(7);
+         $products=$category->products()->paginate(7);
         // return response()->json([
         //     'status' => true,
         //     'message' => 'Products retrieved successfully',
         //     "data"=>ProductResource::collection($products)->response()->getData(true)
         // ],200);
-        $data = ProductResource::collection($products)->response()->getData(true);
-
+        $data=ProductResource::collection($products)->response()->getData(true);
         return $this->success($data, 'Products retrieved successfully');
     }
 }

@@ -19,10 +19,12 @@ class SettingRequest extends FormRequest
                 'required',
                 'string',
                 'max:10',
+                'regex:/^[a-z]{2}(-[A-Z]{2})?$/',
             ],
 
             'mode' => [
                 'required',
+                'string',
                 Rule::in(['light', 'dark']),
             ],
 

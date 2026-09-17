@@ -18,10 +18,10 @@ class StoreUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255'],
-            'phone' => ['required', 'string', 'max:20'],
-            'role_id' => ['required', 'integer'],
+            'name' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\s\-\.\']+$/u'],
+            'email' => ['required', 'string', 'email:rfc,dns', 'max:255', 'unique:users,email'],
+            'phone' => ['required', 'string', 'max:20', 'regex:/^(\+?\d{1,4}[\s\-]?)?\d{7,15}$/'],
+            'role_id' => ['required', 'integer', 'exists:roles,id'],
             'password' => ['required', 'string', 'min:8'],
         ];
     }

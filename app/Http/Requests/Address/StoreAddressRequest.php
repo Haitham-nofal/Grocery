@@ -49,6 +49,10 @@ class StoreAddressRequest extends FormRequest
                 'sometimes',
                 'boolean',
             ],
+            'time_slots_id' => [
+                'required',
+                'boolean',
+            ],
         ];
     }
 

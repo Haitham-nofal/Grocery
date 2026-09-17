@@ -14,7 +14,12 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
+
+    /** @use HasFactory<UserFactory> */
+  //,SoftDeletes;
+
     use HasApiTokens, HasFactory, HasRoles, Notifiable, SoftDeletes;
+
 
     protected $fillable = [
         'name',

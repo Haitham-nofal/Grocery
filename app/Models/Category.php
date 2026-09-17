@@ -8,8 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+
+use Laravel\Scout\Searchable;
+
+
 class Category extends Model
 {
+    use Searchable;
     protected $fillable = ['parent_id', 'name_en', 'name_ar'];
 
     public function parent(): BelongsTo

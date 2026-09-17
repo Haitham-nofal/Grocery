@@ -1,0 +1,1 @@
+<?php \ = Request::create('/api/orders/History', 'GET'); \->headers->set('Accept', 'application/json'); \ = app()->handle(\); echo \->getStatusCode() . PHP_EOL . \->getContent();

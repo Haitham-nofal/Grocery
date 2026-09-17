@@ -19,11 +19,12 @@ class UserSessionSeeder extends Seeder
 
             for ($i = 0; $i < $sessionCount; $i++) {
                 DB::table('user_sessions')->insert([
+                    'user_id' => $userId,
                     'device_name' => fake()->randomElement($devices),
                     'ip_address' => fake()->ipv4(),
                     'is_current' => $i === 0,
                     'last_active' => Carbon::now()->subMinutes(fake()->numberBetween(0, 10000)),
-                    'user_id' => $userId,
+
                 ]);
             }
         }

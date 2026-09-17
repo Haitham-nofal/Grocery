@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Factories\Admin\AdminDashboardFactory;
 use App\Http\Controllers\Controller;
-use App\Services\Admin\AdminDashboardService;
 use Illuminate\Contracts\View\View;
 
 class DashboardController extends Controller
 {
     public function __construct(
-        protected AdminDashboardService $dashboardService
+        protected AdminDashboardFactory $dashboardFactory
     ) {}
 
     /**
@@ -17,7 +17,7 @@ class DashboardController extends Controller
      */
     public function index(): View
     {
-        $data = $this->dashboardService->getOverviewData();
+        $data = $this->dashboardFactory->getOverviewData();
 
         return view('admin.dashboard.index', $data);
     }

@@ -26,7 +26,16 @@ class ResetPasswordRequest extends FormRequest
         return [
             'challenge_id' => ['required', 'uuid'],
             'reset_token' => ['required', 'string'],
-            'password' => ['required', 'string', 'confirmed', Password::min(8)->numbers()],
+            'password' => [
+                'required',
+                'string',
+                'confirmed',
+                Password::min(8)
+                    ->letters()
+                    ->mixedCase()
+                    ->numbers()
+                    ->symbols(),
+            ],
         ];
     }
 

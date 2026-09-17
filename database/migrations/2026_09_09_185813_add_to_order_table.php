@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::table('order', function (Blueprint $table) {
             $table->foreignId('coupon_id')
-            ->nullable()
-            ->change();
+                ->nullable()
+                ->change();
         });
     }
 

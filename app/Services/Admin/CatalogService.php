@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Services\Admin;
 
 use App\Contracts\Products\ProductRepositoryInterface;
@@ -17,7 +18,7 @@ class CatalogService
 
     public function getProducts(?Category $category = null, ?string $search = null): LengthAwarePaginator
     {
-        
+
         return $this->productRepository->getPaginated($category, $search);
     }
 
@@ -31,31 +32,30 @@ class CatalogService
         $data = $this->applyPricingLogic($data);
 
         if (isset($data['image']) && $data['image'] instanceof UploadedFile) {
-           $path = $data['image']->store('products', 'public');
-        $data['image'] = 'storage/' . $path;
+            $path = $data['image']->store('products', 'public');
+            $data['image'] = 'storage/'.$path;
         }
-
 
         return $this->productRepository->create($data);
     }
 
-   public function updateProduct(Product $product, array $data): bool
-{
-    $data = $this->applyPricingLogic($data);
+    public function updateProduct(Product $product, array $data): bool
+    {
+        $data = $this->applyPricingLogic($data);
 
-    if (isset($data['image']) && $data['image'] instanceof UploadedFile) {
-        if ($product->image) {
+        if (isset($data['image']) && $data['image'] instanceof UploadedFile) {
+            if ($product->image) {
 
-            $oldPath = str_replace('storage/', '', $product->image);
-            Storage::disk('public')->delete($oldPath);
+                $oldPath = str_replace('storage/', '', $product->image);
+                Storage::disk('public')->delete($oldPath);
+            }
+
+            $path = $data['image']->store('products', 'public');
+            $data['image'] = 'storage/'.$path; // 👈 توحيد المسار هنا
         }
 
-        $path = $data['image']->store('products', 'public');
-        $data['image'] = 'storage/' . $path; // 👈 توحيد المسار هنا
+        return $this->productRepository->update($product, $data);
     }
-
-    return $this->productRepository->update($product, $data);
-}
 
     public function deleteProduct(Product $product): bool
     {
@@ -107,5 +107,6 @@ class CatalogService
         }
 
         return $data;
+
     }
 }

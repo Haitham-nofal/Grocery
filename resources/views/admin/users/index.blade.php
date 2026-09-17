@@ -28,10 +28,11 @@
       <div class="col-md-4">
         <select name="role" class="form-select text-white bg-dark border-secondary">
           <option value="all" {{ ($role ?? 'all') == 'all' ? 'selected' : '' }}>All Roles</option>
-          <option value="customer" {{ ($role ?? '') == 'customer' ? 'selected' : '' }}>Customers</option>
-          <option value="delivery_partner" {{ ($role ?? '') == 'delivery_partner' ? 'selected' : '' }}>Delivery Partners</option>
-          <option value="support_agent" {{ ($role ?? '') == 'support_agent' ? 'selected' : '' }}>Support Agents</option>
-          <option value="admin" {{ ($role ?? '') == 'admin' ? 'selected' : '' }}>Admins</option>
+          @foreach($roles ?? [] as $r)
+            <option value="{{ $r->name }}" {{ ($role ?? '') == $r->name ? 'selected' : '' }}>
+              {{ ucwords(str_replace('_', ' ', $r->name)) }}
+            </option>
+          @endforeach
         </select>
       </div>
       <div class="col-md-2 d-flex gap-2">

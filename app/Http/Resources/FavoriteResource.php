@@ -14,7 +14,7 @@ class FavoriteResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-       return [
+        return [
             'id' => $this->id,
             'user_id' => $this->user_id,
 

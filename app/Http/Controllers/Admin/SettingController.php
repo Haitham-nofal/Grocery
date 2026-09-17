@@ -11,7 +11,6 @@ use Illuminate\Http\RedirectResponse;
 
 class SettingController extends Controller
 {
-
     public function general(): View
     {
         $settings = StoreSetting::firstOrNew();

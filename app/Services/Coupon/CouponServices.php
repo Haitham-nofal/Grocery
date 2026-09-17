@@ -3,10 +3,7 @@
 namespace App\Services\Coupon;
 
 use App\Models\Coupon;
-use App\Models\Order;
 use App\Models\User;
-use Exception;
-use Illuminate\Support\Facades\DB;
 
 class CouponServices
 {
@@ -37,25 +34,25 @@ class CouponServices
         $coupon->delete();
     }
 
-public function calculateCoupons(User $user): array
-{
-    $totalOrders = $user->orders()->count();
+    public function calculateCoupons(User $user): array
+    {
+        $totalOrders = $user->orders()->count();
 
-    $maxOrders = 8;
-    $pointsPerOrder = 1500;
+        $maxOrders = 8;
+        $pointsPerOrder = 1500;
 
-    if ($totalOrders > $maxOrders) {
+        if ($totalOrders > $maxOrders) {
+            return [
+                'message' => 'You have reached the maximum number of orders allowed for points.',
+                'orders_counted' => $maxOrders,
+                'points' => $maxOrders * $pointsPerOrder,
+            ];
+        }
+
         return [
-            'message' => 'You have reached the maximum number of orders allowed for points.',
-            'orders_counted' => $maxOrders,
-            'points' => $maxOrders * $pointsPerOrder,
+            'message' => 'Points calculated successfully.',
+            'orders_counted' => $totalOrders,
+            'points' => $totalOrders * $pointsPerOrder,
         ];
     }
-
-    return [
-        'message' => 'Points calculated successfully.',
-        'orders_counted' => $totalOrders,
-        'points' => $totalOrders * $pointsPerOrder,
-    ];
-}
 }

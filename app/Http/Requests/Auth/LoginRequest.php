@@ -23,7 +23,8 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'max:255'],
+            'email' => ['required_without:phone', 'nullable', 'string', 'max:255'],
+            'phone' => ['required_without:email', 'nullable', 'string', 'max:255'],
             'password' => ['required', 'string', 'max:255'],
             'device_name' => ['required', 'string', 'max:255'],
         ];
@@ -35,7 +36,8 @@ class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.required' => 'An email address or phone number is required.',
+            'email.required_without' => 'An email address or phone number is required.',
+            'phone.required_without' => 'An email address or phone number is required.',
             'password.required' => 'A password is required.',
             'device_name.required' => 'A device name is required.',
         ];

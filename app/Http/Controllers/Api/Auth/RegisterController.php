@@ -27,10 +27,13 @@ class RegisterController extends Controller
         return $this->success(
             data: [
                 'user' => new UserResource($result['user']),
-                'token' => $result['token'],
-                'token_type' => $result['token_type'],
+                'verification_required' => true,
+                'challenge_id' => $result['challenge_id'],
+                'channel' => $result['channel'],
+                'destination' => $result['destination'],
+                'expires_at' => $result['expires_at'],
             ],
-            message: 'User registered successfully.',
+            message: 'User registered successfully. Please verify the code sent to your '.$result['channel'].'.',
             status: Response::HTTP_CREATED,
         );
     }

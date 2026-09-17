@@ -1,9 +1,9 @@
 <?php
 
 namespace App\Mail;
+
 use App\Models\Product;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
@@ -28,7 +28,7 @@ class LowStockAlertMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Low Stock Alert Mail : ' . $this->product->name,);
+            subject: 'Low Stock Alert Mail : '.$this->product->name, );
     }
 
     /**
@@ -37,7 +37,7 @@ class LowStockAlertMail extends Mailable
     public function content(): Content
     {
         return new Content(
-        markdown: 'emails.products.low-stock',
+            markdown: 'emails.products.low-stock',
         );
     }
 

@@ -26,6 +26,16 @@ class UserSeeder extends Seeder
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ]);
+        DB::table('users')->insert([
+            'name' => 'Admin User',
+            'email' => 'xooahmedoox21@gmail.com',
+            'phone' => '0100000000',
+            'password' => Hash::make('password'),
+            'role_id' => $adminRoleId,
+            'mfa_enabled' => false,
+            'created_at' => Carbon::now(),
+            'updated_at' => Carbon::now(),
+        ]);
 
         // 25 customers
         for ($i = 1; $i <= 25; $i++) {

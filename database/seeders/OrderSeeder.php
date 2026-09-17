@@ -20,7 +20,7 @@ class OrderSeeder extends Seeder
         $users = DB::table('users')->pluck('id');
 
         foreach ($users as $userId) {
-            $orderCount = fake()->numberBetween(0, 4);
+            $orderCount = fake()->numberBetween(27, 30);
 
             for ($o = 0; $o < $orderCount; $o++) {
                 $addressId = DB::table('addresses')->where('user_id', $userId)->inRandomOrder()->value('id');

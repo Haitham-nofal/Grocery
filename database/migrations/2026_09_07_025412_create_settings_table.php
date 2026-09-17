@@ -20,8 +20,8 @@ return new class extends Migration
             $table->boolean('nutrition_insights')->default(true);
             $table->boolean('price_alerts')->default(true);
             $table->foreignId('user_id')
-    ->constrained()
-    ->cascadeOnDelete();
+                ->constrained()
+                ->cascadeOnDelete();
             $table->timestamps();
         });
     }

@@ -71,7 +71,6 @@ class AppServiceProvider extends ServiceProvider
         Product::observe(ProductObserver::class);
 
           Event::listen(
-        UserRegistered::class,
         CreateDefaultSetting::class
     );
 

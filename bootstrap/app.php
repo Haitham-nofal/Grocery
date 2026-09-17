@@ -24,17 +24,14 @@ return Application::configure(basePath: dirname(__DIR__))
                 $request->is('api/*') || $request->expectsJson(),
         );
 
-        $exceptions->render(function (
-            NotFoundHttpException $e,
-            Request $request
-        ) {
-            if ($request->is('api/*')) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Resource not found.',
-                ], 404);
-            }
-        });
+ 
+    $exceptions->render(function (Throwable $e) {
+        return response()->json([
+            'success' => false,
+            'message' => $e->getMessage(),
+        ], 500);
+    });
+
 
     })
     ->withSchedule(function (Schedule $schedule): void {

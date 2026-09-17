@@ -22,14 +22,15 @@ class DatabaseSeeder extends Seeder
             FaqSeeder::class,
             // DeliveryPartnerSeeder::class,
             CouponSeeder::class,
-
+            
             // Core entities
             UserSeeder::class,
             CategorySeeder::class,
             ProductSeeder::class,
             ProductAttributeSeeder::class,
-
+            
             // Depend on users
+            TimeSlotsSeeder::class,
             AddressSeeder::class,
             PaymentMethodSeeder::class,
             NotificationPreferenceSeeder::class,

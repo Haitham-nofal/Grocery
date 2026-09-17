@@ -32,8 +32,6 @@ class RegisterService
                 'email_verified_at' => null,
                 'phone_verified_at' => null,
             ]);
-            event(new UserRegistered($user));//to create default Setting for user
-
             $user->assignRole('customer');
             event(new UserRegistered($user));
 
@@ -43,6 +41,7 @@ class RegisterService
                 $user,
                 $deviceName,
                 $ipAddress,
+                $data['channel'] ?? null,
             );
 
             return [

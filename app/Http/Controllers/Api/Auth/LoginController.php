@@ -32,7 +32,7 @@ class LoginController extends Controller
         }
 
         return response()->json([
-            'message' => 'Authentication successful.',
+            'message' => 'Login successful.',
             'mfa_required' => false,
             'token' => $result->plainTextToken,
             'token_type' => 'Bearer',

@@ -168,8 +168,8 @@ it('completes password reset and allows login with new password', function () {
     $response = $this->postJson('/api/auth/password/reset', [
         'challenge_id' => $challenge->id,
         'reset_token' => 'test-valid-reset-token-1234567890',
-        'password' => 'NewPassword123',
-        'password_confirmation' => 'NewPassword123',
+        'password' => 'NewPassword123!',
+        'password_confirmation' => 'NewPassword123!',
     ]);
 
     $response
@@ -182,7 +182,7 @@ it('completes password reset and allows login with new password', function () {
     // Verify user can login with the new password
     $this->postJson('/api/auth/login', [
         'email' => $user->email,
-        'password' => 'NewPassword123',
+        'password' => 'NewPassword123!',
         'device_name' => 'Android Phone',
     ])
         ->assertOk()

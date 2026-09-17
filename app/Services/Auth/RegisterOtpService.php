@@ -7,29 +7,33 @@ use App\Models\User;
 use App\Notifications\RegistrationOtpNotification;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 
 class RegisterOtpService
 {
+    private const DefaultOtp = '1234';
+
+    private const MaxVerifyAttempts = 5;
+
+    private const MaxResendAttempts = 3;
+
+    private const DecaySeconds = 60;
+
     public function __construct(
-        private AuthenticatedSessionService $authenticatedSessionService,
-        private SmsService $smsService,
+        private readonly SmsService $smsService,
     ) {}
 
     /**
+     * Create and send a registration OTP challenge for the given user.
+     *
      * @return array{verification_required: bool, challenge_id: string, channel: string, destination: string, expires_at: string}
      */
     public function create(User $user, ?string $deviceName, ?string $ipAddress, ?string $preferredChannel = null): array
     {
-        $channel = $preferredChannel;
-
-        if ($channel === null) {
-            $channel = ! empty($user->phone) && empty($user->email) ? 'phone' : 'email';
-        }
-
-        $destination = $channel === 'phone' ? (string) $user->phone : (string) $user->email;
-
-        $otp = '1234';
+        $channel = $this->resolveChannel($user, $preferredChannel);
+        $destination = $this->resolveDestination($user, $channel);
+        $otp = self::DefaultOtp;
 
         $challenge = DB::transaction(function () use ($channel, $destination, $deviceName, $ipAddress, $otp, $user): RegistrationChallenge {
             $user->registrationChallenges()->whereNull('verified_at')->delete();
@@ -44,11 +48,7 @@ class RegisterOtpService
             ]);
         });
 
-        if ($channel === 'email') {
-            $user->notify(new RegistrationOtpNotification($otp, 'email'));
-        } elseif ($channel === 'phone') {
-            $this->smsService->sendOtp($destination, $otp);
-        }
+        $this->sendOtp($channel, $destination, $otp, $user);
 
         return [
             'verification_required' => true,
@@ -60,11 +60,15 @@ class RegisterOtpService
     }
 
     /**
-     * @return array{user: User, token: string, token_type: string}
+     * Verify the registration OTP challenge and mark user account as verified.
      */
-    public function verify(string $challengeId, string $otp): array
+    public function verify(string $challengeId, string $otp): User
     {
-        return DB::transaction(function () use ($challengeId, $otp): array {
+        $throttleKey = "register-verify:{$challengeId}";
+
+        $this->ensureNotRateLimited($throttleKey, self::MaxVerifyAttempts, 'otp', 'Too many verification attempts.');
+
+        return DB::transaction(function () use ($challengeId, $otp, $throttleKey): User {
             $challenge = RegistrationChallenge::query()
                 ->with('user')
                 ->lockForUpdate()
@@ -76,9 +80,12 @@ class RegisterOtpService
 
             if (! Hash::check($otp, $challenge->otp_hash)) {
                 $challenge->increment('attempts');
+                RateLimiter::hit($throttleKey, self::DecaySeconds);
 
                 $this->throwInvalidOtp();
             }
+
+            RateLimiter::clear($throttleKey);
 
             $challenge->forceFill([
                 'verified_at' => now(),
@@ -87,35 +94,23 @@ class RegisterOtpService
 
             $user = $challenge->user;
 
-            if ($challenge->channel === 'phone') {
-                $user->phone_verified_at = now();
-            } else {
-                $user->email_verified_at = now();
-            }
+            $this->markAsVerified($user);
 
-            $user->save();
-
-            $deviceName = ! empty($challenge->device_name) ? $challenge->device_name : 'Mobile App';
-
-            $token = $this->authenticatedSessionService->create(
-                $user,
-                $deviceName,
-                $challenge->ip_address ?? '0.0.0.0',
-            );
-
-            return [
-                'user' => $user,
-                'token' => $token->plainTextToken,
-                'token_type' => 'Bearer',
-            ];
+            return $user;
         });
     }
 
     /**
+     * Resend the registration OTP challenge.
+     *
      * @return array{verification_required: bool, challenge_id: string, channel: string, destination: string, expires_at: string}
      */
     public function resend(string $challengeId, ?string $ipAddress = null): array
     {
+        $throttleKey = "register-resend:{$challengeId}";
+
+        $this->ensureNotRateLimited($throttleKey, self::MaxResendAttempts, 'challenge_id', 'Too many resend attempts.');
+
         $challenge = RegistrationChallenge::query()
             ->with('user')
             ->find($challengeId);
@@ -126,12 +121,61 @@ class RegisterOtpService
             ]);
         }
 
+        RateLimiter::hit($throttleKey, self::DecaySeconds);
+
         return $this->create(
-            $challenge->user,
-            $challenge->device_name,
-            $ipAddress ?? $challenge->ip_address,
-            $challenge->channel,
+            user: $challenge->user,
+            deviceName: $challenge->device_name,
+            ipAddress: $ipAddress ?? $challenge->ip_address,
+            preferredChannel: $challenge->channel,
         );
+    }
+
+    private function ensureNotRateLimited(string $key, int $maxAttempts, string $errorKey, string $message): void
+    {
+        if (RateLimiter::tooManyAttempts($key, $maxAttempts)) {
+            $seconds = RateLimiter::availableIn($key);
+
+            throw ValidationException::withMessages([
+                $errorKey => ["{$message} Please try again in {$seconds} seconds."],
+            ]);
+        }
+    }
+
+    private function resolveChannel(User $user, ?string $preferredChannel): string
+    {
+        if ($preferredChannel !== null) {
+            return $preferredChannel;
+        }
+
+        return ! empty($user->email) ? 'email' : 'phone';
+    }
+
+    private function resolveDestination(User $user, string $channel): string
+    {
+        return $channel === 'phone' ? (string) $user->phone : (string) $user->email;
+    }
+
+    private function sendOtp(string $channel, string $destination, string $otp, User $user): void
+    {
+        if ($channel === 'email') {
+            $user->notify(new RegistrationOtpNotification($otp, 'email'));
+        } elseif ($channel === 'phone') {
+            $this->smsService->sendOtp($destination, $otp);
+        }
+    }
+
+    private function markAsVerified(User $user): void
+    {
+        if ($user->phone !== null) {
+            $user->phone_verified_at = now();
+        }
+
+        if ($user->email !== null) {
+            $user->email_verified_at = now();
+        }
+
+        $user->save();
     }
 
     private function maskDestination(string $destination, string $channel): string
@@ -140,7 +184,9 @@ class RegisterOtpService
             $parts = explode('@', $destination);
             if (count($parts) === 2) {
                 $name = $parts[0];
-                $maskedName = strlen($name) > 2 ? substr($name, 0, 1).str_repeat('*', max(strlen($name) - 2, 3)).substr($name, -1) : $name.'***';
+                $maskedName = strlen($name) > 2
+                    ? substr($name, 0, 1).str_repeat('*', max(strlen($name) - 2, 3)).substr($name, -1)
+                    : $name.'***';
 
                 return $maskedName.'@'.$parts[1];
             }

@@ -30,7 +30,7 @@ class VerifyLoginOtpController extends Controller
                 'token' => $result['token'],
                 'token_type' => $result['token_type'],
             ],
-            message: 'Welcome ! You have been logged in successfully.',
+            message: 'Welcome back! You have been logged in successfully.',
             status: Response::HTTP_OK,
         );
     }

@@ -21,8 +21,8 @@ it('registers user and issues an OTP challenge without issuing an access token',
         'name' => 'Ahmed Ali',
         'email' => 'ahmed@example.com',
         'phone' => '01012345678',
-        'password' => 'Secret1234',
-        'password_confirmation' => 'Secret1234',
+        'password' => 'Secret1234!',
+        'password_confirmation' => 'Secret1234!',
         'terms' => true,
         'device_name' => 'Pixel 7',
     ]);
@@ -55,12 +55,40 @@ it('registers user and issues an OTP challenge without issuing an access token',
     );
 });
 
-it('sends OTP via phone when registered with phone number only', function () {
+it('validates that both email and phone are required for registration', function () {
     $response = $this->postJson('/api/auth/register', [
         'name' => 'Phone User',
         'phone' => '01198765432',
-        'password' => 'Secret1234',
-        'password_confirmation' => 'Secret1234',
+        'password' => 'Secret1234!',
+        'password_confirmation' => 'Secret1234!',
+        'terms' => true,
+    ]);
+
+    $response
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['email']);
+
+    $responseWithoutPhone = $this->postJson('/api/auth/register', [
+        'name' => 'Email User',
+        'email' => 'emailuser@example.com',
+        'password' => 'Secret1234!',
+        'password_confirmation' => 'Secret1234!',
+        'terms' => true,
+    ]);
+
+    $responseWithoutPhone
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['phone']);
+});
+
+it('sends OTP via phone when preferred channel is phone', function () {
+    $response = $this->postJson('/api/auth/register', [
+        'name' => 'Phone User',
+        'email' => 'phoneuser@example.com',
+        'phone' => '01198765432',
+        'channel' => 'phone',
+        'password' => 'Secret1234!',
+        'password_confirmation' => 'Secret1234!',
         'terms' => true,
     ]);
 
@@ -73,9 +101,32 @@ it('sends OTP via phone when registered with phone number only', function () {
 
     $this->assertDatabaseHas('users', [
         'phone' => '01198765432',
+        'email' => 'phoneuser@example.com',
         'phone_verified_at' => null,
     ]);
 });
+
+it('rejects weak passwords that lack letters, mixed case, numbers, or symbols', function (string $weakPassword) {
+    $response = $this->postJson('/api/auth/register', [
+        'name' => 'Weak Password User',
+        'email' => 'weak@example.com',
+        'phone' => '01012349999',
+        'password' => $weakPassword,
+        'password_confirmation' => $weakPassword,
+        'terms' => true,
+    ]);
+
+    $response
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['password']);
+})->with([
+    'simple letters only' => 'abcdefgh',
+    'numbers only' => '12345678',
+    'no symbols' => 'Password123',
+    'no uppercase' => 'password123!',
+    'no lowercase' => 'PASSWORD123!',
+    'too short' => 'Pass1!',
+]);
 
 it('fails verification when invalid OTP code is provided', function () {
     $user = User::factory()->create([
@@ -151,16 +202,9 @@ it('verifies registration OTP successfully, marks user verified, and issues an a
 
     $response
         ->assertOk()
-        ->assertJsonPath('success', true)
-        ->assertJsonPath('message', 'Account verified successfully.')
-        ->assertJsonPath('data.user.email', 'success@example.com')
-        ->assertJsonPath('data.token_type', 'Bearer')
-        ->assertJsonStructure([
-            'data' => [
-                'user',
-                'token',
-                'token_type',
-            ],
+        ->assertExactJson([
+            'success' => true,
+            'message' => 'Account verified successfully. Please log in.',
         ]);
 
     $user->refresh();
@@ -269,4 +313,34 @@ it('allows verified user to log in normally', function () {
         ->assertJsonPath('message', 'Authentication successful.')
         ->assertJsonPath('mfa_required', false)
         ->assertJsonStructure(['token']);
+});
+
+it('rate limits verification attempts after repeated failures', function () {
+    $user = User::factory()->create([
+        'email' => 'ratelimit@example.com',
+        'email_verified_at' => null,
+    ]);
+
+    $challenge = RegistrationChallenge::create([
+        'user_id' => $user->id,
+        'channel' => 'email',
+        'destination' => $user->email,
+        'otp_hash' => Hash::make('1234'),
+        'device_name' => 'Browser',
+        'expires_at' => now()->addMinutes(10),
+    ]);
+
+    foreach (range(1, 5) as $_) {
+        $this->postJson('/api/auth/register/verify', [
+            'challenge_id' => $challenge->id,
+            'otp' => '9999',
+        ])->assertUnprocessable();
+    }
+
+    $response = $this->postJson('/api/auth/register/verify', [
+        'challenge_id' => $challenge->id,
+        'otp' => '9999',
+    ]);
+
+    $response->assertTooManyRequests();
 });

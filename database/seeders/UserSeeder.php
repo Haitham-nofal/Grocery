@@ -17,6 +17,7 @@ class UserSeeder extends Seeder
         // One admin account
         DB::table('users')->insert([
             'name' => 'Admin User',
+            'avatar' => 'https://i.pravatar.cc/300?u=admin@grocery.test',
             'email' => 'admin@grocery.test',
             'phone' => '01000000000',
             'password' => Hash::make('password'),
@@ -30,6 +31,7 @@ class UserSeeder extends Seeder
         for ($i = 1; $i <= 25; $i++) {
             DB::table('users')->insert([
                 'name' => fake()->name(),
+                'avatar' => 'https://i.pravatar.cc/300?u='.fake()->uuid(),
                 'email' => fake()->unique()->safeEmail(),
                 'phone' => '010'.fake()->unique()->numerify('########'),
                 'password' => Hash::make('password'),

@@ -20,16 +20,23 @@ class ProductResource extends JsonResource
 
         return [
             'id'             => $this->id,
-            'category_id'    => $this->category_id,
+            'category'       => [
+                'id'      => $this->category_id,
+                'name_en' => $this->category->name_en,
+                'name_ar' => $this->category->name_ar,
+            ],
             'name'           => $this->name,
+            'type'           => $this->type,
+            'brand'          => $this->brand,
             'description'    => $this->descreption,
             'how_to_use'     => $this->how_to_use,
-            'image'          => $this->image,
+            'images'         => [$this->image],
             'quantity'       => $this->quantity,
+            // 'in_stock'       => $this->quantity > 0,
             'price'          => $this->price,
             'discount_price' => $this->discount_price,
             'average_rating' => $this->average_rating,
-            'ratings'        => RatingResource::collection($this->ratings),
+            'ratings'        => $this->when($request->routeIs('products.show'), fn () => RatingResource::collection($this->ratings)),
 
         ];
     }

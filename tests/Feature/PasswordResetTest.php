@@ -11,14 +11,17 @@ uses(LazilyRefreshDatabase::class);
 
 function makePasswordResetUser(array $attributes = []): User
 {
-    $role = Role::firstOrCreate(['name' => 'customer']);
+    Role::firstOrCreate(['name' => 'customer']);
 
-    return User::factory()->create(array_merge([
+    $user = User::factory()->create(array_merge([
         'email' => 'resetuser@example.com',
         'phone' => '01012345678',
-        'role_id' => $role->id,
         'password' => Hash::make('old-password-123'),
     ], $attributes));
+
+    $user->assignRole('customer');
+
+    return $user;
 }
 
 it('returns 422 when forgot password has no email or phone', function () {
@@ -165,8 +168,8 @@ it('completes password reset and allows login with new password', function () {
     $response = $this->postJson('/api/auth/password/reset', [
         'challenge_id' => $challenge->id,
         'reset_token' => 'test-valid-reset-token-1234567890',
-        'password' => 'NewPassword123',
-        'password_confirmation' => 'NewPassword123',
+        'password' => 'NewPassword123!',
+        'password_confirmation' => 'NewPassword123!',
     ]);
 
     $response
@@ -179,7 +182,7 @@ it('completes password reset and allows login with new password', function () {
     // Verify user can login with the new password
     $this->postJson('/api/auth/login', [
         'email' => $user->email,
-        'password' => 'NewPassword123',
+        'password' => 'NewPassword123!',
         'device_name' => 'Android Phone',
     ])
         ->assertOk()

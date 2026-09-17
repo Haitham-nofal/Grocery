@@ -23,7 +23,7 @@ class SendFavoriteProductEmail implements ShouldQueue
             'product.category',
         ])->find($this->favoriteId);
 
-        if (!$favorite || !$favorite->user?->email || !$favorite->product) {
+        if (! $favorite || ! $favorite->user?->email || ! $favorite->product) {
             return;
         }
 

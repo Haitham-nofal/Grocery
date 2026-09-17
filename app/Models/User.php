@@ -3,35 +3,35 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
 
-use Illuminate\Database\Eloquent\SoftDeletes;
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasFactory, Notifiable,SoftDeletes;
 
-    /**
-     * @var list<string>
-     */
+    /** @use HasFactory<UserFactory> */
+  //,SoftDeletes;
+
+    use HasApiTokens, HasFactory, HasRoles, Notifiable, SoftDeletes;
+
+
     protected $fillable = [
         'name',
         'avatar',
         'email',
         'password',
         'phone',
-        'role_id',
         'mfa_enabled',
         'setting_id',
-        'deleted_at'
+        'deleted_at',
+        'email_verified_at',
+        'phone_verified_at',
     ];
 
     /**
@@ -51,21 +51,11 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'phone_verified_at' => 'datetime',
             'mfa_enabled' => 'boolean',
             'password' => 'hashed',
         ];
     }
-
-    public function role(): BelongsTo
-    {
-        return $this->belongsTo(Role::class);
-    }
-
-  public function setting(): HasOne 
-{
-    return $this->hasOne(Setting::class);
-}
-    
 
     public function addresses(): HasMany
     {
@@ -95,6 +85,29 @@ class User extends Authenticatable
     public function passwordResetChallenges(): HasMany
     {
         return $this->hasMany(PasswordResetChallenge::class);
+    }
+
+    public function registrationChallenges(): HasMany
+    {
+        return $this->hasMany(RegistrationChallenge::class);
+    }
+
+    public function loginChallenges(): HasMany
+    {
+        return $this->hasMany(LoginChallenge::class);
+    }
+
+    public function isVerified(): bool
+    {
+        if ($this->email !== null && $this->email_verified_at !== null) {
+            return true;
+        }
+
+        if ($this->phone !== null && $this->phone_verified_at !== null) {
+            return true;
+        }
+
+        return false;
     }
 
     public function socialAccounts(): HasMany
@@ -146,8 +159,9 @@ public function notificationPreferences(): HasOne
     {
         return $this->hasMany(Favorite::class);
     }
-    
-    public function isAdmin(): bool {
+
+    public function isAdmin(): bool
+    {
         return $this->role?->name === 'admin';
     }
  

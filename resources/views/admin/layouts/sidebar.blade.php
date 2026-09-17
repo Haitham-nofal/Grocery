@@ -144,22 +144,23 @@
       </div>
     </li>
 
-    <!-- 8. Support & AI -->
-    <li class="nav-item menu-items {{ request()->routeIs('admin.support.*') ? 'active' : '' }}">
-      <a class="nav-link" data-bs-toggle="collapse" href="#support-menu" aria-expanded="{{ request()->routeIs('admin.support.*') ? 'true' : 'false' }}">
+    <!-- 8. Support & Helpdesk -->
+    <li class="nav-item menu-items {{ request()->routeIs('admin.support.*') || request()->routeIs('admin.faqs.*') ? 'active' : '' }}">
+      <a class="nav-link" data-bs-toggle="collapse" href="#support-menu" aria-expanded="{{ request()->routeIs('admin.support.*') || request()->routeIs('admin.faqs.*') ? 'true' : 'false' }}">
         <span class="menu-icon">
           <i class="mdi mdi-headset text-danger"></i>
         </span>
-        <span class="menu-title">Support & AI Bot</span>
+        <span class="menu-title">Support & Helpdesk</span>
         <i class="menu-arrow"></i>
       </a>
-      <div class="collapse {{ request()->routeIs('admin.support.*') ? 'show' : '' }}" id="support-menu">
+      <div class="collapse {{ request()->routeIs('admin.support.*') || request()->routeIs('admin.faqs.*') ? 'show' : '' }}" id="support-menu">
         <ul class="nav flex-column sub-menu">
           <li class="nav-item"> <a class="nav-link" href="{{ route('admin.support.overview') }}">Support Overview</a></li>
-          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.support.human-handoffs') }}">Human Handoffs <span class="badge bg-danger ms-1">2</span></a></li>
-          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.support.ai-conversations') }}">AI Conversations</a></li>
+          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.faqs.index') }}">FAQs Management</a></li>
           <li class="nav-item"> <a class="nav-link" href="{{ route('admin.support.tickets') }}">Support Tickets</a></li>
           <li class="nav-item"> <a class="nav-link" href="{{ route('admin.support.refunds') }}">Refunds & Compensation</a></li>
+          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.support.human-handoffs') }}">Human Handoffs <span class="badge bg-danger ms-1">2</span></a></li>
+          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.support.ai-conversations') }}">AI Conversations</a></li>
         </ul>
       </div>
     </li>
@@ -184,22 +185,14 @@
       </div>
     </li>
 
-    <!-- 10. Roles & Permissions -->
+    <!-- 10. Roles & Access -->
     <li class="nav-item menu-items {{ request()->routeIs('admin.roles.*') ? 'active' : '' }}">
-      <a class="nav-link" data-bs-toggle="collapse" href="#roles-menu" aria-expanded="{{ request()->routeIs('admin.roles.*') ? 'true' : 'false' }}">
+      <a class="nav-link" href="{{ route('admin.roles.index') }}">
         <span class="menu-icon">
           <i class="mdi mdi-shield-account text-warning"></i>
         </span>
         <span class="menu-title">Roles & Access</span>
-        <i class="menu-arrow"></i>
       </a>
-      <div class="collapse {{ request()->routeIs('admin.roles.*') ? 'show' : '' }}" id="roles-menu">
-        <ul class="nav flex-column sub-menu">
-          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.roles.index') }}">Roles List</a></li>
-          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.roles.permissions') }}">Permissions Matrix</a></li>
-          <li class="nav-item"> <a class="nav-link" href="{{ route('admin.roles.admin-users') }}">Admin Users</a></li>
-        </ul>
-      </div>
     </li>
 
     <!-- 11. Settings -->

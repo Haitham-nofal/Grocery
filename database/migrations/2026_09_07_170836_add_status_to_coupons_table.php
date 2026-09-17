@@ -8,16 +8,16 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('roles', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
+        Schema::table('coupons', function (Blueprint $table) {
+            $table->string('status')->default('active')->after('expires_at');
             $table->timestamps();
-
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('roles');
+        Schema::table('coupons', function (Blueprint $table) {
+            $table->dropColumn(['status', 'created_at', 'updated_at']);
+        });
     }
 };

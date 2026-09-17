@@ -14,7 +14,7 @@
     </nav>
   </div>
   <div class="d-flex gap-2">
-    <a href="{{ route('admin.coupons.promotions') }}" class="btn btn-outline-info">
+    <a href="{{ route('admin.promotions.index') }}" class="btn btn-outline-info">
       <i class="mdi mdi-image-multiple me-1"></i> Promotional Banners
     </a>
     <a href="{{ route('admin.coupons.create') }}" class="btn btn-success btn-icon-text">

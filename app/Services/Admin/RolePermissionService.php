@@ -2,90 +2,105 @@
 
 namespace App\Services\Admin;
 
+use App\Factories\Admin\RolePermissionFactory;
 use App\Models\Role;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
-use Throwable;
+use Spatie\Permission\Models\Permission;
 
 class RolePermissionService
 {
+    public function __construct(
+        protected RolePermissionFactory $roleFactory
+    ) {}
+
     /**
-     * Get system roles.
+     * Get system roles with assigned users count.
      */
     public function getRoles(): Collection
     {
-        try {
-            if (DB::connection()->getPdo()) {
-                $roles = Role::query()->withCount('users')->get();
-                if ($roles->isNotEmpty()) {
-                    return $roles;
-                }
-            }
-        } catch (Throwable) {
-            // Handled
-        }
-
-        return collect([
-            (object) ['id' => 1, 'name' => 'admin', 'display_name' => 'System Administrator', 'description' => 'Full access to all modules, store settings, and financial reports.', 'users_count' => 3],
-            (object) ['id' => 2, 'name' => 'customer', 'display_name' => 'Registered Customer', 'description' => 'Can browse catalog, create smart lists, checkout, and track orders.', 'users_count' => 1240],
-            (object) ['id' => 3, 'name' => 'delivery_partner', 'display_name' => 'Delivery Courier', 'description' => 'Can view assigned orders, update GPS locations, and mark deliveries.', 'users_count' => 14],
-            (object) ['id' => 4, 'name' => 'support_agent', 'display_name' => 'Support Agent', 'description' => 'Can respond to customer tickets and manage AI handoff chats.', 'users_count' => 6],
-        ]);
+        return $this->roleFactory->getRolesWithUsersCount();
     }
 
     /**
-     * Get permission matrix.
+     * Get all available permissions.
      */
-    public function getPermissionsMatrix(): array
+    public function getAllPermissions(): Collection
     {
+        return $this->roleFactory->allPermissions();
+    }
+
+    /**
+     * Get role details with permissions and users.
+     */
+    public function getRoleDetails(int|Role $role): Role
+    {
+        return $this->roleFactory->findRoleWithRelations($role);
+    }
+
+    /**
+     * Store new role with selected permissions.
+     */
+    public function storeRole(array $data): Role
+    {
+        $role = $this->roleFactory->createRole([
+            'name' => $data['name'],
+            'guard_name' => 'web',
+        ]);
+
+        if (! empty($data['permissions'])) {
+            $this->roleFactory->syncPermissions($role, $data['permissions']);
+        }
+
+        return $role;
+    }
+
+    /**
+     * Update an existing role and its permissions.
+     */
+    public function updateRole(int|Role $role, array $data): Role
+    {
+        $role = $this->roleFactory->updateRole($role, ['name' => $data['name']]);
+        $this->roleFactory->syncPermissions($role, $data['permissions'] ?? []);
+
+        return $role;
+    }
+
+    /**
+     * Delete a role if it is not a protected system role and has no active users.
+     *
+     * @return array{success: bool, message: string}
+     */
+    public function deleteRole(int|Role $role): array
+    {
+        $role = $this->roleFactory->findRoleWithUsersCount($role);
+
+        if ($role->is_system) {
+            return [
+                'success' => false,
+                'message' => "The '{$role->name}' role is a core system role and cannot be deleted.",
+            ];
+        }
+
+        if ($role->users_count > 0) {
+            return [
+                'success' => false,
+                'message' => "Cannot delete role '{$role->name}' because it currently has {$role->users_count} assigned user(s).",
+            ];
+        }
+
+        $this->roleFactory->deleteRole($role);
+
         return [
-            'Catalog & Inventory' => ['products.view', 'products.create', 'products.edit', 'products.delete', 'inventory.manage'],
-            'Orders & Fulfillment' => ['orders.view', 'orders.edit', 'orders.cancel', 'orders.refund'],
-            'Deliveries & Fleet' => ['deliveries.view', 'deliveries.assign', 'deliveries.manage_sla'],
-            'Users & Roles' => ['users.view', 'users.create', 'users.edit', 'roles.manage'],
-            'Support & AI' => ['tickets.view', 'tickets.reply', 'ai.handoff_manage'],
-            'Settings & Security' => ['settings.view', 'settings.edit', 'security.mfa_manage'],
+            'success' => true,
+            'message' => "Role '{$role->name}' was deleted successfully.",
         ];
     }
 
     /**
-     * Get role details with assigned permissions.
+     * Store a new permission.
      */
-    public function getRoleDetails(int $id): object
+    public function storePermission(string $name): Permission
     {
-        return (object) [
-            'id' => $id,
-            'name' => 'System Administrator',
-            'slug' => 'admin',
-            'users_count' => 3,
-            'permissions' => ['products.view', 'products.create', 'products.edit', 'orders.view', 'orders.edit', 'deliveries.assign', 'settings.edit'],
-            'members' => collect([
-                (object) ['name' => 'Admin Manager', 'email' => 'admin@groceryplus.com'],
-                (object) ['name' => 'Operations Lead', 'email' => 'operations@groceryplus.com'],
-            ]),
-        ];
-    }
-
-    /**
-     * Get admin users list.
-     */
-    public function getAdminUsers(): Collection
-    {
-        return collect([
-            (object) ['id' => 1, 'name' => 'Admin Manager', 'email' => 'admin@groceryplus.com', 'role' => 'Super Administrator', 'last_login' => 'Today 09:30 AM', 'status' => 'active'],
-            (object) ['id' => 7, 'name' => 'Khaled Operations', 'email' => 'operations@groceryplus.com', 'role' => 'Operations Manager', 'last_login' => 'Yesterday', 'status' => 'active'],
-        ]);
-    }
-
-    /**
-     * Store new role.
-     */
-    public function storeRole(array $data): object
-    {
-        try {
-            return Role::query()->create(['name' => $data['name']]);
-        } catch (Throwable) {
-            return (object) array_merge(['id' => rand(10, 99)], $data);
-        }
+        return $this->roleFactory->createPermission($name, 'web');
     }
 }

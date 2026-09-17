@@ -31,7 +31,6 @@ return new class extends Migration
             $table->decimal('priority_delivery_fee', 8, 2)->nullable()->default(0.00);
             $table->decimal('free_delivery_threshold', 8, 2)->nullable()->default(0.00);
             $table->unsignedInteger('priority_max_minutes')->nullable();
-    
             $table->timestamps();
         });
     }

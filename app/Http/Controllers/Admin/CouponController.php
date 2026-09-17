@@ -46,11 +46,4 @@ class CouponController extends Controller
 
         return redirect()->route('admin.coupons.index')->with('success', 'Coupon removed successfully.');
     }
-
-    public function promotions(): View
-    {
-        $promotions = $this->promotionService->getPromotions();
-
-        return view('admin.coupons.promotions', compact('promotions'));
-    }
 }

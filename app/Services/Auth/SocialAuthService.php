@@ -58,10 +58,10 @@ class SocialAuthService
                         'email' => $socialUser->email,
                         'phone' => null,
                         'password' => Hash::make(Str::random(32)),
-                        'role_id' => $role->id,
                         'email_verified_at' => $socialUser->emailVerified ? now() : null,
                         'mfa_enabled' => false,
                     ]);
+                    $user->assignRole('customer');
                 }
 
                 $user->socialAccounts()->create([

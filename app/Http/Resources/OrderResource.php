@@ -14,9 +14,9 @@ class OrderResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-     
+
         return [
-            'id'=>$this->id,'user_id'=>$this->user_id, 'address_id'=>$this->address_id, 'coupon_id'=>$this->coupon_id, 'subtotal'=>$this->subtotal, 'tax'=>$this->tax, 'delivery_fee'=>$this->delivery_fee, 'total'=>$this->total, 'status'=>$this->status, 'fulfillment_type'=>$this->fulfillment_type, 'schedule_delivery'=>$this->schedule_delivery, 'delivery_speed'=>$this->delivery_speed
+            'id' => $this->id, 'user_id' => $this->user_id, 'address_id' => $this->address_id, 'coupon_id' => $this->coupon_id, 'subtotal' => $this->subtotal, 'tax' => $this->tax, 'delivery_fee' => $this->delivery_fee, 'total' => $this->total, 'status' => $this->status, 'fulfillment_type' => $this->fulfillment_type, 'schedule_delivery' => $this->schedule_delivery, 'delivery_speed' => $this->delivery_speed,
         ];
     }
 }

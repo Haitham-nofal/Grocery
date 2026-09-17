@@ -24,14 +24,16 @@
     <div class="card">
       <div class="card-body">
         <h4 class="card-title text-white mb-3">Role Overview</h4>
-        <h3 class="text-info font-weight-bold mb-1">{{ $role->name }}</h3>
-        <p class="text-muted mb-3 font-monospace">slug: {{ $role->slug ?? 'custom' }}</p>
+        <h3 class="text-info font-weight-bold mb-1">{{ ucfirst($role->name) }}</h3>
+        <p class="text-muted mb-3 font-monospace">guard: <span class="badge bg-secondary">{{ $role->guard_name }}</span></p>
 
         <h5 class="text-white mb-2">Granted Capabilities</h5>
         <div class="d-flex flex-wrap gap-1 mb-4">
-          @foreach($role->permissions ?? [] as $perm)
-            <span class="badge bg-dark border border-secondary text-success font-monospace">{{ $perm }}</span>
-          @endforeach
+          @forelse($role->permissions ?? [] as $perm)
+            <span class="badge bg-dark border border-secondary text-success font-monospace">{{ is_string($perm) ? $perm : $perm->name }}</span>
+          @empty
+            <span class="text-muted small">No permissions granted to this role.</span>
+          @endforelse
         </div>
       </div>
     </div>

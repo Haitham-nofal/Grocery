@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Resources\UserResource;
 use App\Models\MfaChallenge;
 use App\Services\Auth\LoginService;
 use Illuminate\Http\JsonResponse;
@@ -31,10 +32,11 @@ class LoginController extends Controller
         }
 
         return response()->json([
-            'message' => 'Authentication successful.',
+            'message' => 'Login successful.',
             'mfa_required' => false,
             'token' => $result->plainTextToken,
             'token_type' => 'Bearer',
+            'user' => new UserResource($result->accessToken->tokenable),
         ]);
     }
 }

@@ -3,14 +3,15 @@
 namespace App\Models;
 
 // use Attribute;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Category extends Model
 {
     protected $fillable = ['parent_id', 'name_en', 'name_ar'];
+
     public function parent(): BelongsTo
     {
         return $this->belongsTo(Category::class, 'parent_id');
@@ -25,6 +26,7 @@ class Category extends Model
     {
         return $this->hasMany(Product::class);
     }
+
     protected function name(): Attribute
 {
     return Attribute::make(

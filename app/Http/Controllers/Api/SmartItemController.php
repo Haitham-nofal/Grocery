@@ -4,16 +4,17 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SmartList\StoreSmartListItemRequest;
- use App\Http\Resources\SmartListItemResource;
+use App\Http\Resources\SmartListItemResource;
 use App\Models\SmartList;
- use App\Services\SmartList\SmartListService;
- use App\Traits\ApiResponse;
+use App\Services\SmartList\SmartListService;
+use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class SmartItemController extends Controller
 {
     use ApiResponse;
+
     public function __construct(
         private readonly SmartListService $service
     ) {}
@@ -23,9 +24,7 @@ class SmartItemController extends Controller
         $item = $smartList->items()
             ->where('product_id', $request->product_id)
             ->first();
-            // if($smartList->id !== $request->id){}
- 
-        
+        // if($smartList->id !== $request->id){}
 
         if ($item) {
             $item->delete();

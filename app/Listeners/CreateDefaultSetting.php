@@ -23,20 +23,26 @@ class CreateDefaultSetting
      */
     public function handle(UserRegistered $event): void
     {
-     Setting::create([
-            'user_id' => $event->user->id,
-            'language' => 'en',
-            'mode' => 'light',
-            'order_updated' => true,
-            'promotional_email' => true,
-            'nutrition_insights' => true,
-            'price_alerts' => true,
-        ]);
-        
-      
-               NotificationPreference::create([
+        Setting::firstOrCreate(
+            [
                 'user_id' => $event->user->id,
-                 'order_confirmation' => true,
+            ],
+            [
+                'language' => 'en',
+                'mode' => 'light',
+                'order_updated' => true,
+                'promotional_email' => true,
+                'nutrition_insights' => true,
+                'price_alerts' => true,
+            ]
+        );
+
+        NotificationPreference::firstOrCreate(
+            [
+                'user_id' => $event->user->id,
+            ],
+            [
+                'order_confirmation' => true,
                 'order_shipped' => true,
                 'delivery_updates' => true,
                 'push_notifications' => true,
@@ -46,7 +52,7 @@ class CreateDefaultSetting
                 'out_of_stock_alerts' => true,
                 'sms_notifications' => false,
                 'email_notifications' => true,
-               ]);
-         
-    }
+            ]
+        );
+        }
 }

@@ -3,7 +3,9 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
@@ -24,7 +26,7 @@ class UserSeeder extends Seeder
             'email' => 'xooahmedoox21@gmail.com',
             'phone' => '0100000000',
             'password' => Hash::make('password'),
-            'role_id' => $adminRoleId,
+             
             'mfa_enabled' => false,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),

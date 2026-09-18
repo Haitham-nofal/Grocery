@@ -30,7 +30,7 @@ class ProductResource extends JsonResource
             'brand'          => $this->brand,
             'description'    => $this->descreption,
             'how_to_use'     => $this->how_to_use,
-            'images'         => [$this->image],
+            'images' => $this->image ? [asset("storage/" . $this->image)] :null,
             'quantity'       => $this->quantity,
             // 'in_stock'       => $this->quantity > 0,
             'price'          => $this->price,

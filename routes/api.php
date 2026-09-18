@@ -89,8 +89,8 @@ Route::middleware('auth:sanctum')->prefix('cart')->group(function () {
 
 Route::middleware('auth:sanctum')->post('/checkout', [CheckoutController::class, 'store']);
 
-// Route::middleware('auth:sanctum')->prefix('orders')->group(function () {
-Route::prefix('orders')->group(function () {
+ Route::middleware('auth:sanctum')->prefix('orders')->group(function () {
+// Route::prefix('orders')->group(function () {
     Route::get('/', [OrderController::class, 'index']);
     Route::get('/history', [OrderController::class, 'orderHistory']);
     Route::post('/{order}/reorder', [OrderController::class, 'reorder']);
@@ -140,8 +140,8 @@ Route::prefix('user')->middleware('auth:sanctum')->group(function (): void {
     Route::get('favorite', [FavoriteController::class, 'index']);
     Route::get('profile-info', [DashboardApiController::class, 'index']);
     Route::get('personal-info', [PersonalApiController::class,'index']);
-    
-     Route::patch('/profile',[PersonalApiController::class, 'updateProfile']); 
+
+     Route::patch('/profile',[PersonalApiController::class, 'updateProfile']);
      Route::patch('/personal/settings',[SecurityApiController::class, 'updateSetting']);
      Route::delete('/personal/settings/delete',[SecurityApiController::class,'destroy']);
 
@@ -156,4 +156,3 @@ Route::prefix('user')->middleware('auth:sanctum')->group(function (): void {
 
 
 
- 

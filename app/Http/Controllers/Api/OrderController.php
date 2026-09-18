@@ -46,7 +46,7 @@ class OrderController extends Controller
 public function orderHistory(Request $request)
 {
      $user = $request->user();
-//     $user = User::find(1); // Hardcoded for testing
+//    $user = User::find(1); // Hardcoded for testing
 
     $query = $user->orders()
         ->with([
@@ -78,7 +78,7 @@ public function orderHistory(Request $request)
 public function reorder(Request $request, Order $order)
 {
      $user = $request->user();
-//     $user = User::find(2); // Hardcoded for testing
+    // $user = User::find(1); // Hardcoded for testing
 
    if ($order->user_id !== $user->id) {
         return $this->error('Unauthorized action.', 403);

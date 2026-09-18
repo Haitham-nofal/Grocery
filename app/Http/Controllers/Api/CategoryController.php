@@ -19,8 +19,8 @@ class CategoryController extends Controller
 
         }
 
-          return $this->success(categoryResource::collection($categories),"all categories indexed successfully") ;
-
+         $data = CategoryResource::collection($categories)->response()->getData(true);
+    return $this->success($data, "all categories indexed successfully");
 
     }
     //

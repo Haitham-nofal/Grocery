@@ -19,8 +19,7 @@ class CategoryController extends Controller
 
         }
 
-         $data = CategoryResource::collection($categories)->response()->getData(true);
-    return $this->success($data, "all categories indexed successfully");
+      return $this->paginated(CategoryResource::collection($categories), "all categories indexed successfully");
 
     }
     //
@@ -33,8 +32,7 @@ class CategoryController extends Controller
         //     'message' => 'Subcategories retrieved successfully',
         //     "data"=>CategoryResource::collection($subCategories)->response()->getData(true)
         // ],200);
-        $data=CategoryResource::collection($subCategories)->response()->getData(true);
-        return $this->success($data, 'Subcategories retrieved successfully');
+return $this->paginated(CategoryResource::collection($subCategories), 'Subcategories retrieved successfully');
     }
     public function search(Request $request)
     {
@@ -48,8 +46,7 @@ class CategoryController extends Controller
     //       'message' => 'Categories retrieved successfully',
         //   "data"=>CategoryResource::collection($categories)->response()->getData(true)
     //   ],200);
-    $data=CategoryResource::collection($categories)->response()->getData(true);
-    return $this->success($data, 'Categories retrieved successfully');
+return $this->paginated(CategoryResource::collection($categories), 'Categories retrieved successfully');
     }
     public function getProducts(Category $category)
     {
@@ -59,7 +56,6 @@ class CategoryController extends Controller
         //     'message' => 'Products retrieved successfully',
         //     "data"=>ProductResource::collection($products)->response()->getData(true)
         // ],200);
-        $data=ProductResource::collection($products)->response()->getData(true);
-        return $this->success($data, 'Products retrieved successfully');
+      return $this->paginated(ProductResource::collection($products), 'Products retrieved successfully');
     }
 }

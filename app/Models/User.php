@@ -29,7 +29,7 @@ class User extends Authenticatable
         'password',
         'phone',
         'mfa_enabled',
-       
+        "is_admin",
         'deleted_at',
         'email_verified_at',
         'phone_verified_at',
@@ -55,6 +55,7 @@ class User extends Authenticatable
             'phone_verified_at' => 'datetime',
             'mfa_enabled' => 'boolean',
             'password' => 'hashed',
+            'is_admin' => 'boolean',
         ];
     }
 
@@ -151,7 +152,7 @@ class User extends Authenticatable
         return $this->hasMany(Notification::class);
     }
 
- 
+
 public function notificationPreferences(): HasOne
 {
     return $this->hasOne(NotificationPreference::class);
@@ -169,5 +170,5 @@ public function notificationPreferences(): HasOne
     {
         return $this->role?->name === 'admin';
     }
- 
+
 }

@@ -15,16 +15,32 @@ use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SupportAgentController;
 use App\Http\Controllers\Admin\SupportController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+
 
 Route::get('/', function () {
     return view('welcome');
 });
 
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+// ==========================================
 // Admin Dashboard & Operations Routes
-Route::prefix('admin')->name('admin.')->group(function () {
+// ==========================================
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+
     // 1. Dashboard Overview
-    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // 2. Catalog & Inventory
     Route::prefix('catalog')->name('catalog.')->group(function () {
@@ -43,11 +59,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('pricing', [ProductController::class, 'pricingOffers'])->name('pricing.index');
         Route::post('pricing/{product}', [ProductController::class, 'updatePricing'])->name('pricing.update');
     });
-
-    // Inventory top-level route aliases
-    // Route::get('inventory', [ProductController::class, 'inventory'])->name('inventory.index');
-    // Route::get('inventory/low-stock', [ProductController::class, 'lowStock'])->name('inventory.low-stock');
-    // Route::post('inventory/stock/{product}', [ProductController::class, 'updateStock'])->name('inventory.stock.update');
 
     // 3. Categories
     Route::prefix('categories')->name('categories.')->group(function () {
@@ -117,7 +128,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('{id}', [UserController::class, 'update'])->name('update');
     });
 
-    // 10. Roles & Access Control
+    // 8. Roles & Access Control
     Route::prefix('roles')->name('roles.')->group(function () {
         Route::get('/', [RoleController::class, 'roles'])->name('index');
         Route::get('create', [RoleController::class, 'create'])->name('create');
@@ -128,7 +139,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('{role}', [RoleController::class, 'destroy'])->name('destroy');
     });
 
-    // 8. Support & AI
+    // 9. Support & AI
     Route::prefix('support')->name('support.')->group(function () {
         Route::get('/', [SupportController::class, 'overview'])->name('overview');
         Route::get('overview', [SupportController::class, 'overview']);
@@ -143,23 +154,27 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('refunds/process', [SupportController::class, 'processRefund'])->name('refunds.process');
     });
 
-    // 8.1 Frequently Asked Questions (FAQs)
+    // 10. Frequently Asked Questions (FAQs)
     Route::resource('faqs', FaqController::class);
 
-    // 9. Reports
+    // 11. Reports
     Route::prefix('reports')->name('reports.')->group(function () {
         Route::get('sales', [ReportController::class, 'sales'])->name('sales');
         Route::get('orders', [ReportController::class, 'orders'])->name('orders');
         Route::get('inventory', [ReportController::class, 'inventory'])->name('inventory');
-        Route::get('delivery-sla', [ReportController::class, 'deliverySla'])->name('delivery-sla');
+        Route::get('delivery-sla', [ReportCode::class, 'deliverySla'] ?? [ReportController::class, 'deliverySla'])->name('delivery-sla');
         Route::get('customers', [ReportController::class, 'customers'])->name('customers');
     });
 
-    // 11. Settings
-      Route::prefix('settings')->name('settings.')->group(function () {
+    // 12. Settings
+    Route::prefix('settings')->name('settings.')->group(function () {
         Route::get('general', [SettingController::class, 'general'])->name('general');
         Route::get('notifications', [SettingController::class, 'notifications'])->name('notifications');
         Route::post('general', [SettingController::class, 'updateGeneral'])->name('general.update');
         Route::post('notifications', [SettingController::class, 'updateNotifications'])->name('notifications.update');
     });
+
 });
+
+
+require __DIR__.'/auth.php';

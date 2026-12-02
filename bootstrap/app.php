@@ -22,6 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => RoleMiddleware::class,
             'permission' => PermissionMiddleware::class,
             'role_or_permission' => RoleOrPermissionMiddleware::class,
+            'admin' => \App\Http\Middleware\AdminMiddleware::class,
         ]);
         $middleware->validateCsrfTokens(except: [
             'api/whatsapp/webhook',
@@ -34,7 +35,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 $request->is('api/*') || $request->expectsJson(),
         );
 
- 
+
     $exceptions->render(function (Throwable $e) {
         return response()->json([
             'success' => false,

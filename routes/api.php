@@ -25,6 +25,7 @@ use App\Http\Controllers\Api\CheckoutController;
 
 use App\Http\Controllers\Api\CouponController;
 use App\Http\Controllers\Api\DashboardApiController;
+use App\Http\Controllers\Api\FaqController;
 use App\Http\Controllers\Api\PointsController;
 use App\Http\Controllers\Api\SettingController;
 use App\Http\Controllers\Api\SmartItemController;
@@ -125,7 +126,7 @@ Route::get('/categories', [CategoryController::class, 'index']);
 Route::get('/user/orders', [OrderHistoryController::class, 'show'])->middleware('auth:sanctum');
 Route::get('/user/payment-methods', [PaymentMethodController::class, 'show'])->middleware('auth:sanctum');
 Route::get('/support', [SupportController::class, 'index']);
-
+Route::get('/faq', [FaqController::class, 'index']);
 Route::prefix('user')->middleware('auth:sanctum')->group(function (): void {
 
     Route::apiSingleton('settings', SettingController::class)->only('show', 'update', 'destroy')->destroyable();
